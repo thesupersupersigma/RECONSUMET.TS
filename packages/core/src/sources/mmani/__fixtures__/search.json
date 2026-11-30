@@ -1,0 +1,49 @@
+{
+ "status": "success",
+ "keyword": "21",
+ "normalized": "21",
+ "pagination": {
+  "current_page": 1,
+  "total_pages": 6,
+  "total_results": 105,
+  "limit": 20
+ },
+ "data": [
+  {
+   "postid": 411741,
+   "postname": "Tensei Goblin Dakedo Shitsumon Aru?",
+   "postyear": "2026",
+   "anitypes": "ONA",
+   "postseasontype": "Airing, TV-WEB",
+   "postanigenres": "Action, Adventure, Comedy, Drama, Fantasy, Romance",
+   "anilist": "209219"
+  },
+  {
+   "postid": 410052,
+   "postname": "ONE PIECE ( BD + WEB )",
+   "postyear": "1999",
+   "anitypes": "TV",
+   "postseasontype": "Airing, BD, TV-WEB",
+   "postanigenres": "Action, Adventure, Comedy, Drama, Fantasy",
+   "anilist": "21"
+  },
+  {
+   "postid": 409298,
+   "postname": "Mawaru Penguindrum BD",
+   "postyear": "2011",
+   "anitypes": "TV",
+   "postseasontype": "BD",
+   "postanigenres": "Drama, Mystery, Psychological, Supernatural",
+   "anilist": "10721"
+  },
+  {
+   "postid": 411733,
+   "postname": "Tempal: Item no Chikara",
+   "postyear": "2026",
+   "anitypes": "ONA",
+   "postseasontype": "Airing, TV-WEB",
+   "postanigenres": "Action, Adventure, Comedy, Fantasy",
+   "anilist": "212888"
+  }
+ ]
+}

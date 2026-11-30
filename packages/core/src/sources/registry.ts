@@ -11,6 +11,7 @@ import { kawaiianime } from './kawaiianime/index.ts'
 import { kotoplay } from './kotoplay/index.ts'
 import { meguanime } from './meguanime/index.ts'
 import { miruro } from './miruro/index.ts'
+import { mmani } from './mmani/index.ts'
 import { pahenime } from './pahenime/index.ts'
 import { reanime } from './reanime/index.ts'
 import type { Source, SourceDefinition } from './types.ts'
@@ -31,6 +32,7 @@ export const SOURCES: SourceDefinition[] = [
   xanime,
   anihq,
   animotvslash,
+  mmani,
 ]
 
 export function getSourceDefinition(id: string): SourceDefinition {
