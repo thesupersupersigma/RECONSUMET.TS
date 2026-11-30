@@ -1,6 +1,7 @@
 export { animex, createAnimeX } from './animex/index.ts'
 export { anizone, createAniZone } from './anizone/index.ts'
 export { checkHealth } from './health.ts'
+export { createKaa, kaa } from './kaa/index.ts'
 export { createKawaiiAnime, kawaiianime } from './kawaiianime/index.ts'
 export { createKotoPlay, kotoplay } from './kotoplay/index.ts'
 export { createMeguAnime, meguanime } from './meguanime/index.ts'

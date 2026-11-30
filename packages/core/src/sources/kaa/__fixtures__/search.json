@@ -1,0 +1,59 @@
+{
+  "maxPage": 1,
+  "result": [
+    {
+      "slug": "sousou-no-frieren-2d15",
+      "title": "Sousou no Frieren",
+      "title_en": "Frieren: Beyond Journey's End",
+      "year": 2023,
+      "type": "tv",
+      "locales": [
+        "ja-JP",
+        "en-US",
+        "es-419",
+        "es-ES"
+      ],
+      "status": "finished_airing",
+      "episode_count": 0,
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Fantasy",
+        "Shounen"
+      ]
+    },
+    {
+      "slug": "sousou-no-frieren-no-mahou-561b",
+      "title": "Sousou no Frieren: ●● no Mahou",
+      "title_en": "Frieren: Beyond Journey's End Mini Anime",
+      "year": 2023,
+      "type": "ona",
+      "locales": [],
+      "status": "currently_airing",
+      "episode_count": 0,
+      "genres": [
+        "Comedy",
+        "Fantasy"
+      ]
+    },
+    {
+      "slug": "frieren-beyond-journeys-end-season-2-7dcd",
+      "title": "Sousou no Frieren 2nd Season",
+      "title_en": "Frieren: Beyond Journey's End Season 2",
+      "year": 2026,
+      "type": "tv",
+      "locales": [
+        "ja-JP",
+        "en-US"
+      ],
+      "status": "finished_airing",
+      "episode_count": 0,
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Fantasy",
+        "Shounen"
+      ]
+    }
+  ]
+}

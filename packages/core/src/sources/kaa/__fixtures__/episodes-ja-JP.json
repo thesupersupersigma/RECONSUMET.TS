@@ -1,0 +1,84 @@
+{
+  "current_page": 1,
+  "pages": [
+    {
+      "number": 1,
+      "from": "01",
+      "to": "10",
+      "eps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  ],
+  "result": [
+    {
+      "slug": "8777f8",
+      "title": "Shall We Go, Then?",
+      "episode_number": 1,
+      "episode_string": "1"
+    },
+    {
+      "slug": "8624bd",
+      "title": null,
+      "episode_number": 2,
+      "episode_string": "2"
+    },
+    {
+      "slug": "aa2400",
+      "title": null,
+      "episode_number": 3,
+      "episode_string": "3"
+    },
+    {
+      "slug": "55e01b",
+      "title": null,
+      "episode_number": 4,
+      "episode_string": "4"
+    },
+    {
+      "slug": "05ed04",
+      "title": null,
+      "episode_number": 5,
+      "episode_string": "5"
+    },
+    {
+      "slug": "ee6045",
+      "title": null,
+      "episode_number": 6,
+      "episode_string": "6"
+    },
+    {
+      "slug": "100bdd",
+      "title": null,
+      "episode_number": 7,
+      "episode_string": "7"
+    },
+    {
+      "slug": "e5c428",
+      "title": null,
+      "episode_number": 8,
+      "episode_string": "8"
+    },
+    {
+      "slug": "855aa1",
+      "title": null,
+      "episode_number": 9,
+      "episode_string": "9"
+    },
+    {
+      "slug": "ec4f43",
+      "title": null,
+      "episode_number": 10,
+      "episode_string": "10"
+    }
+  ]
+}

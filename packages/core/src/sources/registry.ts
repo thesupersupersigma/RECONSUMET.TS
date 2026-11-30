@@ -3,6 +3,7 @@ import { createFetcher, type Fetcher } from '../fetch/index.ts'
 import type { FetcherConfig, HostRule } from '../fetch/types.ts'
 import { animex } from './animex/index.ts'
 import { anizone } from './anizone/index.ts'
+import { kaa } from './kaa/index.ts'
 import { kawaiianime } from './kawaiianime/index.ts'
 import { kotoplay } from './kotoplay/index.ts'
 import { meguanime } from './meguanime/index.ts'
@@ -21,6 +22,7 @@ export const SOURCES: SourceDefinition[] = [
   pahenime,
   meguanime,
   animex,
+  kaa,
 ]
 
 export function getSourceDefinition(id: string): SourceDefinition {

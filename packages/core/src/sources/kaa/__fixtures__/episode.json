@@ -1,0 +1,20 @@
+{
+  "language": "ja-JP",
+  "servers": [
+    {
+      "name": "VidStreaming",
+      "shortName": "Vid",
+      "src": "https://krussdomi.com/cat-player/player?id=6abd7e7a497b41231484daee&source=vidstream&ln=ja-JP"
+    },
+    {
+      "name": "CatStream",
+      "shortName": "Cat",
+      "src": "https://krussdomi.com/cat-player/player?id=FIXTURECATID&type=hls&source=catstream"
+    },
+    {
+      "name": "BirdStream",
+      "shortName": "Bird",
+      "src": "https://krussdomi.com/cat-player/player?id=FIXTUREBIRDID&type=dash&source=birdstream"
+    }
+  ]
+}
