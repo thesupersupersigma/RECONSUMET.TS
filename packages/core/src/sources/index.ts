@@ -1,4 +1,5 @@
 export { anihq, createAniHq } from './anihq/index.ts'
+export { animetvplus, createAnimeTVplus } from './animetvplus/index.ts'
 export { animex, createAnimeX } from './animex/index.ts'
 export { animotvslash, createAnimotvslash } from './animotvslash/index.ts'
 export { anipm, createAniPm } from './anipm/index.ts'

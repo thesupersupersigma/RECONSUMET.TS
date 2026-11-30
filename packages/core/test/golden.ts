@@ -29,6 +29,7 @@ export const GOLDEN_SOURCES = [
   'anihq',
   'animotvslash',
   'mmani',
+  'animetvplus',
 ]
 
 export const goldenCases = (): GoldenCase[] =>
