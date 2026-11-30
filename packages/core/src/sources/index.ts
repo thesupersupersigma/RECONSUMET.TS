@@ -1,5 +1,6 @@
 export { anihq, createAniHq } from './anihq/index.ts'
 export { animex, createAnimeX } from './animex/index.ts'
+export { animotvslash, createAnimotvslash } from './animotvslash/index.ts'
 export { anipm, createAniPm } from './anipm/index.ts'
 export { anizone, createAniZone } from './anizone/index.ts'
 export { checkHealth } from './health.ts'

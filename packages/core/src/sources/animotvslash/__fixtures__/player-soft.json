@@ -1,0 +1,21 @@
+{
+ "alt": [
+  "https://rumble.com/hls-vod/FW56ghEdzP4/playlist.m3u8",
+  "https://ia.animotvslash.ru/animo-audio-lasgwtemyoqsvc-v/hls/master.m3u8"
+ ],
+ "anilist": 209219,
+ "ep": 9,
+ "lang": "sub",
+ "mal": 63712,
+ "master": "https://ia.animotvslash.ru/s/s1/ss/lasgwtemyoqsvc/hls/master.m3u8",
+ "skip": "op=02:22-03:49;ed=21:51-23:17",
+ "subs": [
+  {
+   "default": true,
+   "label": "English subs",
+   "lang": "eng",
+   "url": "https://ia.animotvslash.ru/s/s3/ss/lasgwtemyoqsvc/1.ass"
+  }
+ ],
+ "title": "[Animotv.ru] Tensei Goblin dakedo Shitsumon Aru - 09 (1080p)"
+}

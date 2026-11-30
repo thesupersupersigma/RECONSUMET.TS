@@ -1,0 +1,95 @@
+{
+ "alt": [
+  "https://rumble.com/hls-vod/p3fXKx_x6sQ/playlist.m3u8",
+  "https://ia.animotvslash.ru/animo-audio-ubgmlzmjfkqgue-v/hls/master.m3u8"
+ ],
+ "anilist": 189123,
+ "audio_tracks": [
+  {
+   "label": "English",
+   "lang": "eng",
+   "url": "https://ia.animotvslash.ru/s/s2/ss/ubgmlzmjfkqgue/a2.bin"
+  },
+  {
+   "label": "العربية",
+   "lang": "ara",
+   "url": "https://ia.animotvslash.ru/s/s2/ss/ubgmlzmjfkqgue/a3.bin"
+  }
+ ],
+ "ep": 8,
+ "lang": "dub",
+ "main_audio": {
+  "label": "Japanese",
+  "lang": "jpn",
+  "url": "https://ia.animotvslash.ru/s/s2/ss/ubgmlzmjfkqgue/a1.bin"
+ },
+ "mal": 61323,
+ "master": "https://ia.animotvslash.ru/s/s1/ss/ubgmlzmjfkqgue/hls/master.m3u8",
+ "skip": "op=01:45-03:14;ed=22:24-23:51",
+ "subs": [
+  {
+   "label": "English",
+   "lang": "eng",
+   "url": "https://ia.animotvslash.ru/s/s3/ss/ubgmlzmjfkqgue/1.srt"
+  },
+  {
+   "default": true,
+   "forced": true,
+   "label": "English — Forced",
+   "lang": "eng",
+   "url": "https://ia.animotvslash.ru/s/s3/ss/ubgmlzmjfkqgue/2.srt"
+  },
+  {
+   "label": "English — SDH",
+   "lang": "eng",
+   "url": "https://ia.animotvslash.ru/s/s3/ss/ubgmlzmjfkqgue/3.srt"
+  },
+  {
+   "label": "English — Dubtitle",
+   "lang": "eng",
+   "url": "https://ia.animotvslash.ru/s/s3/ss/ubgmlzmjfkqgue/4.srt"
+  },
+  {
+   "label": "العربية",
+   "lang": "ara",
+   "url": "https://ia.animotvslash.ru/s/s3/ss/ubgmlzmjfkqgue/5.srt"
+  },
+  {
+   "forced": true,
+   "label": "العربية — Forced",
+   "lang": "ara",
+   "url": "https://ia.animotvslash.ru/s/s3/ss/ubgmlzmjfkqgue/6.srt"
+  },
+  {
+   "label": "中文 — Simplified",
+   "lang": "chi",
+   "url": "https://ia.animotvslash.ru/s/s3/ss/ubgmlzmjfkqgue/7.srt"
+  },
+  {
+   "label": "中文 — Traditional",
+   "lang": "chi",
+   "url": "https://ia.animotvslash.ru/s/s3/ss/ubgmlzmjfkqgue/8.srt"
+  },
+  {
+   "label": "HRV",
+   "lang": "hrv",
+   "url": "https://ia.animotvslash.ru/s/s3/ss/ubgmlzmjfkqgue/9.srt"
+  },
+  {
+   "label": "CZE",
+   "lang": "cze",
+   "url": "https://ia.animotvslash.ru/s/s3/ss/ubgmlzmjfkqgue/10.srt"
+  },
+  {
+   "label": "DAN",
+   "lang": "dan",
+   "url": "https://ia.animotvslash.ru/s/s3/ss/ubgmlzmjfkqgue/11.srt"
+  },
+  {
+   "label": "DUT",
+   "lang": "dut",
+   "url": "https://ia.animotvslash.ru/s/s3/ss/ubgmlzmjfkqgue/12.srt"
+  }
+ ],
+ "title": "[Animotv.ru] Blue Box S02E08 (1080p)"
+}
