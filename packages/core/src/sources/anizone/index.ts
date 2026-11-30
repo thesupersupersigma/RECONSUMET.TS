@@ -166,6 +166,8 @@ export function createAniZone(fetcher: Fetcher): Source {
     id: 'anizone',
     name: 'AniZone',
     baseUrl: BASE,
+    kind: 'host',
+    upstreams: ['anizone'],
 
     async search(query) {
       return parseSearch((await page(`/anime?search=${encodeURIComponent(query)}`)).html)
@@ -199,6 +201,7 @@ export function createAniZone(fetcher: Fetcher): Source {
         }
         servers.push({
           name: players.length > 1 ? `AniZone ${i + 1}` : 'AniZone',
+          upstream: 'anizone',
           streams: [
             { url: p.src, type: 'hls', quality: 'auto', headers: {}, audioLang: audio === 'dub' ? 'en' : 'ja' },
           ],

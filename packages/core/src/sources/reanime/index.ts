@@ -86,6 +86,8 @@ export function createReAnime(fetcher: Fetcher): Source {
     id: 'reanime',
     name: 'Re:Anime',
     baseUrl: BASE,
+    kind: 'host',
+    upstreams: ['reanime'],
 
     async search(query) {
       return parseSearch(await api<ApiSearch>(`/api/v1/search?q=${encodeURIComponent(query)}&limit=20`))

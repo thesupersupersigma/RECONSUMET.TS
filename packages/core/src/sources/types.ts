@@ -3,6 +3,9 @@ import type { Fetcher, HostRule } from '../fetch/index.ts'
 
 export type Audio = 'sub' | 'dub'
 
+/** host = the site stores the video itself; mirror = its streams come from another site's servers. */
+export type SourceKind = 'host' | 'mirror'
+
 export interface SearchResult {
   /** The source's show id (what getShow takes). */
   id: string
@@ -50,6 +53,14 @@ export interface Stream {
   playlistKey?: string
   /** The URL is signed for the IP that resolved it: it only plays through a relay on that IP. */
   ipLocked?: boolean
+  /** The video host refuses plain requests: everything of this stream (subtitles too) needs the impersonate tier. */
+  tier?: 'impersonate'
+  /** Disguise bytes in front of every playlist / every segment and init segment, which the relay cuts off. */
+  skip?: { playlist?: number; segment?: number }
+  /** AES-128 keys come wrapped for this media id: the relay fetches and unwraps them with `unwrapKey()`. */
+  keyMediaId?: string
+  /** `url` is a static DASH manifest, which the relay serves as HLS (type stays "hls"). */
+  dash?: boolean
 }
 
 export interface Subtitle {
@@ -62,6 +73,8 @@ export interface Subtitle {
 
 export interface Server {
   name: string
+  /** Where the video really comes from ("megaplay", "reanime", …). A mirror's server is dropped if a host has it. */
+  upstream: string
   streams: Stream[]
   subtitles: Subtitle[]
   /** Seconds. */
@@ -86,9 +99,14 @@ export interface Source {
   id: string
   name: string
   baseUrl: string
+  kind: SourceKind
+  /** Every upstream id its servers can have. */
+  upstreams: string[]
   search(query: string): Promise<SearchResult[]>
+  /** For sites keyed by AniList or MAL id: the show, without a title search. null = not there (search is tried next). */
+  lookup?(ids: { anilistId: number; malId?: number }): Promise<SearchResult | null>
   getShow(id: string): Promise<Show>
-  /** The episode id for a show + episode number, without a request (both sources derive it from the number). */
+  /** The episode id for a show + episode number, without a request. */
   episodeId(showId: string, episode: number): string
   getStreams(episodeId: string, options?: { audio?: Audio }): Promise<StreamResult>
   health(): Promise<Health>

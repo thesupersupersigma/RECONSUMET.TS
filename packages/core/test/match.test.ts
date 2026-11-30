@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { AniListMedia } from '../src/anilist/client.ts'
-import { createMatcher, fileMappingStore, queriesFor, stripStructure } from '../src/match/index.ts'
+import { createMatcher, fileMappingStore, matchSource, queriesFor, stripStructure } from '../src/match/index.ts'
 import { normalizeTitle, parseTitle, similarity } from '../src/match/title.ts'
 import type { Source } from '../src/sources/types.ts'
 import { fixture, tempDir } from './helpers.ts'
@@ -115,5 +115,31 @@ describe('createMatcher', () => {
     const r = await matcher.match(119661, source)
     expect(r.showId).toBeNull()
     expect(r.reasons[0]).toMatch(/scored .* < 0\.65/)
+  })
+})
+
+describe('sources keyed by ID', () => {
+  const m = {
+    id: 9,
+    idMal: 99,
+    title: { romaji: 'X', english: null, native: null },
+    synonyms: [],
+    startDate: { year: 2024 },
+  } as unknown as AniListMedia
+  const deps = { media: async () => m, catalog: { get: async () => undefined } }
+
+  it('lookup wins over a title search and gets both IDs; null falls back to searching', async () => {
+    const asked: unknown[] = []
+    const source = (hit: boolean) => ({
+      id: 's',
+      search: async () => [],
+      lookup: async (ids: unknown) => {
+        asked.push(ids)
+        return hit ? { id: 'show9', title: 'X', altTitles: [] } : null
+      },
+    })
+    expect(await matchSource(9, source(true), deps)).toMatchObject({ showId: 'show9', confidence: 1, episodeOffset: 0 })
+    expect((await matchSource(9, source(false), deps)).showId).toBeNull()
+    expect(asked[0]).toEqual({ anilistId: 9, malId: 99 })
   })
 })

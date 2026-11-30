@@ -43,7 +43,7 @@ export function fileMappingStore(dir: string): MappingStore {
 export function createMatcher(deps: MatchDeps & { store: MappingStore }) {
   const { store } = deps
 
-  async function match(anilistId: number, source: Pick<Source, 'id' | 'search'>, { refresh = false } = {}) {
+  async function match(anilistId: number, source: Pick<Source, 'id' | 'search' | 'lookup'>, { refresh = false } = {}) {
     const override = await store.override(source.id, anilistId)
     if (override) {
       return {

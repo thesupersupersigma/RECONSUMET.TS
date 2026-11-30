@@ -3,7 +3,8 @@
 // openToken takes several secrets so a rotation accepts current + previous.
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto'
 
-export type TokenKind = 'playlist' | 'segment' | 'key' | 'init' | 'subtitle'
+/** file = a whole MP4 (no segment size cap). */
+export type TokenKind = 'playlist' | 'segment' | 'key' | 'init' | 'subtitle' | 'file'
 
 export interface RelayToken {
   /** Upstream URL. */
@@ -15,6 +16,14 @@ export interface RelayToken {
   h?: Record<string, string>
   /** FlixCloud playlist XOR key (base64); playlists only. */
   x?: string
+  /** Stream.skip: disguise bytes to cut off playlists (m) and segments/init segments (s). Children inherit it. */
+  p?: { m?: number; s?: number }
+  /** Stream.keyMediaId (children inherit it). */
+  w?: string
+  /** Stream.dash: '' = the manifest as an HLS master, otherwise the representation to write a media playlist for. */
+  d?: string
+  /** Stream.tier (children inherit it). */
+  t?: 'impersonate'
   /** Source id, for metrics. */
   s?: string
   /** Viewer binding: only this client IP may use it (children inherit it). */

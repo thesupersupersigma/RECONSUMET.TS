@@ -226,7 +226,7 @@ async function relationChain(m: AniListMedia, deps: MatchDeps, type: 'PREQUEL' |
 
 export async function matchSource(
   anilistId: number,
-  source: Pick<Source, 'id' | 'search'>,
+  source: Pick<Source, 'id' | 'search' | 'lookup'>,
   deps: MatchDeps,
   threshold = THRESHOLD,
 ): Promise<MatchResult> {
@@ -241,6 +241,19 @@ export async function matchSource(
     episodeOffset: 0,
     reasons,
   })
+
+  const found = await source.lookup?.({ anilistId, malId: m.idMal ?? undefined })
+  if (found) {
+    return {
+      sourceId: source.id,
+      anilistId,
+      showId: found.id,
+      title: found.title,
+      confidence: 1,
+      episodeOffset: 0,
+      reasons: ['source is keyed by AniList/MAL ID'],
+    }
+  }
 
   let chains: { pre: Linked[]; seq: Linked[] } | undefined
   let best: (Scored & { cand: SearchResult }) | undefined

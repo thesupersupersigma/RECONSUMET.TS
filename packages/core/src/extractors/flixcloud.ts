@@ -12,6 +12,7 @@
 import { createDecipheriv, createHash, pbkdf2Sync } from 'node:crypto'
 import type { Fetcher } from '../fetch/index.ts'
 import type { Server, Subtitle } from '../sources/types.ts'
+import { langCode } from './lang.ts'
 
 export const FLIXCLOUD_ORIGIN = 'https://flixcloud.cc'
 /** What every FlixCloud playlist, key and segment request must carry (segment hosts 403 without it). */
@@ -54,18 +55,6 @@ function chapter(html: string, name: string) {
   return m ? { start: Number(m[1]), end: Number(m[2]) } : undefined
 }
 
-const LANGS: Record<string, string> = {
-  english: 'en',
-  spanish: 'es',
-  portuguese: 'pt',
-  french: 'fr',
-  german: 'de',
-  italian: 'it',
-  arabic: 'ar',
-  russian: 'ru',
-  japanese: 'ja',
-}
-
 export function parseEmbed(html: string): FlixEmbed {
   const seed = html.match(/obfuscation_seed:"([0-9a-f]+)"/)?.[1]
   const wasm = html.match(/w_payload:"([A-Za-z0-9+/=]+)"/)?.[1]
@@ -79,7 +68,7 @@ export function parseEmbed(html: string): FlixEmbed {
   for (const m of html.matchAll(/\{url:"([^"]+)",language:"([^"]*)",format:"(\w+)",default:(true|false)\}/g)) {
     const [, url, label = '', format] = m as unknown as string[]
     if (format !== 'ass' && format !== 'vtt' && format !== 'srt') continue
-    const lang = LANGS[label.split(/[\s(]/)[0]?.toLowerCase() ?? ''] ?? 'und'
+    const lang = langCode(label)
     subtitles.push({ url: url as string, label, lang, format, default: m[4] === 'true' })
   }
   return {
@@ -172,6 +161,7 @@ export async function extractFlixCloud(fetcher: Fetcher, embedUrl: string, refer
   const v = new URL(embedUrl).searchParams.get('v')
   return {
     name: `FlixCloud${v ? ` HD-${v}` : ''}`,
+    upstream: 'reanime',
     streams: [
       {
         url,
