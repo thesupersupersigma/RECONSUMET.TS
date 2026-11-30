@@ -7,7 +7,10 @@
 import { execFile } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { existsSync } from 'node:fs'
+import { mkdtemp, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { parseArgs, promisify } from 'node:util'
 import { createAniList } from '../../packages/core/src/anilist/client.ts'
 import { FileCatalogStore } from '../../packages/core/src/catalog/file-store.ts'
@@ -74,7 +77,7 @@ async function decode(u: string, audioLang?: string, at = 0) {
       '-v',
       'info',
       '-hide_banner',
-      ...(u.endsWith('.m3u8') ? ['-allowed_extensions', 'ALL'] : []), // an HLS-only option
+      ...(u.endsWith('.m3u8') ? ['-protocol_whitelist', 'file,http,tcp,crypto', '-allowed_extensions', 'ALL'] : []), // HLS-only
       '-analyzeduration',
       '30M', // some files carry the audio seconds behind the picture
       '-probesize',
@@ -104,6 +107,37 @@ async function decode(u: string, audioLang?: string, at = 0) {
   )
   const [h = 0, m = 0, s = 0] = (stderr.match(/Duration: (\d+):(\d+):(\d+)/) ?? []).slice(1).map(Number)
   return { video: stream('Video'), audio: stream('Audio'), frames, seconds: h * 3600 + m * 60 + s, ok: frames > 100 }
+}
+
+/**
+ * A playlist of three segments from the middle, the way hls.js fetches them after a seek. ffmpeg 4.4 can't seek in
+ * some fMP4 playlists that play fine, so a failed seek is only believed if this fails too.
+ */
+async function decodeMiddleSegments(u: string) {
+  const lines = async (x: string) => (await (await fetch(x)).text()).split('\n').map((l) => l.trim())
+  let list = await lines(u)
+  if (list.some((l) => l.startsWith('#EXT-X-STREAM-INF')))
+    list = await lines(new URL(list.find((l) => l && !l.startsWith('#')) ?? '', u).href)
+  const segments = list.filter((l) => l && !l.startsWith('#')).length
+  const abs = (l: string) =>
+    l.startsWith('#') ? l.replace(/URI="([^"]+)"/, (_, x) => `URI="${new URL(x, u).href}"`) : new URL(l, u).href
+  const from = Math.max(0, Math.floor(segments / 2) - 1)
+  const out = [
+    '#EXTM3U',
+    '#EXT-X-VERSION:7',
+    '#EXT-X-TARGETDURATION:60',
+    `#EXT-X-MEDIA-SEQUENCE:${Number(list.find((l) => l.startsWith('#EXT-X-MEDIA-SEQUENCE:'))?.split(':')[1] ?? 0) + from}`,
+  ]
+  const state: Record<string, string> = {} // the key and init segment in force
+  let i = 0
+  for (const l of list.filter(Boolean)) {
+    if (/^#EXT-X-(KEY|MAP):/.test(l)) state[l.split(':')[0] as string] = abs(l)
+    else if (l.startsWith('#EXTINF') && i >= from && i < from + 3) out.push(...Object.values(state), l)
+    else if (!l.startsWith('#') && i++ >= from && i <= from + 3) out.push(abs(l))
+  }
+  const file = join(await mkdtemp(join(tmpdir(), 'source-check-')), 'middle.m3u8')
+  await writeFile(file, [...out, '#EXT-X-ENDLIST', ''].join('\n'))
+  return decode(file)
 }
 
 async function subtitle(u: string, format: string) {
@@ -158,7 +192,8 @@ for (const c of cases) {
         if (!(out.play as { ok: boolean }).ok) throw new Error('too few frames decoded')
         const { seconds } = out.play as { seconds: number }
         const u = url({ ...streamToken(st, source.id), e: Date.now() + HOUR }, st.type === 'hls' ? 'm3u8' : 'mp4')
-        const middle = await decode(u, st.audioLang, Math.max(60, Math.floor(seconds / 2)))
+        let middle = await decode(u, st.audioLang, Math.max(60, Math.floor(seconds / 2)))
+        if (!middle.ok && st.type === 'hls') middle = await decodeMiddleSegments(u)
         out.middle = `${middle.frames} frames at ${Math.floor(seconds / 2)} of ${seconds} s`
         if (!middle.ok) throw new Error(`the middle does not play (${out.middle})`)
         const subs = []
