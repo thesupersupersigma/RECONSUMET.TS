@@ -2,7 +2,8 @@
 // RECORD=1 also rewrites src/match/__fixtures__/golden-recorded.json for the offline replay test.
 // GOLDEN_SOURCE=<id> checks (and with RECORD=1 records, keeping the rest) one source only.
 // Needs the catalog in <repo>/data (reconsumet catalog update) for synonyms.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
 import { createAniList } from '../src/anilist/client.ts'
@@ -17,6 +18,8 @@ const DATA = fileURLToPath(new URL('../../../data', import.meta.url))
 
 it('golden set matches on the live sites', { timeout: 30 * 60_000 }, async () => {
   const { fetcher, sources } = createSources()
+  // without it every entry is null: the match runs without synonyms, and RECORD would overwrite the real ones
+  if (!existsSync(join(DATA, 'catalog.json'))) throw new Error(`no catalog in ${DATA} (pnpm reconsumet catalog update)`)
   const only = process.env.GOLDEN_SOURCE
   const anilist = createAniList({ fetcher, dir: DATA, perMinute: 1000 }) // the fetcher's host rule paces it
   const catalog = new FileCatalogStore(DATA)

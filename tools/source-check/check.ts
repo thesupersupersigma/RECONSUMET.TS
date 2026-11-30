@@ -6,6 +6,7 @@
 // The source is loaded from packages/core/src/sources/<id>/index.ts, whether or not the registry knows it yet.
 import { execFile } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
+import { existsSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { parseArgs, promisify } from 'node:util'
 import { createAniList } from '../../packages/core/src/anilist/client.ts'
@@ -30,6 +31,7 @@ if (!def) throw new Error(`packages/core/src/sources/${id}/index.ts exports no S
 
 const fetcher = createFetcher({ rules: [...allHostRules(), ...def.hostRules] })
 const data = new URL('../../data', import.meta.url).pathname
+if (!existsSync(`${data}/catalog.json`)) throw new Error(`no catalog in ${data} (pnpm reconsumet catalog update)`)
 const anilist = createAniList({ fetcher, dir: data })
 const memory = new Map<string, Parameters<MappingStore['set']>[0]>()
 const store: MappingStore = {
