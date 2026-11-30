@@ -8,6 +8,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { allowForTests } from '../../core/dist/fetch/ssrf.js'
 import { sleep, startServer } from '../../core/test/server.ts'
 import { loadConfig } from '../src/config.ts'
+import { createLimits } from '../src/limits.ts'
 import { createRelay } from '../src/relay.ts'
 
 const SECRET = 's'.repeat(32)
@@ -484,4 +485,17 @@ describe('source-specific delivery', () => {
     expect(part.headers.get('content-range')).toBe('bytes 0-9/1200000')
     await part.body?.cancel()
   })
+})
+
+it('limits.pipe ends although the upstream body has empty chunks', { timeout: 3000 }, async () => {
+  const parts = [[1], [], [2], []].map((x) => new Uint8Array(x))
+  const body = new ReadableStream<Uint8Array>({
+    pull(c) {
+      const x = parts.shift()
+      if (x) c.enqueue(x)
+      else c.close()
+    },
+  })
+  const out = createLimits({ maxStreamsPerIp: 1, ipBytesPerSec: 1e9 }).pipe('198.51.100.1', body, () => {})
+  expect(new Uint8Array(await new Response(out).arrayBuffer())).toEqual(new Uint8Array([1, 2]))
 })

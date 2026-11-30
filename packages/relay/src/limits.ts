@@ -103,9 +103,11 @@ export function createLimits(opts: LimitOptions) {
         {
           async pull(c) {
             try {
-              const { done, value } = await reader.read()
+              // skip empty chunks: a pull that enqueues nothing is never called again
+              let { done, value } = await reader.read()
+              while (!done && !value?.byteLength) ({ done, value } = await reader.read())
               if (ended) return
-              if (done) {
+              if (done || !value) {
                 end()
                 c.close()
                 return

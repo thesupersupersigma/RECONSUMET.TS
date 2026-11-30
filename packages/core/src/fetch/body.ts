@@ -55,8 +55,10 @@ export class Body {
       {
         pull: async (c) => {
           try {
-            const { done, value } = await reader.read()
-            if (done) {
+            // skip empty chunks (wreq-js sends some): a pull that enqueues nothing is never called again
+            let { done, value } = await reader.read()
+            while (!done && !value?.byteLength) ({ done, value } = await reader.read())
+            if (done || !value) {
               c.close()
               this.finish()
               return
