@@ -1,0 +1,84 @@
+{
+  "data": [
+    {
+      "episode_number": 1,
+      "kind": "regular",
+      "title": "Headman",
+      "aired_on": "2026-09-27"
+    },
+    {
+      "episode_number": 2,
+      "kind": "regular",
+      "title": "Canarre in Crisis",
+      "aired_on": "2026-10-04"
+    },
+    {
+      "episode_number": 3,
+      "kind": "regular",
+      "title": "Zaht and Braham",
+      "aired_on": "2026-10-11"
+    },
+    {
+      "episode_number": 4,
+      "kind": "regular",
+      "title": "End of Hostilities",
+      "aired_on": "2026-10-18"
+    },
+    {
+      "episode_number": 5,
+      "kind": "regular",
+      "title": "The End of Vasmarque",
+      "aired_on": "2026-10-25"
+    },
+    {
+      "episode_number": 6,
+      "kind": "regular",
+      "title": "Fujimiya",
+      "aired_on": "2026-11-01"
+    },
+    {
+      "episode_number": 7,
+      "kind": "regular",
+      "title": "Off to Save Ars",
+      "aired_on": "2026-11-08"
+    },
+    {
+      "episode_number": 8,
+      "kind": "regular",
+      "title": "What a King Needs",
+      "aired_on": "2026-11-15"
+    },
+    {
+      "episode_number": 9,
+      "kind": "regular",
+      "title": "Long-Standing Feelings",
+      "aired_on": "2026-11-22"
+    },
+    {
+      "episode_number": 10,
+      "kind": "regular",
+      "title": "Two Exceptional Talents",
+      "aired_on": "2026-11-29"
+    },
+    {
+      "episode_number": 11,
+      "kind": "regular",
+      "title": "Assassin",
+      "aired_on": "2026-12-06"
+    },
+    {
+      "episode_number": 12,
+      "kind": "regular",
+      "title": "Episode 36",
+      "aired_on": "2026-12-13"
+    },
+    {
+      "episode_number": 20001,
+      "kind": "special",
+      "title": "Guardian Fitz",
+      "aired_on": "2023-07-03"
+    }
+  ],
+  "next_cursor": null,
+  "has_more": false
+}

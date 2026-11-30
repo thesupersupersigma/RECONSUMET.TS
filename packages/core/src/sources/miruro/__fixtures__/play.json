@@ -1,0 +1,370 @@
+{
+  "episode_number": 1,
+  "requested_track": null,
+  "tracks": [
+    {
+      "track": "ssub",
+      "providers": [
+        {
+          "provider": "anikoto",
+          "servers": [
+            {
+              "server": "Vidstream-1",
+              "headers": {
+                "Referer": "https://megaplay.buzz/"
+              },
+              "streams": [
+                {
+                  "url": "https://fetch.nexabloom.top/m/FAKE-TOKEN-1.m3u8",
+                  "format": "hls",
+                  "quality": null,
+                  "resolution": null,
+                  "codec": null,
+                  "embed": null
+                }
+              ],
+              "embed": null
+            }
+          ],
+          "subtitles": [],
+          "intro": {
+            "start": 0,
+            "end": 89
+          },
+          "outro": {
+            "start": 1460,
+            "end": 1549
+          }
+        },
+        {
+          "provider": "icarus",
+          "servers": [
+            {
+              "server": "icarus-3-1",
+              "headers": {
+                "Origin": "https://ultracloud.cc",
+                "Referer": "https://ultracloud.cc/"
+              },
+              "streams": [
+                {
+                  "url": "https://jadeglowsail-84.marble-6.top/m/FAKE-TOKEN-2.m3u8",
+                  "format": "hls",
+                  "quality": null,
+                  "resolution": null,
+                  "codec": null,
+                  "embed": null
+                }
+              ],
+              "embed": null
+            },
+            {
+              "server": "cf00-cloudflare-3",
+              "headers": {
+                "Origin": "https://ultracloud.cc",
+                "Referer": "https://ultracloud.cc/"
+              },
+              "streams": [
+                {
+                  "url": "https://clearhoney.sunwaveclear.top/m/FAKE-TOKEN-3.m3u8",
+                  "format": "hls",
+                  "quality": null,
+                  "resolution": null,
+                  "codec": null,
+                  "embed": null
+                }
+              ],
+              "embed": null
+            },
+            {
+              "server": "vault-7-direct-3",
+              "headers": {
+                "Origin": "https://ultracloud.cc",
+                "Referer": "https://ultracloud.cc/"
+              },
+              "streams": [
+                {
+                  "url": "https://vault-7.keeply.top/m/FAKE-TOKEN-4.m3u8",
+                  "format": "hls",
+                  "quality": null,
+                  "resolution": null,
+                  "codec": null,
+                  "embed": null
+                }
+              ],
+              "embed": null
+            },
+            {
+              "server": "vault-6-direct-3",
+              "headers": {
+                "Origin": "https://ultracloud.cc",
+                "Referer": "https://ultracloud.cc/"
+              },
+              "streams": [
+                {
+                  "url": "https://vault-6.keeply.top/m/FAKE-TOKEN-5.m3u8",
+                  "format": "hls",
+                  "quality": null,
+                  "resolution": null,
+                  "codec": null,
+                  "embed": null
+                }
+              ],
+              "embed": null
+            }
+          ],
+          "subtitles": [
+            {
+              "language": "ch",
+              "label": "Chinese (Traditional, Full Subtitles / SRT / NF)",
+              "file": "https://jadeglowsail-84.marble-6.top/a/50000000000000000000000000000000000000000000000000000000000000006.jpeg",
+              "format": "vtt",
+              "default": false
+            },
+            {
+              "language": "fr",
+              "label": "French (Full Subtitles / ASS / CR)",
+              "file": "https://jadeglowsail-84.marble-6.top/a/30000000000000000000000000000000000000000000000000000000000000007.jpeg",
+              "format": "vtt",
+              "default": false
+            },
+            {
+              "language": "en",
+              "label": "English (Full Subtitles / SRT / NF)",
+              "file": "https://jadeglowsail-84.marble-6.top/a/50000000000000000000000000000000000000000000000000000000000000008.jpeg",
+              "format": "vtt",
+              "default": false
+            },
+            {
+              "language": "en",
+              "label": "English (Forced / ASS / 9volt modified, Forced)",
+              "file": "https://jadeglowsail-84.marble-6.top/a/30000000000000000000000000000000000000000000000000000000000000009.jpeg",
+              "format": "vtt",
+              "default": false
+            }
+          ],
+          "intro": {
+            "start": 0,
+            "end": 90.007
+          },
+          "outro": {
+            "start": 1459.958,
+            "end": 1549.965
+          }
+        }
+      ]
+    },
+    {
+      "track": "dub",
+      "providers": [
+        {
+          "provider": "anikoto",
+          "servers": [
+            {
+              "server": "Vidstream-1",
+              "headers": {
+                "Referer": "https://megaplay.buzz/"
+              },
+              "streams": [
+                {
+                  "url": "https://fetch.nexabloom.top/m/FAKE-TOKEN-10.m3u8",
+                  "format": "hls",
+                  "quality": null,
+                  "resolution": null,
+                  "codec": null,
+                  "embed": null
+                }
+              ],
+              "embed": null
+            }
+          ],
+          "subtitles": [],
+          "intro": {
+            "start": 0,
+            "end": 89
+          },
+          "outro": {
+            "start": 1460,
+            "end": 1549
+          }
+        },
+        {
+          "provider": "icarus",
+          "servers": [
+            {
+              "server": "icarus-1-1",
+              "headers": {
+                "Origin": "https://ultracloud.cc",
+                "Referer": "https://ultracloud.cc/"
+              },
+              "streams": [
+                {
+                  "url": "https://jadeglowsail-84.marble-6.top/m/FAKE-TOKEN-11.m3u8",
+                  "format": "hls",
+                  "quality": null,
+                  "resolution": null,
+                  "codec": null,
+                  "embed": null
+                }
+              ],
+              "embed": null
+            },
+            {
+              "server": "cf00-cloudflare-1",
+              "headers": {
+                "Origin": "https://ultracloud.cc",
+                "Referer": "https://ultracloud.cc/"
+              },
+              "streams": [
+                {
+                  "url": "https://clearhoney.sunwaveclear.top/m/FAKE-TOKEN-12.m3u8",
+                  "format": "hls",
+                  "quality": null,
+                  "resolution": null,
+                  "codec": null,
+                  "embed": null
+                }
+              ],
+              "embed": null
+            },
+            {
+              "server": "vault-7-direct-1",
+              "headers": {
+                "Origin": "https://ultracloud.cc",
+                "Referer": "https://ultracloud.cc/"
+              },
+              "streams": [
+                {
+                  "url": "https://vault-7.keeply.top/m/FAKE-TOKEN-13.m3u8",
+                  "format": "hls",
+                  "quality": null,
+                  "resolution": null,
+                  "codec": null,
+                  "embed": null
+                }
+              ],
+              "embed": null
+            },
+            {
+              "server": "vault-6-direct-1",
+              "headers": {
+                "Origin": "https://ultracloud.cc",
+                "Referer": "https://ultracloud.cc/"
+              },
+              "streams": [
+                {
+                  "url": "https://vault-6.keeply.top/m/FAKE-TOKEN-14.m3u8",
+                  "format": "hls",
+                  "quality": null,
+                  "resolution": null,
+                  "codec": null,
+                  "embed": null
+                }
+              ],
+              "embed": null
+            }
+          ],
+          "subtitles": [
+            {
+              "language": "en",
+              "label": "English",
+              "file": "https://jadeglowsail-84.marble-6.top/a/40000000000000000000000000000000000000000000000000000000000000015.jpeg",
+              "format": "vtt",
+              "default": true
+            }
+          ],
+          "intro": {
+            "start": 0,
+            "end": 89
+          },
+          "outro": {
+            "start": 1460,
+            "end": 1549
+          }
+        }
+      ]
+    },
+    {
+      "track": "sub",
+      "providers": [
+        {
+          "provider": "icarus",
+          "servers": [
+            {
+              "server": "icarus-2-1",
+              "headers": {
+                "Origin": "https://ultracloud.cc",
+                "Referer": "https://ultracloud.cc/"
+              },
+              "streams": [
+                {
+                  "url": "https://jadeglowsail-84.marble-6.top/m/FAKE-TOKEN-16.m3u8",
+                  "format": "hls",
+                  "quality": null,
+                  "resolution": null,
+                  "codec": null,
+                  "embed": null
+                }
+              ],
+              "embed": null
+            },
+            {
+              "server": "cf00-cloudflare-2",
+              "headers": {
+                "Origin": "https://ultracloud.cc",
+                "Referer": "https://ultracloud.cc/"
+              },
+              "streams": [
+                {
+                  "url": "https://clearhoney.sunwaveclear.top/m/FAKE-TOKEN-17.m3u8",
+                  "format": "hls",
+                  "quality": null,
+                  "resolution": null,
+                  "codec": null,
+                  "embed": null
+                }
+              ],
+              "embed": null
+            },
+            {
+              "server": "vault-7-direct-2",
+              "headers": {
+                "Origin": "https://ultracloud.cc",
+                "Referer": "https://ultracloud.cc/"
+              },
+              "streams": [
+                {
+                  "url": "https://vault-7.keeply.top/m/FAKE-TOKEN-18.m3u8",
+                  "format": "hls",
+                  "quality": null,
+                  "resolution": null,
+                  "codec": null,
+                  "embed": null
+                }
+              ],
+              "embed": null
+            },
+            {
+              "server": "vault-6-direct-2",
+              "headers": {
+                "Origin": "https://ultracloud.cc",
+                "Referer": "https://ultracloud.cc/"
+              },
+              "streams": [
+                {
+                  "url": "https://vault-6.keeply.top/m/FAKE-TOKEN-19.m3u8",
+                  "format": "hls",
+                  "quality": null,
+                  "resolution": null,
+                  "codec": null,
+                  "embed": null
+                }
+              ],
+              "embed": null
+            }
+          ],
+          "subtitles": []
+        }
+      ]
+    }
+  ]
+}

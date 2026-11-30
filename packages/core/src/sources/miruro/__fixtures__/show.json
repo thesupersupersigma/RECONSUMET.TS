@@ -1,0 +1,26 @@
+{
+  "id": "V2KiTewCd4PssRSpSBrHFmrFWYdhKIp2",
+  "external_ids": {
+    "anilist": [
+      "185756"
+    ],
+    "mal": [
+      "60601"
+    ]
+  },
+  "title": {
+    "romaji": "Tensei Kizoku, Kantei Skill de Nariagaru 3rd Season",
+    "english": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
+    "native": "転生貴族、鑑定スキルで成り上がる 第3期"
+  },
+  "format": "TV",
+  "status": "RELEASING",
+  "season_year": 2026,
+  "episode_count": 12,
+  "episode_counts": {
+    "raw": 10,
+    "sub": 10,
+    "dub": 8
+  },
+  "is_adult": false
+}

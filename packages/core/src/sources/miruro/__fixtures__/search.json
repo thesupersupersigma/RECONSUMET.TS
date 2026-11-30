@@ -1,0 +1,390 @@
+{
+  "data": [
+    {
+      "id": "wHWR9m4VQ8GLW4GP9_ZTblQXn9f0phB8",
+      "external_ids": {
+        "anilist": [
+          "154587"
+        ],
+        "mal": [
+          "52991"
+        ]
+      },
+      "title": {
+        "romaji": "Sousou no Frieren",
+        "english": "Frieren: Beyond Journey’s End",
+        "native": "葬送のフリーレン"
+      },
+      "format": "TV",
+      "status": "FINISHED",
+      "season_year": 2023,
+      "episode_count": 28,
+      "episode_counts": {
+        "raw": 28,
+        "sub": 28,
+        "dub": 28
+      },
+      "is_adult": false
+    },
+    {
+      "id": "_qKR1QS2YHUdVPZ9FKqrsoPSWjCR0dBd",
+      "external_ids": {
+        "anilist": [
+          "182255"
+        ],
+        "mal": [
+          "59978"
+        ]
+      },
+      "title": {
+        "romaji": "Sousou no Frieren 2nd Season",
+        "english": "Frieren: Beyond Journey’s End Season 2",
+        "native": "葬送のフリーレン 第2期"
+      },
+      "format": "TV",
+      "status": "FINISHED",
+      "season_year": 2026,
+      "episode_count": 10,
+      "episode_counts": {
+        "raw": 10,
+        "sub": 10,
+        "dub": 10
+      },
+      "is_adult": false
+    },
+    {
+      "id": "SK52mdO6qnw8XIYKrONsSFw_u7tCOy0a",
+      "external_ids": {
+        "anilist": [
+          "209939"
+        ],
+        "mal": [
+          "63816"
+        ]
+      },
+      "title": {
+        "romaji": "Sousou no Frieren 3rd Season",
+        "english": null,
+        "native": "葬送のフリーレン 第3期"
+      },
+      "format": "TV",
+      "status": "NOT_YET_RELEASED",
+      "season_year": 2027,
+      "episode_count": null,
+      "episode_counts": {
+        "raw": null,
+        "sub": null,
+        "dub": null
+      },
+      "is_adult": false
+    },
+    {
+      "id": "QlNEQZbAVCaOemkEArD2DxKrhO8GMkLF",
+      "external_ids": {
+        "anilist": [
+          "170068"
+        ],
+        "mal": [
+          "56885"
+        ]
+      },
+      "title": {
+        "romaji": "Sousou no Frieren: ●● no Mahou",
+        "english": null,
+        "native": "葬送のフリーレン ～●●の魔法～"
+      },
+      "format": "ONA",
+      "status": "FINISHED",
+      "season_year": 2023,
+      "episode_count": 12,
+      "episode_counts": {
+        "raw": 24,
+        "sub": null,
+        "dub": null
+      },
+      "is_adult": false
+    },
+    {
+      "id": "-ZpQMEPYqvNLHeGZS6NhUOBgbDO9y2i-",
+      "external_ids": {
+        "anilist": [
+          "189513"
+        ]
+      },
+      "title": {
+        "romaji": "Sousou no Frieren: ●● no Mahou Part 2",
+        "english": null,
+        "native": "葬送のフリーレン ～●●の魔法～ 2クール"
+      },
+      "format": "ONA",
+      "status": "FINISHED",
+      "season_year": 2025,
+      "episode_count": 6,
+      "episode_counts": {
+        "raw": 6,
+        "sub": null,
+        "dub": null
+      },
+      "is_adult": false
+    },
+    {
+      "id": "yFs2kiJ2YmZwGc2dQ_H1uoH8tiyM5FbH",
+      "external_ids": {
+        "anilist": [
+          "206425"
+        ]
+      },
+      "title": {
+        "romaji": "Sousou no Frieren: ●● no Mahou Part 3",
+        "english": null,
+        "native": "葬送のフリーレン ～●●の魔法～ 3クール"
+      },
+      "format": "ONA",
+      "status": "RELEASING",
+      "season_year": 2026,
+      "episode_count": null,
+      "episode_counts": {
+        "raw": null,
+        "sub": null,
+        "dub": null
+      },
+      "is_adult": false
+    },
+    {
+      "id": "sczW2oWhnNDs3rR6XZR5d978-FXXLqj7",
+      "external_ids": {
+        "anilist": [
+          "175977"
+        ],
+        "mal": [
+          "58426"
+        ]
+      },
+      "title": {
+        "romaji": "Shikanoko Nokonoko Koshitantan",
+        "english": "My Deer Friend Nokotan",
+        "native": "しかのこのこのここしたんたん"
+      },
+      "format": "ONA",
+      "status": "FINISHED",
+      "season_year": 2024,
+      "episode_count": 12,
+      "episode_counts": {
+        "raw": 12,
+        "sub": 12,
+        "dub": 12
+      },
+      "is_adult": false
+    },
+    {
+      "id": "8ycECsMIoabtqV-R_-zsGS6AopjREklC",
+      "external_ids": {
+        "anilist": [
+          "124675"
+        ],
+        "mal": [
+          "43007"
+        ]
+      },
+      "title": {
+        "romaji": "Osananajimi ga Zettai ni Makenai Love Come",
+        "english": "Osamake: Romcom Where The Childhood Friend Won't Lose",
+        "native": "幼なじみが絶対に負けないラブコメ"
+      },
+      "format": "TV",
+      "status": "FINISHED",
+      "season_year": 2021,
+      "episode_count": 12,
+      "episode_counts": {
+        "raw": 12,
+        "sub": 12,
+        "dub": null
+      },
+      "is_adult": false
+    },
+    {
+      "id": "ur3ipnd2lHTEy5uUng98P1uqNMYjvFnb",
+      "external_ids": {
+        "anilist": [
+          "129195"
+        ],
+        "mal": [
+          "47158"
+        ]
+      },
+      "title": {
+        "romaji": "Tomodachi no Imouto ga Ore ni dake Uzai",
+        "english": "My Friend's Little Sister Has It In for Me!",
+        "native": "友達の妹が俺にだけウザい"
+      },
+      "format": "TV",
+      "status": "FINISHED",
+      "season_year": 2025,
+      "episode_count": 12,
+      "episode_counts": {
+        "raw": 12,
+        "sub": 12,
+        "dub": null
+      },
+      "is_adult": false
+    },
+    {
+      "id": "AriKOnOTDWR09m9TLWWoFjAt9Yy7qGAn",
+      "external_ids": {
+        "anilist": [
+          "199340"
+        ],
+        "mal": [
+          "62582"
+        ]
+      },
+      "title": {
+        "romaji": "Seishun Buta Yarou wa Dear Friend no Yume wo Minai",
+        "english": "Rascal Does Not Dream of a Dear Friend",
+        "native": "青春ブタ野郎はディアフレンドの夢を見ない"
+      },
+      "format": "MOVIE",
+      "status": "FINISHED",
+      "season_year": 2026,
+      "episode_count": 1,
+      "episode_counts": {
+        "raw": 1,
+        "sub": null,
+        "dub": null
+      },
+      "is_adult": false
+    },
+    {
+      "id": "NDgp2v2vGSAez4YUbthJgDz6rMexuN0B",
+      "external_ids": {
+        "anilist": [
+          "157295"
+        ],
+        "mal": [
+          "53621"
+        ]
+      },
+      "title": {
+        "romaji": "Jijou wo Shiranai Tenkousei ga Guigui Kuru.",
+        "english": "My Clueless First Friend",
+        "native": "事情を知らない転校生がグイグイくる。"
+      },
+      "format": "TV",
+      "status": "FINISHED",
+      "season_year": 2023,
+      "episode_count": 13,
+      "episode_counts": {
+        "raw": 13,
+        "sub": 13,
+        "dub": 13
+      },
+      "is_adult": false
+    },
+    {
+      "id": "gwKa75qm08cthwFX_9CD9PI1RQy9lZ7j",
+      "external_ids": {
+        "anilist": [
+          "211877"
+        ],
+        "mal": [
+          "64131"
+        ]
+      },
+      "title": {
+        "romaji": "Kanojo no Tomodachi",
+        "english": "My Girlfriend's Friend",
+        "native": "彼女の友達"
+      },
+      "format": "TV_SHORT",
+      "status": "RELEASING",
+      "season_year": 2026,
+      "episode_count": 12,
+      "episode_counts": {
+        "raw": 9,
+        "sub": 9,
+        "dub": null
+      },
+      "is_adult": false
+    },
+    {
+      "id": "XkFCwaiULS3lAVQxh2X80I__P-SvraV9",
+      "external_ids": {
+        "anilist": [
+          "19123"
+        ],
+        "mal": [
+          "19123"
+        ]
+      },
+      "title": {
+        "romaji": "ONE PIECE: Episode of Merry - Mou Hitori no Nakama no Monogatari",
+        "english": "One Piece: Episode of Merry - The Tale of One More Friend",
+        "native": "ONE PIECE エピソードオブメリー 〜もうひとりの仲間の物語〜"
+      },
+      "format": "SPECIAL",
+      "status": "FINISHED",
+      "season_year": 2013,
+      "episode_count": 1,
+      "episode_counts": {
+        "raw": 1,
+        "sub": null,
+        "dub": null
+      },
+      "is_adult": false
+    },
+    {
+      "id": "xJvQ4QRyNqRxkGpvC14iLTKwLDDbqQMo",
+      "external_ids": {
+        "anilist": [
+          "20757"
+        ],
+        "mal": [
+          "24855"
+        ]
+      },
+      "title": {
+        "romaji": "Girlfriend (Kari)",
+        "english": "Girl Friend BETA",
+        "native": "ガールフレンド(仮)"
+      },
+      "format": "TV",
+      "status": "FINISHED",
+      "season_year": 2014,
+      "episode_count": 12,
+      "episode_counts": {
+        "raw": 12,
+        "sub": 12,
+        "dub": null
+      },
+      "is_adult": false
+    },
+    {
+      "id": "p5RfgJGWVjC1Plprndf5JO3F9QT_xwtd",
+      "external_ids": {
+        "anilist": [
+          "101369"
+        ],
+        "mal": [
+          "36556"
+        ]
+      },
+      "title": {
+        "romaji": "PEACE MAKER Kurogane: Yuumei",
+        "english": "Peacemaker Kurogane: Friend",
+        "native": "PEACE MAKER 鐵 ～ユウメイ～"
+      },
+      "format": "MOVIE",
+      "status": "FINISHED",
+      "season_year": 2018,
+      "episode_count": 1,
+      "episode_counts": {
+        "raw": 1,
+        "sub": null,
+        "dub": null
+      },
+      "is_adult": false
+    }
+  ],
+  "next_cursor": "c1_7eFawlg0tdobe5LqfU7u_XCeFutdr1e4YQ1wgnR-KH_Il1uO4LxPwZHaJ9gRBuBChJgs-XdH5UqxyjVBi3TOyzUNYiNZpsxU6Rbiq6CdljZJLmJ0YVdOQ7xjR9yz5L4VG5nBUXIh8YRXDJiD2sjnFvjtuoC2OEa3Wbt2xoqcHdjBLoPlriAweg3uaP4G6Wme9U5RB7_gFH0",
+  "has_more": true
+}
