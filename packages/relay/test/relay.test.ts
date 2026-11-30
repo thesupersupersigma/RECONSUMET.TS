@@ -402,3 +402,86 @@ describe('health and metrics', () => {
     expect((await bare.app.request('/metrics', { headers: { authorization: 'Bearer ' } })).status).toBe(404)
   })
 })
+
+describe('source-specific delivery', () => {
+  it('cuts the disguise bytes off playlists, segments and init segments, and drops Range', async () => {
+    up.route('/skip/a.m3u8', (_q, s) =>
+      s.end(
+        Buffer.concat([
+          Buffer.from([1, 2, 3, 4, 5, 6, 7, 8]),
+          Buffer.from('#EXTM3U\n#EXT-X-MAP:URI="init.jpg"\n#EXTINF:4,\nseg.jpg\n'),
+        ]),
+      ),
+    )
+    const media = (body: string) => Buffer.concat([Buffer.alloc(20, 9), Buffer.from(body)])
+    up.route('/skip/init.jpg', (_q, s) => s.writeHead(200, { 'content-type': 'image/jpeg' }).end(media('INIT')))
+    up.route('/skip/seg.jpg', (q, s) =>
+      s
+        .writeHead(200, { 'content-type': 'image/jpeg', 'content-length': 24, 'x-range': q.headers.range ?? '' })
+        .end(media('SEGM')),
+    )
+    const { get } = makeRelay()
+    const t = path({ u: cdn('/skip/a.m3u8'), k: 'playlist', p: { m: 8, s: 20 } }, 'm3u8')
+    const text = await (await get(t)).text()
+    expect(text.startsWith('#EXTM3U')).toBe(true)
+    expect(await (await get(attr(text, '#EXT-X-MAP'))).text()).toBe('INIT')
+    const res = await get(child(uriLines(text)[0]!), { range: 'bytes=0-1' })
+    expect(res.status).toBe(200)
+    expect(res.headers.get('content-length')).toBe('4')
+    expect(await res.text()).toBe('SEGM')
+  })
+
+  it('unwraps UniqueStream keys before they reach the player', async () => {
+    const { createCipheriv, createHash } = await import('node:crypto')
+    const id = 'media-42'
+    const raw = Buffer.from('0123456789abcdef')
+    const h = (l: string) =>
+      createHash('sha256')
+        .update(l + id)
+        .digest()
+        .subarray(0, 16)
+    const c = createCipheriv('aes-128-cbc', h('key'), h('iv'))
+    let seen = ''
+    up.route('/wrap/key.bin', (q, s) => {
+      seen = String(q.headers['x-am-media-id'])
+      s.end(`${Buffer.concat([c.update(raw), c.final()]).toString('base64')}\n`)
+    })
+    const { get } = makeRelay()
+    const res = await get(path({ u: cdn('/wrap/key.bin'), k: 'key', w: id }, 'key'))
+    expect(Buffer.from(await res.arrayBuffer())).toEqual(raw)
+    expect(seen).toBe(id)
+  })
+
+  it('serves a static DASH manifest as HLS: master, media playlist, segments', async () => {
+    up.route('/dash/manifest.mpd', (_q, s) =>
+      s.end(
+        '<MPD><Period><AdaptationSet contentType="video"><SegmentTemplate timescale="1" initialization="i.m4s" media="s_$Number$.m4s"><SegmentTimeline><S d="5"/></SegmentTimeline></SegmentTemplate><Representation id="0" bandwidth="1" codecs="avc1"/></AdaptationSet></Period></MPD>',
+      ),
+    )
+    up.route('/dash/i.m4s', (_q, s) => s.writeHead(200, { 'content-type': 'video/mp4' }).end('INIT'))
+    up.route('/dash/s_1.m4s', (_q, s) => s.end('SEG'))
+    const { get } = makeRelay()
+    const master = await (await get(path({ u: cdn('/dash/manifest.mpd'), k: 'playlist', d: '' }, 'm3u8'))).text()
+    const media = await (await get(child(uriLines(master)[0]!))).text()
+    expect(media).toContain('#EXTINF:5.000000')
+    expect(await (await get(attr(media, '#EXT-X-MAP'))).text()).toBe('INIT')
+    expect(await (await get(child(uriLines(media)[0]!))).text()).toBe('SEG')
+  })
+
+  it('a whole MP4 (kind file) may be bigger than a segment and keeps Range', async () => {
+    up.route('/mp4/a.mp4', (q, s) => {
+      const big = Buffer.alloc(1_200_000, 3)
+      if (q.headers.range)
+        s.writeHead(206, { 'content-range': 'bytes 0-9/1200000', 'content-type': 'video/mp4' }).end(big.subarray(0, 10))
+      else s.writeHead(200, { 'content-type': 'video/mp4', 'content-length': big.length }).end(big)
+    })
+    const { get } = makeRelay()
+    expect((await get(path({ u: cdn('/mp4/a.mp4'), k: 'segment' }, 'mp4'))).status).toBe(502) // over the 1 MB segment cap
+    const full = await get(path({ u: cdn('/mp4/a.mp4'), k: 'file' }, 'mp4'))
+    expect((await full.arrayBuffer()).byteLength).toBe(1_200_000)
+    const part = await get(path({ u: cdn('/mp4/a.mp4'), k: 'file' }, 'mp4'), { range: 'bytes=0-9' })
+    expect(part.status).toBe(206)
+    expect(part.headers.get('content-range')).toBe('bytes 0-9/1200000')
+    await part.body?.cancel()
+  })
+})

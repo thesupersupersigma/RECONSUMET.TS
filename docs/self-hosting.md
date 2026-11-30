@@ -239,6 +239,7 @@ node --env-file=.env packages/api/dist/cli.js keys create dev
 | `RELAY_CHILD_TTL_MIN` | 360 | lifetime of segment links minted while rewriting a playlist |
 | `RELAY_MAX_PLAYLIST_LINES` | 20000 | longer playlists are refused |
 | `RELAY_MAX_SEGMENT_MB` | 64 | biggest segment relayed, MiB |
+| `RELAY_MAX_FILE_MB` | 8192 | biggest whole MP4 relayed, MiB |
 
 **Compose only:** `POSTGRES_PASSWORD` (required), `BIND_ADDR` (127.0.0.1), `API_PORT` (8080), `RELAY_PORT` (8081),
 `RECONSUMET_VERSION` (latest), `API_DOMAIN` / `RELAY_DOMAIN` (caddy profile). **Dev CLI only:** `RECONSUMET_DATA_DIR`

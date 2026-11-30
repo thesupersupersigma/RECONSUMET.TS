@@ -12,6 +12,7 @@
 // RELAY_CHILD_TTL_MIN       lifetime of the tokens minted while rewriting a playlist, minutes, default 360
 // RELAY_MAX_PLAYLIST_LINES  longer playlists are refused, default 20000
 // RELAY_MAX_SEGMENT_MB      size cap for segments and init segments, MiB, default 64
+// RELAY_MAX_FILE_MB         size cap for whole MP4 files, MiB, default 8192
 
 export interface RelayConfig {
   /** Current secret first (used to seal child tokens), then the previous one. */
@@ -27,6 +28,7 @@ export interface RelayConfig {
   childTtlMs: number
   maxPlaylistLines: number
   maxSegmentBytes: number
+  maxFileBytes: number
 }
 
 type Env = Record<string, string | undefined>
@@ -69,5 +71,6 @@ export function loadConfig(env: Env = process.env): RelayConfig {
     childTtlMs: num(env, 'RELAY_CHILD_TTL_MIN', 360) * 60_000,
     maxPlaylistLines: num(env, 'RELAY_MAX_PLAYLIST_LINES', 20_000),
     maxSegmentBytes: num(env, 'RELAY_MAX_SEGMENT_MB', 64) * 1024 * 1024,
+    maxFileBytes: num(env, 'RELAY_MAX_FILE_MB', 8192) * 1024 * 1024,
   }
 }
