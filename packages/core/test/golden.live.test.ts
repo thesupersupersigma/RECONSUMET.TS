@@ -22,6 +22,7 @@ it('golden set matches on the live sites', { timeout: 30 * 60_000 }, async () =>
     media: {} as Record<number, unknown>,
     catalog: {} as Record<number, CatalogEntry | null>,
     search: {} as Record<string, SearchResult[]>,
+    lookup: {} as Record<string, SearchResult | null>,
   }
   const deps = {
     media: async (id: number) => {
@@ -54,6 +55,7 @@ it('golden set matches on the live sites', { timeout: 30 * 60_000 }, async () =>
   try {
     for (const c of goldenCases()) {
       for (const id of GOLDEN_SOURCES) {
+        if (!(id in c.expected)) continue
         const s = sources.get(id)
         if (!s) throw new Error(id)
         const recording = {
@@ -63,6 +65,13 @@ it('golden set matches on the live sites', { timeout: 30 * 60_000 }, async () =>
             rec.search[`${s.id}|${q}`] = r
             return r
           },
+          ...(s.lookup && {
+            lookup: async (ids: { anilistId: number; malId?: number }) => {
+              const r = (await s.lookup?.(ids)) ?? null
+              rec.lookup[`${s.id}|${ids.anilistId}`] = r
+              return r
+            },
+          }),
         }
         rows.push({ c, source: id, got: await matchSource(c.anilistId, recording, deps) })
       }

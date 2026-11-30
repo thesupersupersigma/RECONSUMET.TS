@@ -2,6 +2,7 @@
 // neither read the upstream URL (Re:Anime HD-1 URLs embed our IP) nor change it. Shared secret RELAY_SECRET;
 // openToken takes several secrets so a rotation accepts current + previous.
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto'
+import type { Stream } from './sources/types.ts'
 
 /** file = a whole MP4 (no segment size cap). */
 export type TokenKind = 'playlist' | 'segment' | 'key' | 'init' | 'subtitle' | 'file'
@@ -56,4 +57,32 @@ export function openToken(sealed: string, secrets: string[]): RelayToken | null 
     } catch {}
   }
   return null
+}
+
+/** What the relay needs to play `st` (everything but the expiry). `source` = source id, `ip` = viewer binding. */
+export function streamToken(st: Stream, source: string, ip?: string): Omit<RelayToken, 'e'> {
+  return {
+    u: st.url,
+    k: st.type === 'hls' ? 'playlist' : 'file',
+    h: st.headers,
+    s: source,
+    ...(st.playlistKey ? { x: st.playlistKey } : {}),
+    ...(st.skip ? { p: { m: st.skip.playlist, s: st.skip.segment } } : {}),
+    ...(st.keyMediaId ? { w: st.keyMediaId } : {}),
+    ...(st.dash ? { d: '' } : {}),
+    ...(st.tier ? { t: st.tier } : {}),
+    ...(ip ? { ip } : {}),
+  }
+}
+
+/** Same for a subtitle, fetched the way the server's first stream is. */
+export function subtitleToken(url: string, st: Stream | undefined, source: string, ip?: string): Omit<RelayToken, 'e'> {
+  return {
+    u: url,
+    k: 'subtitle',
+    h: st?.headers ?? {},
+    s: source,
+    ...(st?.tier ? { t: st.tier } : {}),
+    ...(ip ? { ip } : {}),
+  }
 }

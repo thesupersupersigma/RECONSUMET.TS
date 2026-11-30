@@ -13,6 +13,8 @@ import {
   type StreamResult,
   sealToken,
   streamingEpisodeExtras,
+  streamToken,
+  subtitleToken,
   trustList,
 } from '@reconsumet/core'
 import { type Db, latestHealth, PgCatalogStore, pgCache, pgMappingStore, verifyApiKey } from '@reconsumet/db'
@@ -408,22 +410,7 @@ export function createApp(deps: AppDeps) {
                   ...(sv.intro ? { intro: sv.intro } : {}),
                   ...(sv.outro ? { outro: sv.outro } : {}),
                   streams: streams.map((st) => ({
-                    url: relayUrl(
-                      {
-                        u: st.url,
-                        k: st.type === 'hls' ? 'playlist' : 'file',
-                        h: st.headers,
-                        s: s.id,
-                        ...(st.playlistKey ? { x: st.playlistKey } : {}),
-                        ...(st.skip ? { p: { m: st.skip.playlist, s: st.skip.segment } } : {}),
-                        ...(st.keyMediaId ? { w: st.keyMediaId } : {}),
-                        ...(st.dash ? { d: '' } : {}),
-                        ...(st.tier ? { t: st.tier } : {}),
-                        ...(ip ? { ip } : {}),
-                      },
-                      st.type === 'hls' ? 'm3u8' : 'mp4',
-                      expires,
-                    ),
+                    url: relayUrl(streamToken(st, s.id, ip), st.type === 'hls' ? 'm3u8' : 'mp4', expires),
                     type: st.type,
                     quality: st.quality,
                     ...(st.audioLang ? { audioLang: st.audioLang } : {}),
@@ -433,18 +420,7 @@ export function createApp(deps: AppDeps) {
                     label: sub.label,
                     format: sub.format,
                     default: sub.default,
-                    url: relayUrl(
-                      {
-                        u: sub.url,
-                        k: 'subtitle',
-                        h: first?.headers ?? {},
-                        s: s.id,
-                        ...(first?.tier ? { t: first.tier } : {}),
-                        ...(ip ? { ip } : {}),
-                      },
-                      sub.format,
-                      expires,
-                    ),
+                    url: relayUrl(subtitleToken(sub.url, first, s.id, ip), sub.format, expires),
                   })),
                 }
               })

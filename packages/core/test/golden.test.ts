@@ -12,6 +12,8 @@ const rec = JSON.parse(readFileSync(RECORDING, 'utf8')) as {
   media: Record<string, AniListMedia | null>
   catalog: Record<string, CatalogEntry | null>
   search: Record<string, SearchResult[]>
+  /** Only for sources with lookup(); key = "<source>|<anilistId>". */
+  lookup?: Record<string, SearchResult | null>
 }
 
 const deps = {
@@ -24,6 +26,13 @@ const deps = {
 
 const replay = (id: string) => ({
   id,
+  ...(Object.keys(rec.lookup ?? {}).some((k) => k.startsWith(`${id}|`)) && {
+    lookup: async ({ anilistId }: { anilistId: number }) => {
+      const r = rec.lookup?.[`${id}|${anilistId}`]
+      if (r === undefined) throw new Error(`not recorded: ${id} lookup ${anilistId}`)
+      return r
+    },
+  }),
   search: async (q: string) => {
     const r = rec.search[`${id}|${q}`]
     if (!r) throw new Error(`not recorded: ${id} search "${q}"`)
@@ -35,6 +44,7 @@ describe('golden set (recorded)', () => {
   const rows: Parameters<typeof report>[0] = []
   for (const c of goldenCases()) {
     for (const source of GOLDEN_SOURCES) {
+      if (!(source in c.expected)) continue
       it(`${source} ${c.anilistId} ${c.note}`, async () => {
         const got = await matchSource(c.anilistId, replay(source), deps)
         rows.push({ c, source, got })
