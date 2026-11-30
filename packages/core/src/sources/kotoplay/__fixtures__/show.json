@@ -1,0 +1,55 @@
+{
+  "slug": "one-piece-odmau",
+  "anime": [
+    {
+      "id": 1642,
+      "slug": "one-piece-odmau",
+      "title": "One Piece",
+      "ani_id": 21,
+      "chapters": [
+        {
+          "id": 30298,
+          "chapter_number": "1",
+          "title": "I&#39;m Luffy! The Man Who&#39;s Gonna Be King of the Pirates!",
+          "jp_title": "Ore wa Luffy! Kaizoku Ou ni Naru Otoko Da!",
+          "is_filler": 0,
+          "is_sub": 1,
+          "is_dub": 1,
+          "s_id": 2142,
+          "mal_id": 21,
+          "updated_at": 1795544323
+        },
+        {
+          "id": 30299,
+          "chapter_number": "2",
+          "title": "Enter the Great Swordsman! Pirate Hunter Roronoa Zoro!",
+          "jp_title": "Daikengou Arawaru! Kaizokugari Roronoa Zoro",
+          "is_filler": 0,
+          "is_sub": 1,
+          "is_dub": 1,
+          "s_id": 2143,
+          "mal_id": 21,
+          "updated_at": 1795543319
+        },
+        {
+          "id": 135526,
+          "chapter_number": "1180",
+          "title": "Episode 1180",
+          "jp_title": "Episode 1180",
+          "is_filler": 0,
+          "is_sub": 1,
+          "is_dub": 0,
+          "s_id": 233066,
+          "mal_id": 21,
+          "updated_at": 1795544114
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "slug": "fullmetal-alchemist-brotherhood-9s0fl",
+      "title": "Fullmetal Alchemist: Brotherhood",
+      "ani_id": 5114
+    }
+  ]
+}

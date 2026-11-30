@@ -1,0 +1,215 @@
+{
+  "anime": [
+    {
+      "id": 6180,
+      "slug": "sousou-no-frieren-marumaru-no-mahou-mini-anime-5pfgv",
+      "title": "Sousou no Frieren - Marumaru no Mahou (Mini Anime)",
+      "alternative": "Sousou no Frieren: no Mahou",
+      "rating": "PG-13",
+      "type": "ONA",
+      "year": 2023,
+      "episodes": "",
+      "ep_count": 23,
+      "genres": [
+        {
+          "slug": "fantasy",
+          "name": "Fantasy"
+        },
+        {
+          "slug": "comedy",
+          "name": "Comedy"
+        }
+      ],
+      "mal_id": 56885,
+      "ani_id": 170068,
+      "sub_count": 23,
+      "dub_count": 0
+    },
+    {
+      "id": 6351,
+      "slug": "frieren-beyond-journey-s-end-c6fbj",
+      "title": "Frieren: Beyond Journey's End",
+      "alternative": "Sousou no Frieren",
+      "rating": "PG-13",
+      "type": "TV",
+      "year": 2023,
+      "episodes": "28",
+      "ep_count": 28,
+      "genres": [
+        {
+          "slug": "adventure",
+          "name": "Adventure"
+        },
+        {
+          "slug": "fantasy",
+          "name": "Fantasy"
+        },
+        {
+          "slug": "shounen",
+          "name": "Shounen"
+        },
+        {
+          "slug": "drama",
+          "name": "Drama"
+        }
+      ],
+      "mal_id": 52991,
+      "ani_id": 154587,
+      "sub_count": 28,
+      "dub_count": 28
+    },
+    {
+      "id": 8384,
+      "slug": "frieren-beyond-journey-s-end-season-2-cp7ym",
+      "title": "Frieren: Beyond Journey's End Season 2",
+      "alternative": "Sousou no Frieren 2nd Season",
+      "rating": "PG-13",
+      "type": "TV",
+      "year": 2026,
+      "episodes": "10",
+      "ep_count": 10,
+      "genres": [
+        {
+          "slug": "adventure",
+          "name": "Adventure"
+        },
+        {
+          "slug": "fantasy",
+          "name": "Fantasy"
+        },
+        {
+          "slug": "shounen",
+          "name": "Shounen"
+        },
+        {
+          "slug": "drama",
+          "name": "Drama"
+        }
+      ],
+      "mal_id": 59978,
+      "ani_id": 182255,
+      "sub_count": 10,
+      "dub_count": 10
+    },
+    {
+      "id": 2511,
+      "slug": "one-piece-recap-10hdm",
+      "title": "One Piece Recap",
+      "alternative": "One Piece Recap",
+      "rating": "PG-13",
+      "type": "OVA",
+      "year": 2010,
+      "episodes": "",
+      "ep_count": 1,
+      "genres": [
+        {
+          "slug": "action",
+          "name": "Action"
+        },
+        {
+          "slug": "adventure",
+          "name": "Adventure"
+        },
+        {
+          "slug": "fantasy",
+          "name": "Fantasy"
+        },
+        {
+          "slug": "comedy",
+          "name": "Comedy"
+        },
+        {
+          "slug": "shounen",
+          "name": "Shounen"
+        },
+        {
+          "slug": "super-power",
+          "name": "Super Power"
+        }
+      ],
+      "mal_id": 8171,
+      "ani_id": null,
+      "sub_count": 1,
+      "dub_count": 0
+    },
+    {
+      "id": 3817,
+      "slug": "overflow-tv-ver-rcysm",
+      "title": "Overflow (TV ver.)",
+      "alternative": "Overflow",
+      "rating": "R+",
+      "type": "TV",
+      "year": 2020,
+      "episodes": "8",
+      "ep_count": 8,
+      "genres": [
+        {
+          "slug": "romance",
+          "name": "Romance"
+        },
+        {
+          "slug": "ecchi",
+          "name": "Ecchi"
+        }
+      ],
+      "mal_id": 40746,
+      "ani_id": 113417,
+      "sub_count": 8,
+      "dub_count": 0
+    },
+    {
+      "id": 6825,
+      "slug": "overflow-uncensored-oyvgz",
+      "title": "Overflow (Uncensored)",
+      "alternative": "Overflow (Uncensored)",
+      "rating": "Rx",
+      "type": "TV",
+      "year": 2020,
+      "episodes": "8",
+      "ep_count": 8,
+      "genres": [
+        {
+          "slug": "romance",
+          "name": "Romance"
+        },
+        {
+          "slug": "ecchi",
+          "name": "Ecchi"
+        }
+      ],
+      "mal_id": null,
+      "ani_id": null,
+      "sub_count": 8,
+      "dub_count": 0
+    },
+    {
+      "id": 9110,
+      "slug": "the-lonely-snow-widow-and-the-cursed-ring-59692",
+      "title": "The Lonely Snow Widow and the Cursed Ring",
+      "alternative": "Hitozukiai ga Nigate na Miboujin no Yukionna-san to Noroi no Yubiwa",
+      "rating": "R+",
+      "type": "ONA",
+      "year": 2026,
+      "episodes": "8",
+      "ep_count": 7,
+      "genres": [
+        {
+          "slug": "fantasy",
+          "name": "Fantasy"
+        },
+        {
+          "slug": "hentai",
+          "name": "Hentai"
+        }
+      ],
+      "mal_id": 64298,
+      "ani_id": 212667,
+      "sub_count": 7,
+      "dub_count": 7
+    }
+  ],
+  "ids": [],
+  "page": 1,
+  "per": 30,
+  "has_more": false
+}
