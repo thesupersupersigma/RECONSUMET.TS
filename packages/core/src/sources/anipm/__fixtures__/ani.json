@@ -1,0 +1,41 @@
+{
+ "anilistId": "154587",
+ "malId": "52991",
+ "title": "Frieren: Beyond Journey’s End",
+ "romaji": "Sousou no Frieren",
+ "native": "葬送のフリーレン",
+ "year": 2023,
+ "type": "TV",
+ "genres": [
+  "Adventure",
+  "Drama",
+  "Fantasy"
+ ],
+ "episodeCount": 28,
+ "episodes": [
+  {
+   "number": 1,
+   "title": "The Journey's End",
+   "sub": true,
+   "dub": true
+  },
+  {
+   "number": 2,
+   "title": "It Didn't Have to Be Magic...",
+   "sub": true,
+   "dub": true
+  },
+  {
+   "number": 3,
+   "title": "Killing Magic",
+   "sub": true,
+   "dub": true
+  },
+  {
+   "number": 4,
+   "title": "The Land Where Souls Rest",
+   "sub": true,
+   "dub": true
+  }
+ ]
+}

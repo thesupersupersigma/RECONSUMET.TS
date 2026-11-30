@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "source": "anilist",
+ "id": 154587,
+ "episode": 1,
+ "requestedLanguage": "sub",
+ "effectiveLanguage": "sub",
+ "availability": {
+  "sub": true,
+  "dub": true
+ },
+ "skip": {
+  "op": {
+   "start": 2.55,
+   "end": 89.99
+  },
+  "ed": {
+   "start": 1459.96,
+   "end": 1553.32
+  },
+  "dur": 1559.92,
+  "source": "archive",
+  "channel": "sub"
+ },
+ "settlarSelection": "fake-selection",
+ "routeId": "frieren-beyond-journeys-end-154587-hssfnp"
+}

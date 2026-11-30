@@ -1,0 +1,35 @@
+{
+ "sessionId": "viewer",
+ "expiresAt": 1796100369,
+ "title": "Frieren: Beyond Journey’s End — Episode 1",
+ "provider": "anipm",
+ "source": "https://media.settlar.io/v1/object/fake-master",
+ "kind": "hls",
+ "audioLang": "ja",
+ "subtitles": [
+  {
+   "url": "https://media.settlar.io/v1/object/fake-sub0",
+   "label": "English [keenoe]",
+   "srclang": "en",
+   "default": false,
+   "autoSelect": false,
+   "pick": "ass",
+   "assUrl": "https://media.settlar.io/v1/object/fake-ass0"
+  },
+  {
+   "url": "https://media.settlar.io/v1/object/fake-sub1",
+   "label": "English",
+   "srclang": "en",
+   "default": true,
+   "pick": "plain"
+  },
+  {
+   "url": "https://media.settlar.io/v1/object/fake-sub2",
+   "label": "Arabic",
+   "srclang": "ar",
+   "default": false,
+   "autoSelect": false
+  }
+ ],
+ "keyProof": "fake"
+}

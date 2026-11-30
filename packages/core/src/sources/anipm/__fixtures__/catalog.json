@@ -1,0 +1,56 @@
+{
+ "items": [
+  {
+   "anilistId": "154587",
+   "malId": 52991,
+   "title": "Frieren: Beyond Journey’s End",
+   "native": "葬送のフリーレン",
+   "providerTitles": [
+    "Frieren: Beyond Journey’s End",
+    "Sousou no Frieren",
+    "葬送のフリーレン"
+   ],
+   "year": 2023,
+   "type": "TV",
+   "genres": [
+    "Adventure",
+    "Drama",
+    "Fantasy"
+   ],
+   "episodeCount": 28
+  },
+  {
+   "anilistId": "182255",
+   "malId": 59978,
+   "title": "Frieren: Beyond Journey's End Season 2",
+   "native": "葬送のフリーレン 第2期",
+   "providerTitles": [
+    "Frieren: Beyond Journey's End Season 2",
+    "葬送のフリーレン 第2期",
+    "Sousou no Frieren 2nd Season"
+   ],
+   "year": 2026,
+   "type": "TV",
+   "genres": [
+    "Adventure",
+    "Drama",
+    "Fantasy",
+    "Shounen"
+   ],
+   "episodeCount": 10
+  }
+ ],
+ "page": 1,
+ "lastPage": 1,
+ "total": 3,
+ "hasNextPage": false,
+ "availability": {
+  "rows": 3,
+  "sourced": 3,
+  "unavailable": 0,
+  "music": 0,
+  "unreleased": 0,
+  "no-known-source": 0,
+  "no-episodes": 0
+ }
+}

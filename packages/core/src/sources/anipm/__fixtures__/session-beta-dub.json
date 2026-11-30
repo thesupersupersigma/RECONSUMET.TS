@@ -1,0 +1,28 @@
+{
+ "sessionId": "viewer",
+ "expiresAt": 1796100365,
+ "title": "Frieren: Beyond Journey’s End",
+ "provider": "beta",
+ "source": "https://embed.settlar.io/backup/v1/h/fake-master",
+ "kind": "hls",
+ "audioLang": "en",
+ "subtitles": [
+  {
+   "url": "https://embed.settlar.io/backup/v1/h/fake-sub0",
+   "label": "English [ToonsHub]",
+   "srclang": "en",
+   "autoSelect": false
+  },
+  {
+   "url": "https://embed.settlar.io/backup/v1/h/fake-sub1",
+   "label": "CC (dub)",
+   "srclang": "en"
+  },
+  {
+   "url": "https://embed.settlar.io/backup/v1/h/fake-sub2",
+   "label": "Arabic [ToonsHub]",
+   "srclang": "ar",
+   "autoSelect": false
+  }
+ ]
+}

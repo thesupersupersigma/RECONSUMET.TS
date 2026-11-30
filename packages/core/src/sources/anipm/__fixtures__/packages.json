@@ -1,0 +1,34 @@
+{
+ "anilistId": 154587,
+ "generatedAt": "2026-11-30T22:29:24.110Z",
+ "configured": true,
+ "episodes": {
+  "1": {
+   "key": "a154587e1",
+   "sub": true,
+   "dub": true,
+   "subhard": true,
+   "subhardFirst": true,
+   "subOwn": false,
+   "dubOwn": false
+  },
+  "2": {
+   "key": "a154587e2",
+   "sub": true,
+   "dub": true,
+   "subhard": true,
+   "subhardFirst": true,
+   "subOwn": false,
+   "dubOwn": false
+  },
+  "3": {
+   "key": "a154587e3",
+   "sub": true,
+   "dub": true,
+   "subhard": true,
+   "subhardFirst": true,
+   "subOwn": false,
+   "dubOwn": false
+  }
+ }
+}

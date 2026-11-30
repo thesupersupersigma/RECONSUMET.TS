@@ -1,4 +1,5 @@
 export { animex, createAnimeX } from './animex/index.ts'
+export { anipm, createAniPm } from './anipm/index.ts'
 export { anizone, createAniZone } from './anizone/index.ts'
 export { checkHealth } from './health.ts'
 export { createKaa, kaa } from './kaa/index.ts'

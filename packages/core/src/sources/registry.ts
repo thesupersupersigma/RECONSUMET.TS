@@ -2,6 +2,7 @@ import { ANILIST_HOST_RULE } from '../anilist/client.ts'
 import { createFetcher, type Fetcher } from '../fetch/index.ts'
 import type { FetcherConfig, HostRule } from '../fetch/types.ts'
 import { animex } from './animex/index.ts'
+import { anipm } from './anipm/index.ts'
 import { anizone } from './anizone/index.ts'
 import { kaa } from './kaa/index.ts'
 import { kawaiianime } from './kawaiianime/index.ts'
@@ -23,6 +24,7 @@ export const SOURCES: SourceDefinition[] = [
   meguanime,
   animex,
   kaa,
+  anipm,
 ]
 
 export function getSourceDefinition(id: string): SourceDefinition {
