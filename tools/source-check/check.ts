@@ -66,7 +66,8 @@ const server = await new Promise<ReturnType<typeof serve>>((resolve) => {
 const url = (token: Parameters<typeof sealToken>[0], ext: string) => `${base}/${sealToken(token, SECRET)}.${ext}`
 const HOUR = 3_600_000
 
-async function decode(u: string, audioLang?: string) {
+/** 8 s from `at`. The start alone proves little: some sites store only the first segment of an episode. */
+async function decode(u: string, audioLang?: string, at = 0) {
   const { stderr } = await run(
     'ffmpeg',
     [
@@ -74,6 +75,11 @@ async function decode(u: string, audioLang?: string) {
       'info',
       '-hide_banner',
       ...(u.endsWith('.m3u8') ? ['-allowed_extensions', 'ALL'] : []), // an HLS-only option
+      '-analyzeduration',
+      '30M', // some files carry the audio seconds behind the picture
+      '-probesize',
+      '50M',
+      ...(at ? ['-ss', String(at)] : []),
       '-t',
       '8',
       '-i',
@@ -81,7 +87,7 @@ async function decode(u: string, audioLang?: string) {
       '-map',
       '0:v:0',
       '-map',
-      audioLang ? `0:a:m:language:${audioLang}` : '0:a:0?', // the sub/dub track the player would select
+      audioLang ? `0:a:m:language:${audioLang}` : '0:a:0', // the sub/dub track the player would select
       '-f',
       'null',
       '-',
@@ -96,7 +102,8 @@ async function decode(u: string, audioLang?: string) {
       ?.pop()
       ?.match(/\d+/)?.[0] ?? 0,
   )
-  return { video: stream('Video'), audio: stream('Audio'), frames, ok: frames > 20 }
+  const [h = 0, m = 0, s = 0] = (stderr.match(/Duration: (\d+):(\d+):(\d+)/) ?? []).slice(1).map(Number)
+  return { video: stream('Video'), audio: stream('Audio'), frames, seconds: h * 3600 + m * 60 + s, ok: frames > 100 }
 }
 
 async function subtitle(u: string, format: string) {
@@ -149,6 +156,11 @@ for (const c of cases) {
           url({ ...streamToken(st, source.id), e: Date.now() + HOUR }, st.type === 'hls' ? 'm3u8' : 'mp4'),
         )
         if (!(out.play as { ok: boolean }).ok) throw new Error('too few frames decoded')
+        const { seconds } = out.play as { seconds: number }
+        const u = url({ ...streamToken(st, source.id), e: Date.now() + HOUR }, st.type === 'hls' ? 'm3u8' : 'mp4')
+        const middle = await decode(u, st.audioLang, Math.max(60, Math.floor(seconds / 2)))
+        out.middle = `${middle.frames} frames at ${Math.floor(seconds / 2)} of ${seconds} s`
+        if (!middle.ok) throw new Error(`the middle does not play (${out.middle})`)
         const subs = []
         for (const s of sv.subtitles.slice(0, 2))
           subs.push(
