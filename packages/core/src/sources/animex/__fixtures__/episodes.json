@@ -1,0 +1,82 @@
+[
+ {
+  "number": 1,
+  "titles": {
+   "ja": "ハローデイジー",
+   "x-jat": "Hello Daisy"
+  },
+  "hasSub": true,
+  "hasDub": true
+ },
+ {
+  "number": 2,
+  "titles": {
+   "ja": "プレイヤー達",
+   "x-jat": "Player-tachi"
+  },
+  "hasSub": true,
+  "hasDub": true
+ },
+ {
+  "number": 3,
+  "titles": {
+   "ja": "美味しい料理でみんな幸せ",
+   "x-jat": "Oishii Ryouri de Minna Shiawase"
+  },
+  "hasSub": true,
+  "hasDub": true
+ },
+ {
+  "number": 4,
+  "titles": {
+   "ja": "探偵と殺人事件",
+   "x-jat": "Tantei to Satsujin Jiken"
+  },
+  "hasSub": true,
+  "hasDub": true
+ },
+ {
+  "number": 5,
+  "titles": {
+   "ja": "不可思議なキャンディー",
+   "x-jat": "Fukashigi na Candy"
+  },
+  "hasSub": true,
+  "hasDub": true
+ },
+ {
+  "number": 6,
+  "titles": {
+   "ja": "大きな竜と中華な少女",
+   "x-jat": "Ooki na Ryuu to Chuuka na Shoujo"
+  },
+  "hasSub": true,
+  "hasDub": false
+ },
+ {
+  "number": 7,
+  "titles": {
+   "ja": "ネガティブとポジティブ",
+   "x-jat": "Negative to Positive"
+  },
+  "hasSub": true,
+  "hasDub": false
+ },
+ {
+  "number": 8,
+  "titles": {
+   "ja": "ラズリーヌドリーム",
+   "x-jat": "Lazuline Dream"
+  },
+  "hasSub": true,
+  "hasDub": false
+ },
+ {
+  "number": 9,
+  "titles": {
+   "en": "Episode 9"
+  },
+  "hasSub": true,
+  "hasDub": false
+ }
+]

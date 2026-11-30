@@ -1,0 +1,19 @@
+{
+ "data": {
+  "anime": {
+   "id": "frieren-beyond-journey-s-end-faato",
+   "anilistId": 154587,
+   "titleRomaji": "Sousou no Frieren",
+   "titleEnglish": "Frieren: Beyond Journey’s End",
+   "format": "TV",
+   "episodeCount": 28,
+   "seasonYear": 2023,
+   "isAdult": false,
+   "genres": [
+    "Adventure",
+    "Drama",
+    "Fantasy"
+   ]
+  }
+ }
+}

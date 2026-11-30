@@ -1,0 +1,95 @@
+{
+ "data": {
+  "catalogAnime": {
+   "items": [
+    {
+     "id": "frieren-beyond-journey-s-end-faato",
+     "anilistId": 154587,
+     "titleRomaji": "Sousou no Frieren",
+     "titleEnglish": "Frieren: Beyond Journey’s End",
+     "format": "TV",
+     "episodeCount": 28,
+     "seasonYear": 2023,
+     "isAdult": false,
+     "genres": [
+      "Adventure",
+      "Drama",
+      "Fantasy"
+     ]
+    },
+    {
+     "id": "frieren-beyond-journey-s-end-season-2-9kqdf",
+     "anilistId": 182255,
+     "titleRomaji": "Sousou no Frieren 2nd Season",
+     "titleEnglish": "Frieren: Beyond Journey’s End Season 2",
+     "format": "TV",
+     "episodeCount": 10,
+     "seasonYear": 2026,
+     "isAdult": false,
+     "genres": [
+      "Adventure",
+      "Drama",
+      "Fantasy"
+     ]
+    },
+    {
+     "id": "sousou-no-frieren-3rd-season-ssadj",
+     "anilistId": 209939,
+     "titleRomaji": "Sousou no Frieren 3rd Season",
+     "titleEnglish": null,
+     "format": "TV",
+     "episodeCount": null,
+     "seasonYear": 2027,
+     "isAdult": false,
+     "genres": [
+      "Adventure",
+      "Drama",
+      "Fantasy"
+     ]
+    },
+    {
+     "id": "sousou-no-frieren-no-mahou-wxsln",
+     "anilistId": 170068,
+     "titleRomaji": "Sousou no Frieren: ●● no Mahou",
+     "titleEnglish": null,
+     "format": "ONA",
+     "episodeCount": 12,
+     "seasonYear": 2023,
+     "isAdult": false,
+     "genres": [
+      "Comedy",
+      "Fantasy"
+     ]
+    },
+    {
+     "id": "sousou-no-frieren-no-mahou-part-2-672t5",
+     "anilistId": 189513,
+     "titleRomaji": "Sousou no Frieren: ●● no Mahou Part 2",
+     "titleEnglish": null,
+     "format": "ONA",
+     "episodeCount": 6,
+     "seasonYear": 2025,
+     "isAdult": false,
+     "genres": [
+      "Comedy",
+      "Fantasy"
+     ]
+    },
+    {
+     "id": "sousou-no-frieren-no-mahou-part-3-wgn1q",
+     "anilistId": 206425,
+     "titleRomaji": "Sousou no Frieren: ●● no Mahou Part 3",
+     "titleEnglish": null,
+     "format": "ONA",
+     "episodeCount": 6,
+     "seasonYear": 2026,
+     "isAdult": false,
+     "genres": [
+      "Comedy",
+      "Fantasy"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -14,7 +14,16 @@ export interface GoldenCase {
   expected: Record<string, Expected | null>
 }
 
-export const GOLDEN_SOURCES = ['reanime', 'anizone', 'kotoplay', 'kawaiianime', 'miruro', 'pahenime', 'meguanime']
+export const GOLDEN_SOURCES = [
+  'reanime',
+  'anizone',
+  'kotoplay',
+  'kawaiianime',
+  'miruro',
+  'pahenime',
+  'meguanime',
+  'animex',
+]
 
 export const goldenCases = (): GoldenCase[] =>
   JSON.parse(readFileSync(new URL('../src/match/__fixtures__/golden.json', import.meta.url), 'utf8')).cases

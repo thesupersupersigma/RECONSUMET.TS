@@ -1,6 +1,7 @@
 import { ANILIST_HOST_RULE } from '../anilist/client.ts'
 import { createFetcher, type Fetcher } from '../fetch/index.ts'
 import type { FetcherConfig, HostRule } from '../fetch/types.ts'
+import { animex } from './animex/index.ts'
 import { anizone } from './anizone/index.ts'
 import { kawaiianime } from './kawaiianime/index.ts'
 import { kotoplay } from './kotoplay/index.ts'
@@ -11,7 +12,16 @@ import { reanime } from './reanime/index.ts'
 import type { Source, SourceDefinition } from './types.ts'
 
 /** Every source, in default preference order. */
-export const SOURCES: SourceDefinition[] = [reanime, anizone, kotoplay, kawaiianime, miruro, pahenime, meguanime]
+export const SOURCES: SourceDefinition[] = [
+  reanime,
+  anizone,
+  kotoplay,
+  kawaiianime,
+  miruro,
+  pahenime,
+  meguanime,
+  animex,
+]
 
 export function getSourceDefinition(id: string): SourceDefinition {
   const def = SOURCES.find((s) => s.id === id)

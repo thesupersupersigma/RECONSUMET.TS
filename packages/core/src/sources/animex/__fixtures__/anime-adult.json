@@ -1,0 +1,20 @@
+{
+ "data": {
+  "anime": {
+   "id": "redo-of-healer-uw5eh",
+   "anilistId": 113425,
+   "titleRomaji": "Kaifuku Jutsushi no Yarinaoshi",
+   "titleEnglish": "Redo of Healer",
+   "format": "TV",
+   "episodeCount": 12,
+   "seasonYear": 2021,
+   "isAdult": true,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Ecchi",
+    "Fantasy"
+   ]
+  }
+ }
+}

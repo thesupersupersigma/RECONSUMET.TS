@@ -1,0 +1,31 @@
+{
+ "source": [
+  {
+   "src": "https://s-90.bcdn1.se/i/9f90e474-ae25-4b9e-8563-227e682d505f/master.txt?token=FAKE",
+   "label": "both"
+  }
+ ],
+ "tracks": [
+  {
+   "url": "https://s.anicdn.se/uploads/attachments/9f90e474-ae25-4b9e-8563-227e682d505f/sub_en.ass",
+   "vtt_url": "https://s.anicdn.se/uploads/attachments/9f90e474-ae25-4b9e-8563-227e682d505f/sub_en.vtt",
+   "label": "English",
+   "default": true
+  },
+  {
+   "url": "https://s.anicdn.se/uploads/attachments/9f90e474-ae25-4b9e-8563-227e682d505f/ai_dub.ass",
+   "vtt_url": "https://s.anicdn.se/uploads/attachments/9f90e474-ae25-4b9e-8563-227e682d505f/ai_dub.vtt",
+   "label": "English (AI Dub)",
+   "default": false
+  },
+  {
+   "url": "",
+   "vtt_url": "https://img.anicdn.se/uploads/attachments/9f90e474-ae25-4b9e-8563-227e682d505f/storyboard.vtt",
+   "label": "chapter",
+   "default": false
+  }
+ ],
+ "font": [
+  "https://fs.anicdn.se/uploads/assets/d2Vsb3ZlYm9vYmllc2RvbnR3ZQ/Aver.ttf"
+ ]
+}
