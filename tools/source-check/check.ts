@@ -86,7 +86,7 @@ async function decode(u: string, audioLang?: string) {
       'null',
       '-',
     ],
-    { timeout: 240_000, maxBuffer: 8 << 20 },
+    { timeout: 240_000, killSignal: 'SIGKILL', maxBuffer: 8 << 20 },
   )
   const stream = (k: string) =>
     stderr.match(new RegExp(`Stream #\\S+.*?: ${k}: .*`))?.[0].replace(/^Stream #\S+\s*/, '')
