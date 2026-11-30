@@ -4,13 +4,14 @@ import type { FetcherConfig, HostRule } from '../fetch/types.ts'
 import { anizone } from './anizone/index.ts'
 import { kawaiianime } from './kawaiianime/index.ts'
 import { kotoplay } from './kotoplay/index.ts'
+import { meguanime } from './meguanime/index.ts'
 import { miruro } from './miruro/index.ts'
 import { pahenime } from './pahenime/index.ts'
 import { reanime } from './reanime/index.ts'
 import type { Source, SourceDefinition } from './types.ts'
 
 /** Every source, in default preference order. */
-export const SOURCES: SourceDefinition[] = [reanime, anizone, kotoplay, kawaiianime, miruro, pahenime]
+export const SOURCES: SourceDefinition[] = [reanime, anizone, kotoplay, kawaiianime, miruro, pahenime, meguanime]
 
 export function getSourceDefinition(id: string): SourceDefinition {
   const def = SOURCES.find((s) => s.id === id)
