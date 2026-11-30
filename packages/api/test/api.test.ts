@@ -3,7 +3,7 @@ import { latestHealth, PgCatalogStore, runJobIfDue } from '@reconsumet/db'
 import { describe, expect, it } from 'vitest'
 import { VERSION } from '../src/app.ts'
 import { jobList } from '../src/jobs.ts'
-import { SECRET, setup, skip, UPSTREAM, usage } from './helpers.ts'
+import { fakeSource, SECRET, setup, skip, streams, UPSTREAM, usage } from './helpers.ts'
 
 const get = (app: Awaited<ReturnType<typeof setup>>['app'], path: string, headers: Record<string, string> = {}) =>
   app.request(path, { headers })
@@ -80,7 +80,7 @@ describe('meta routes', () => {
     expect((await runJobIfDue(db, job.name, job.every, job.run)).ran).toBe(false) // not due again yet
     expect((await latestHealth(db)).fake?.ok).toBe(true)
     const [s] = (await (await get(app, '/v1/sources')).json()) as { id: string; health: { ok: boolean } }[]
-    expect(s).toMatchObject({ id: 'fake', health: { ok: true } })
+    expect(s).toMatchObject({ id: 'fake', kind: 'host', health: { ok: true } })
   })
 })
 
@@ -157,6 +157,27 @@ describe('episodes + streams', () => {
     }
     const t = body.servers[0]!.streams[0]!.url.match(/\/r\/([\w-]+)\./)![1]!
     expect(openToken(t, [SECRET])?.ip).toBeUndefined()
+  })
+
+  it("drops a mirror's servers whose upstream a host serves for that episode, and keeps the rest", async () => {
+    const server = (upstream: string) => ({ ...streams.servers[1]!, name: upstream, upstream })
+    const mirror = {
+      ...fakeSource('mirror'),
+      kind: 'mirror' as const,
+      upstreams: ['fake', 'other'],
+      lookup: async () => ({ id: 'm', title: 'M', altTitles: [] }),
+      getStreams: async () => ({ servers: [server('fake'), server('other')] }),
+    }
+    const { app, key, source } = await setup({}, undefined, [mirror])
+    const ask = async (ep: number) => {
+      const res = await get(app, `/v1/anime/1/episodes/${ep}/streams?source=mirror`, { 'x-api-key': key })
+      return ((await res.json()) as { servers: { upstream: string }[] }).servers.map((x) => x.upstream)
+    }
+    expect(await ask(1)).toEqual(['other'])
+    source.getStreams = async () => {
+      throw new Error('host down')
+    }
+    expect(await ask(2)).toEqual(['fake', 'other']) // nothing to duplicate: the mirror's copy is the only one
   })
 
   it('a missing episode is a 404 in the error format', async () => {

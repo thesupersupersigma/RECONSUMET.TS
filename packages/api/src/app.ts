@@ -130,6 +130,44 @@ export function createApp(deps: AppDeps) {
     return [s]
   }
 
+  /** One episode's servers the relay can play (cached), and how its number resolved. */
+  const playableStreams = async (s: Source, anilistId: number, episode: number, audio: Audio) => {
+    const r = await matcher.resolveEpisode(anilistId, episode, s)
+    const cacheKey = `streams:${s.id}:${r.episodeId}:${audio}`
+    let result = await streamCache.get<StreamResult>(cacheKey)
+    if (!result) {
+      result = await s.getStreams(r.episodeId, { audio })
+      await streamCache.set(cacheKey, result, STREAM_CACHE_MS)
+    }
+    const servers = result.servers
+      .map((sv) => ({ ...sv, streams: sv.streams.filter((st) => config.relaySharesEgress || !st.ipLocked) }))
+      .filter((sv) => sv.streams.length)
+    return { r, servers }
+  }
+
+  /** Which of a mirror's upstreams a host serves for this episode too: those servers would be duplicate copies. */
+  const servedByHosts = async (
+    mirror: Source,
+    servers: StreamResult['servers'],
+    anilistId: number,
+    episode: number,
+    audio: Audio,
+    failed: Set<string>,
+  ): Promise<Set<string>> => {
+    const mine = new Set(servers.map((sv) => sv.upstream))
+    const served = new Set<string>()
+    const hosts = [...sources.values()].filter(
+      (h) => h !== mirror && h.kind === 'host' && !failed.has(h.id) && h.upstreams.some((u) => mine.has(u)),
+    )
+    await Promise.all(
+      hosts.map(async (h) => {
+        const found = await playableStreams(h, anilistId, episode, audio).catch(() => null)
+        for (const sv of found?.servers ?? []) if (mine.has(sv.upstream)) served.add(sv.upstream)
+      }),
+    )
+    return served
+  }
+
   const app = new OpenAPIHono<Env>({
     defaultHook: (result, c) => {
       if (!result.success) {
@@ -214,6 +252,7 @@ export function createApp(deps: AppDeps) {
               id: s.id,
               name: s.name,
               baseUrl: s.baseUrl,
+              kind: s.kind,
               health: h ? { ...h, checkedAt: h.checkedAt.toISOString() } : null,
             }
           }),
@@ -351,32 +390,35 @@ export function createApp(deps: AppDeps) {
         const { source, audio, viewerIp } = c.req.valid('query')
         const ip = key ? viewerIp : undefined
         const errs: string[] = []
+        const failed = new Set<string>()
         for (const s of pickSources(source)) {
           try {
-            const r = await matcher.resolveEpisode(anilistId, episode, s)
-            const cacheKey = `streams:${s.id}:${r.episodeId}:${audio}`
-            let result = await streamCache.get<StreamResult>(cacheKey)
-            if (!result) {
-              result = await s.getStreams(r.episodeId, { audio: audio as Audio })
-              await streamCache.set(cacheKey, result, STREAM_CACHE_MS)
-            }
+            const { r, servers: playable } = await playableStreams(s, anilistId, episode, audio)
+            const dropped =
+              s.kind === 'mirror' ? await servedByHosts(s, playable, anilistId, episode, audio, failed) : new Set()
             const expires = Date.now() + config.relayTokenTtlMs
-            const servers = result.servers
+            const servers = playable
+              .filter((sv) => !dropped.has(sv.upstream))
               .map((sv) => {
-                const streams = sv.streams.filter((st) => config.relaySharesEgress || !st.ipLocked)
-                const headers = streams[0]?.headers ?? sv.streams[0]?.headers ?? {}
+                const streams = sv.streams
+                const first = streams[0]
                 return {
                   name: sv.name,
+                  upstream: sv.upstream,
                   ...(sv.intro ? { intro: sv.intro } : {}),
                   ...(sv.outro ? { outro: sv.outro } : {}),
                   streams: streams.map((st) => ({
                     url: relayUrl(
                       {
                         u: st.url,
-                        k: st.type === 'hls' ? 'playlist' : 'segment',
+                        k: st.type === 'hls' ? 'playlist' : 'file',
                         h: st.headers,
                         s: s.id,
                         ...(st.playlistKey ? { x: st.playlistKey } : {}),
+                        ...(st.skip ? { p: { m: st.skip.playlist, s: st.skip.segment } } : {}),
+                        ...(st.keyMediaId ? { w: st.keyMediaId } : {}),
+                        ...(st.dash ? { d: '' } : {}),
+                        ...(st.tier ? { t: st.tier } : {}),
                         ...(ip ? { ip } : {}),
                       },
                       st.type === 'hls' ? 'm3u8' : 'mp4',
@@ -392,16 +434,27 @@ export function createApp(deps: AppDeps) {
                     format: sub.format,
                     default: sub.default,
                     url: relayUrl(
-                      { u: sub.url, k: 'subtitle', h: headers, s: s.id, ...(ip ? { ip } : {}) },
+                      {
+                        u: sub.url,
+                        k: 'subtitle',
+                        h: first?.headers ?? {},
+                        s: s.id,
+                        ...(first?.tier ? { t: first.tier } : {}),
+                        ...(ip ? { ip } : {}),
+                      },
                       sub.format,
                       expires,
                     ),
                   })),
                 }
               })
-              .filter((sv) => sv.streams.length)
             if (!servers.length) {
-              errs.push(`${s.id}: only IP-locked streams (relay doesn't share the API's IP)`)
+              failed.add(s.id)
+              errs.push(
+                playable.length
+                  ? `${s.id}: a host already serves ${[...dropped].join(', ')}`
+                  : `${s.id}: only IP-locked streams (relay doesn't share the API's IP)`,
+              )
               continue
             }
             return c.json(
@@ -417,6 +470,7 @@ export function createApp(deps: AppDeps) {
               200,
             )
           } catch (e) {
+            failed.add(s.id)
             errs.push(`${s.id}: ${(e as Error).message}`)
           }
         }

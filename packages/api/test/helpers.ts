@@ -20,6 +20,7 @@ export const streams: StreamResult = {
   servers: [
     {
       name: 'HD-1',
+      upstream: 'fake',
       streams: [
         {
           url: `https://${UPSTREAM}/hd1/master.m3u8?token=eyIP`,
@@ -34,6 +35,7 @@ export const streams: StreamResult = {
     },
     {
       name: 'HD-2',
+      upstream: 'fake',
       intro: { start: 10, end: 90 },
       streams: [
         {
@@ -57,6 +59,8 @@ export function fakeSource(id = 'fake'): Source & { calls: string[] } {
     id,
     name: `Fake ${id}`,
     baseUrl: `https://${id}.example`,
+    kind: 'host',
+    upstreams: ['fake'],
     calls,
     search: async () => [],
     getShow: async (showId) => ({
@@ -126,7 +130,11 @@ export const usage = {
 
 export const skip: SkipTimes = { intro: { start: 1, end: 91 }, outro: { start: 1284, end: 1377 }, source: 'aniskip' }
 
-export async function setup(extraEnv: Record<string, string> = {}, remote = '203.0.113.5') {
+export async function setup(
+  extraEnv: Record<string, string> = {},
+  remote = '203.0.113.5',
+  more: Source[] = [], // after the fake host, in preference order
+) {
   const db: Db = await connectPglite()
   await migrate(db)
   // the fake show's season 2 = its episodes 13-24
@@ -138,7 +146,7 @@ export async function setup(extraEnv: Record<string, string> = {}, remote = '203
   const app = createApp({
     config,
     db,
-    sources: new Map([[source.id, source]]),
+    sources: new Map([source, ...more].map((x) => [x.id, x])),
     anilist: {
       media: async (id) => (id === 1 ? media : id === 2 ? { ...media, id: 2, idMal: 1535 } : null),
       usage: async () => usage,

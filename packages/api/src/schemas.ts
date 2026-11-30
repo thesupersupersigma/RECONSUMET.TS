@@ -158,7 +158,15 @@ export const HealthSchema = z.object({
 })
 
 export const SourceSchema = z
-  .object({ id: z.string(), name: z.string(), baseUrl: z.string(), health: HealthSchema.nullable() })
+  .object({
+    id: z.string(),
+    name: z.string(),
+    baseUrl: z.string(),
+    kind: z
+      .enum(['host', 'mirror'])
+      .openapi({ description: 'host = stores its own video; mirror = streams from elsewhere' }),
+    health: HealthSchema.nullable(),
+  })
   .openapi('Source')
 
 export const AudioSchema = z.enum(['sub', 'dub'])
@@ -191,6 +199,7 @@ export const StreamsSchema = z
     servers: z.array(
       z.object({
         name: z.string(),
+        upstream: z.string().openapi({ description: 'where the video really comes from, e.g. megaplay, reanime' }),
         intro: z.object({ start: z.number(), end: z.number() }).optional(),
         outro: z.object({ start: z.number(), end: z.number() }).optional(),
         streams: z.array(
