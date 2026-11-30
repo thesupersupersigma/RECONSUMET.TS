@@ -4,7 +4,7 @@
 # machine's CPU, so the images run on any baseline x86-64 CPU (no AVX needed) and on arm64.
 
 FROM node:26-bookworm-slim AS build
-RUN npm install -g pnpm@11.13.0
+RUN npm install -g pnpm@11.29.0
 WORKDIR /src
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY packages/core/package.json packages/core/
