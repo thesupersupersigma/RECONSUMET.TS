@@ -102,6 +102,11 @@ export interface Source {
   kind: SourceKind
   /** Every upstream id its servers can have. */
   upstreams: string[]
+  /**
+   * Hand-checked answers for AniList ids the matcher can't get right on this site (merged or shifted numbering).
+   * showId null = not on it. Overrides in the data dir or database win over these.
+   */
+  corrections?: Record<number, { showId: string | null; episodeOffset?: number; episodeRange?: [number, number] }>
   search(query: string): Promise<SearchResult[]>
   /** For sites keyed by AniList or MAL id: the show, without a title search. null = not there (search is tried next). */
   lookup?(ids: { anilistId: number; malId?: number }): Promise<SearchResult | null>

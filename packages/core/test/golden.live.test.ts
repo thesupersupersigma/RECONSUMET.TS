@@ -65,6 +65,7 @@ it('golden set matches on the live sites', { timeout: 30 * 60_000 }, async () =>
         if (!s) throw new Error(id)
         const recording = {
           id: s.id,
+          corrections: s.corrections,
           search: async (q: string) => {
             const r = await s.search(q)
             rec.search[`${s.id}|${q}`] = r

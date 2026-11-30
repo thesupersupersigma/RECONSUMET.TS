@@ -13,7 +13,7 @@ subtitles. Video needs MegaPlay's Referer, so it plays through a relay. Full rec
 - Show id = slug, episode id = `<slug>/<number>`. MegaPlay's `s_id` is looked up in the show reply, kept in memory for
   10 minutes, so a brand-new episode can appear up to 10 minutes late.
 - Entries follow AniList, numbered from 1, offset 0. Exception found: "Attack on Titan Season 3" is one 22-episode entry
-  under part 1's id (99147), so part 2 (104578) is not matched.
+  under part 1's id (99147); `corrections` split it into both parts (104578 = episodes 13-22).
 - There is no lookup by AniList id on KotoPlay (`ani_id=` is ignored by browse and refused by `/data/anime`). MegaPlay's
   `/stream/ani/<id>/<ep>/<audio>` finds a video but no show, title or episode list, so `lookup` is not implemented.
 - `getStreams` refuses a dub the site does not list instead of asking MegaPlay for it.

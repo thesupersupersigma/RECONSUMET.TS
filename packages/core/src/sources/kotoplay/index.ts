@@ -108,6 +108,11 @@ export function createKotoPlay(fetcher: Fetcher): Source {
     baseUrl: BASE,
     kind: 'host',
     upstreams: ['megaplay'],
+    corrections: {
+      // Attack on Titan season 3 is one 22-episode entry
+      99147: { showId: 'attack-on-titan-season-3-3jgrx', episodeRange: [1, 12] },
+      104578: { showId: 'attack-on-titan-season-3-3jgrx', episodeOffset: 12, episodeRange: [13, 22] },
+    },
 
     async search(query) {
       return parseSearch(await api(`/browse?keyword=${encodeURIComponent(query)}&page=1`))

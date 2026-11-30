@@ -240,7 +240,7 @@ async function relationChain(m: AniListMedia, deps: MatchDeps, type: 'PREQUEL' |
 
 export async function matchSource(
   anilistId: number,
-  source: Pick<Source, 'id' | 'search' | 'lookup'>,
+  source: Pick<Source, 'id' | 'search' | 'lookup' | 'corrections'>,
   deps: MatchDeps,
   threshold = THRESHOLD,
 ): Promise<MatchResult> {
@@ -256,6 +256,18 @@ export async function matchSource(
     reasons,
   })
 
+  const known = source.corrections?.[anilistId]
+  if (known) {
+    return {
+      sourceId: source.id,
+      anilistId,
+      showId: known.showId,
+      confidence: 1,
+      episodeOffset: known.episodeOffset ?? 0,
+      ...(known.episodeRange ? { episodeRange: known.episodeRange } : {}),
+      reasons: ['corrected by hand for this source'],
+    }
+  }
   const found = await source.lookup?.({ anilistId, malId: m.idMal ?? undefined })
   if (found) {
     return {

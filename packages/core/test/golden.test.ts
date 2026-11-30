@@ -5,8 +5,11 @@ import { describe, expect, it } from 'vitest'
 import type { AniListMedia } from '../src/anilist/client.ts'
 import type { CatalogEntry } from '../src/catalog/types.ts'
 import { matchSource } from '../src/match/matcher.ts'
+import { createSources } from '../src/sources/registry.ts'
 import type { SearchResult } from '../src/sources/types.ts'
 import { GOLDEN_SOURCES, goldenCases, isCorrect, RECORDING, report } from './golden.ts'
+
+const { sources } = createSources()
 
 const rec = JSON.parse(readFileSync(RECORDING, 'utf8')) as {
   media: Record<string, AniListMedia | null>
@@ -26,6 +29,7 @@ const deps = {
 
 const replay = (id: string) => ({
   id,
+  corrections: sources.get(id)?.corrections,
   ...(Object.keys(rec.lookup ?? {}).some((k) => k.startsWith(`${id}|`)) && {
     lookup: async ({ anilistId }: { anilistId: number }) => {
       const r = rec.lookup?.[`${id}|${anilistId}`]

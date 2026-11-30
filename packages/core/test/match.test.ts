@@ -118,6 +118,26 @@ describe('createMatcher', () => {
   })
 })
 
+it('a source correction beats search and lookup', async () => {
+  const m = {
+    id: 5,
+    idMal: null,
+    title: { romaji: 'X', english: null, native: null },
+    synonyms: [],
+    startDate: { year: 2024 },
+  }
+  const r = await matchSource(
+    5,
+    {
+      id: 's',
+      search: async () => [],
+      corrections: { 5: { showId: 'merged', episodeOffset: 12, episodeRange: [13, 22] } },
+    },
+    { media: async () => m as unknown as AniListMedia, catalog: { get: async () => undefined } },
+  )
+  expect(r).toMatchObject({ showId: 'merged', episodeOffset: 12, episodeRange: [13, 22], confidence: 1 })
+})
+
 describe('sources keyed by ID', () => {
   const m = {
     id: 9,
