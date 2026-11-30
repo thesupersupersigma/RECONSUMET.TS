@@ -1,5 +1,6 @@
 export { anizone, createAniZone } from './anizone/index.ts'
 export { checkHealth } from './health.ts'
+export { createKawaiiAnime, kawaiianime } from './kawaiianime/index.ts'
 export { createKotoPlay, kotoplay } from './kotoplay/index.ts'
 export { createReAnime, reanime } from './reanime/index.ts'
 export { allHostRules, createSources, getSourceDefinition, SOURCES } from './registry.ts'
