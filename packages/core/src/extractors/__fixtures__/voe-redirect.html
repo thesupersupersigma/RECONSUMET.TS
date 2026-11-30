@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<script>
+if (typeof localStorage !== 'undefined') {
+  const permanentToken = localStorage.getItem('permanentToken');
+  if (permanentToken) {
+    window.location.href = currentUrl.toString();
+  } else {
+    window.location.href = 'https://voe-of-the-day.example/e/fakesubvoe01';
+  }
+} else {
+  window.location.href = 'https://voe-of-the-day.example/e/fakesubvoe01';
+}
+</script>

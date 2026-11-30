@@ -26,6 +26,7 @@ export const GOLDEN_SOURCES = [
   'kaa',
   'anipm',
   'xanime',
+  'anihq',
 ]
 
 export const goldenCases = (): GoldenCase[] =>
