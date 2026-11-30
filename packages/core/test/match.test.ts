@@ -143,3 +143,60 @@ describe('sources keyed by ID', () => {
     expect(asked[0]).toEqual({ anilistId: 9, malId: 99 })
   })
 })
+
+describe('sequels are not their first season', () => {
+  const entry = (o: object) =>
+    ({
+      id: 2,
+      idMal: null,
+      synonyms: [],
+      format: 'TV',
+      status: 'NOT_YET_RELEASED',
+      startDate: { year: null },
+      ...o,
+    }) as unknown as AniListMedia
+  const run = async (m: AniListMedia, cands: object[], others: AniListMedia[] = []) =>
+    matchSource(
+      m.id,
+      { id: 's', search: async () => cands.map((c) => ({ altTitles: [], type: 'TV', ...c })) as never },
+      { media: async (id) => [m, ...others].find((x) => x.id === id) ?? null, catalog: { get: async () => undefined } },
+    )
+
+  it('an undated Season 2 whose synonyms hold the bare title does not match the bare show', async () => {
+    const m = entry({
+      title: { romaji: 'Bocchi the Rock! 2nd Season', english: null },
+      synonyms: ['Bocchi the Rock!'],
+      episodes: null,
+    })
+    expect((await run(m, [{ id: 's1', title: 'Bocchi the Rock!', year: 2022, episodes: 12 }])).showId).toBeNull()
+  })
+
+  it('Part 2 does not match the unmarked first part of the same year, unless the count says it is the same', async () => {
+    const m = entry({
+      title: { romaji: 'Show III Part 2', english: null },
+      seasonYear: 2026,
+      episodes: 12,
+      status: 'RELEASING',
+    })
+    expect((await run(m, [{ id: 'p1', title: 'Show III', year: 2026, episodes: 13 }])).showId).toBeNull()
+    expect((await run(m, [{ id: 'p2', title: 'Show III', year: 2026, episodes: 12 }])).showId).toBe('p2')
+  })
+
+  it('a merged run takes the offset whose episodes add up, not the first that is merely possible', async () => {
+    const rel = (id: number) => ({ edges: [{ relationType: 'PREQUEL', node: { id, type: 'ANIME' } }] })
+    const part = (id: number, n: string, pre?: number) =>
+      entry({
+        id,
+        title: { romaji: `Science Future${n}`, english: null },
+        seasonYear: 2025,
+        episodes: id === 3 ? 13 : 12,
+        status: 'FINISHED',
+        ...(pre ? { relations: rel(pre) } : {}),
+      })
+    const p1 = part(1, '')
+    const p2 = part(2, ' Part 2', 1)
+    const p3 = part(3, ' Part 3', 2)
+    const r = await run(p3, [{ id: 'all', title: 'Science Future', year: 2025, episodes: 37 }], [p1, p2])
+    expect([r.showId, r.episodeOffset]).toEqual(['all', 24])
+  })
+})

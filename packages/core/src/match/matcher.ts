@@ -114,6 +114,11 @@ function verifyDirect(t: Ref, c: Ref, targetFinished: boolean): Scored | null {
   let conf = exact ? Math.max(sim, 0.9) : sim
   if (t.season !== undefined && c.season !== undefined && t.season !== c.season) return null
   if (t.part !== undefined && c.part !== undefined && t.part !== c.part) return null
+  // A sequel's synonyms often hold the bare title, so a candidate without the marker may be the first season or part.
+  // The year has to tell them apart; parts share a year, so there it takes the episode count too.
+  const sameYear = !!t.year && t.year === c.year
+  if ((t.season ?? 1) > 1 && c.season === undefined && !sameYear) return null
+  if ((t.part ?? 1) > 1 && c.part === undefined && !(sameYear && t.episodes && t.episodes === c.episodes)) return null
   if ((t.group === 'movie') !== (c.group === 'movie') && t.group !== 'unknown' && c.group !== 'unknown') return null
   if (t.group !== c.group && t.group !== 'unknown' && c.group !== 'unknown') {
     conf -= 0.2
@@ -150,14 +155,15 @@ interface Linked {
 function verifyRun(t: Ref, pre: Linked[], seq: Linked[], c: Ref): Scored | null {
   if (!t.episodes) return null
   let acc = 0
+  let possible: Scored | null = null // holds the run, but the episodes don't add up: only if nothing else does
   for (let k = 0; k <= pre.length; k++) {
     if (k > 0) {
       const p = pre[k - 1] as Linked
-      if (!p.ref.episodes || p.ref.group !== 'series') return null
+      if (!p.ref.episodes || p.ref.group !== 'series') return possible
       acc += p.ref.episodes
     }
     const first = k === 0 ? { ref: t, title: 'itself' } : (pre[k - 1] as Linked)
-    if (c.episodes && acc + t.episodes > c.episodes) return null
+    if (c.episodes && acc + t.episodes > c.episodes) return possible
     if (first.ref.year && c.year && first.ref.year !== c.year) continue
     let sum = acc + t.episodes
     let fit = c.episodes === sum ? `${acc ? `${acc}+` : ''}${t.episodes}` : ''
@@ -177,9 +183,17 @@ function verifyRun(t: Ref, pre: Linked[], seq: Linked[], c: Ref): Scored | null 
     ]
     if (fit) reasons.push(`episodes add up (${fit})`)
     const conf = (exact ? Math.max(sim, 0.9) : sim) + (fit ? 0.1 : 0)
-    return { confidence: conf, offset: acc, range: [acc + 1, acc + t.episodes], reasons, specificity: exact }
+    const scored: Scored = {
+      confidence: conf,
+      offset: acc,
+      range: [acc + 1, acc + t.episodes],
+      reasons,
+      specificity: exact,
+    }
+    if (fit) return scored
+    possible ??= scored
   }
-  return null
+  return possible
 }
 
 /** Raw titles with season/part/year structure removed: broad queries that return the whole franchise. */
