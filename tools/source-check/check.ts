@@ -65,15 +65,13 @@ const url = (token: Parameters<typeof sealToken>[0], ext: string) => `${base}/${
 const HOUR = 3_600_000
 
 async function decode(u: string, audioLang?: string) {
-  // -allowed_extensions ALL: our token URLs end in .ts/.key/.mp4/.m3u8, but be safe about what ffmpeg accepts
   const { stderr } = await run(
     'ffmpeg',
     [
       '-v',
       'info',
       '-hide_banner',
-      '-allowed_extensions',
-      'ALL',
+      ...(u.endsWith('.m3u8') ? ['-allowed_extensions', 'ALL'] : []), // an HLS-only option
       '-t',
       '8',
       '-i',
