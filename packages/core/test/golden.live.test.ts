@@ -1,7 +1,8 @@
 // Live golden set: real AniList (through the data dir's cache) + real source searches.
 // RECORD=1 also rewrites src/match/__fixtures__/golden-recorded.json for the offline replay test.
+// GOLDEN_SOURCE=<id> checks (and with RECORD=1 records, keeping the rest) one source only.
 // Needs the catalog in <repo>/data (reconsumet catalog update) for synonyms.
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
 import { createAniList } from '../src/anilist/client.ts'
@@ -16,6 +17,7 @@ const DATA = fileURLToPath(new URL('../../../data', import.meta.url))
 
 it('golden set matches on the live sites', { timeout: 30 * 60_000 }, async () => {
   const { fetcher, sources } = createSources()
+  const only = process.env.GOLDEN_SOURCE
   const anilist = createAniList({ fetcher, dir: DATA, perMinute: 1000 }) // the fetcher's host rule paces it
   const catalog = new FileCatalogStore(DATA)
   const rec = {
@@ -55,7 +57,7 @@ it('golden set matches on the live sites', { timeout: 30 * 60_000 }, async () =>
   try {
     for (const c of goldenCases()) {
       for (const id of GOLDEN_SOURCES) {
-        if (!(id in c.expected)) continue
+        if (!(id in c.expected) || (only && id !== only)) continue
         const s = sources.get(id)
         if (!s) throw new Error(id)
         const recording = {
@@ -79,7 +81,13 @@ it('golden set matches on the live sites', { timeout: 30 * 60_000 }, async () =>
   } finally {
     await fetcher.close()
   }
-  if (process.env.RECORD) writeFileSync(RECORDING, `${JSON.stringify(rec)}\n`)
+  if (process.env.RECORD) {
+    const old = only ? (JSON.parse(readFileSync(RECORDING, 'utf8')) as Partial<typeof rec>) : {}
+    const merged = Object.fromEntries(
+      (['media', 'catalog', 'search', 'lookup'] as const).map((k) => [k, { ...old[k], ...rec[k] }]),
+    )
+    writeFileSync(RECORDING, `${JSON.stringify(merged)}\n`)
+  }
   const per = report(rows)
   // sites change; flag a real regression, not one show going missing
   for (const p of Object.values(per)) expect(p.ok / p.total).toBeGreaterThanOrEqual(0.9)
