@@ -1,0 +1,111 @@
+{
+ "al": {
+  "items": [
+   {
+    "data": {
+     "ani_id": "94436",
+     "info_title": "Frieren: Beyond Journey’s End Season 2",
+     "ani_id_mal": "",
+     "al_id": "182255",
+     "ep_total": 9,
+     "info_meta_year": "2026",
+     "info_meta_type": [
+      "TV"
+     ],
+     "info_meta_genre": [
+      "adventure",
+      "drama",
+      "fantasy",
+      "shounen"
+     ],
+     "info_meta_rating": "",
+     "info_meta_rating_nsfw": false,
+     "info_sou_counts": {
+      "sub": {
+       "downloaded": 8
+      },
+      "dub": {
+       "downloaded": 9
+      }
+     },
+     "info_alternative_titles": [
+      {
+       "title": "Frieren: Beyond Journey’s End Season 2"
+      },
+      {
+       "title": "Провожающая в последний путь Фрирен 2"
+      },
+      {
+       "title": "장송의 프리렌 2기"
+      },
+      {
+       "title": "Sousou no Frieren 2nd Season"
+      },
+      {
+       "title": "葬送のフリーレン 第2期"
+      },
+      {
+       "title": "Frieren: Beyond Journey's End Season 2"
+      },
+      {
+       "title": "Frieren at the Funeral Season 2"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "mal": {
+  "items": [
+   {
+    "data": {
+     "ani_id": "92946",
+     "info_title": "Attack on Titan Season 2",
+     "ani_id_mal": "25777",
+     "al_id": "",
+     "ep_total": 11,
+     "info_meta_year": "2017",
+     "info_meta_type": [
+      "TV"
+     ],
+     "info_meta_genre": [
+      "action",
+      "drama",
+      "fantasy",
+      "mystery"
+     ],
+     "info_meta_rating": "R - 17+ (violence & profanity)",
+     "info_meta_rating_nsfw": false,
+     "info_sou_counts": {
+      "sub": {
+       "downloaded": 11
+      },
+      "dub": {
+       "downloaded": 11
+      }
+     },
+     "info_alternative_titles": [
+      {
+       "title": "Attack on Titan Season 2"
+      },
+      {
+       "title": "Shingeki no Kyojin Season 2"
+      },
+      {
+       "title": "進撃の巨人 Season2"
+      },
+      {
+       "title": "Attack on Titan – 2. Staffel"
+      },
+      {
+       "title": "Ataque a los Titanes Temporada 2"
+      },
+      {
+       "title": "L'Attaque des Titans Saison 2"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

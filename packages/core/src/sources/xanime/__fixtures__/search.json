@@ -1,0 +1,524 @@
+{
+ "s": {
+  "items": [
+   {
+    "data": {
+     "ani_id": "100016",
+     "info_title": "Sousou no Frieren 2nd Season",
+     "ani_id_mal": "",
+     "al_id": "",
+     "ep_total": 10,
+     "info_meta_year": "2026",
+     "info_meta_type": [
+      "TV"
+     ],
+     "info_meta_genre": [],
+     "info_meta_rating": "",
+     "info_meta_rating_nsfw": false,
+     "info_sou_counts": {
+      "sub": {
+       "downloaded": 10
+      },
+      "dub": {
+       "downloaded": 10
+      }
+     },
+     "info_alternative_titles": [
+      {
+       "title": "Sousou no Frieren 2nd Season"
+      },
+      {
+       "title": "Frieren at the Funeral Season 2"
+      },
+      {
+       "title": "葬送のフリーレン 第2期"
+      },
+      {
+       "title": "Frieren: Beyond Journey's End Season 2"
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "ani_id": "98604",
+     "info_title": "Frieren: Beyond Journey’s End",
+     "ani_id_mal": "52991",
+     "al_id": "154587",
+     "ep_total": 28,
+     "info_meta_year": "2023",
+     "info_meta_type": [
+      "TV"
+     ],
+     "info_meta_genre": [
+      "adventure",
+      "drama",
+      "fantasy"
+     ],
+     "info_meta_rating": "PG-13 - Teens 13 or older",
+     "info_meta_rating_nsfw": false,
+     "info_sou_counts": {
+      "sub": {
+       "downloaded": 28
+      },
+      "dub": {
+       "downloaded": 28
+      }
+     },
+     "info_alternative_titles": [
+      {
+       "title": "Frieren: Beyond Journey’s End"
+      },
+      {
+       "title": "Frieren at the Funeral"
+      },
+      {
+       "title": "장송의 프리렌"
+      },
+      {
+       "title": "Frieren - Oltre la Fine del Viaggio"
+      },
+      {
+       "title": "คำอธิษฐานในวันที่จากลา Frieren"
+      },
+      {
+       "title": "Frieren e a Jornada para o Além"
+      },
+      {
+       "title": "Frieren – Nach dem Ende der Reise"
+      },
+      {
+       "title": "葬送的芙莉蓮"
+      },
+      {
+       "title": "Frieren: Más allá del final del viaje"
+      },
+      {
+       "title": "Frieren en el funeral"
+      },
+      {
+       "title": "Sōsō no Furīren"
+      },
+      {
+       "title": "Frieren. U kresu drogi"
+      },
+      {
+       "title": "Frieren - Pháp sư tiễn táng"
+      },
+      {
+       "title": "Фрирен, провожающая в последний путь"
+      },
+      {
+       "title": "فريرن: ما وراء نهاية الرحلة"
+      },
+      {
+       "title": "Frieren: Tras finalizar el viaje"
+      },
+      {
+       "title": "Sousou no Frieren"
+      },
+      {
+       "title": "葬送のフリーレン"
+      },
+      {
+       "title": "Frieren The Slayer"
+      },
+      {
+       "title": "Frieren: Beyond Journey's End"
+      },
+      {
+       "title": "Frieren at the Funeral, Frieren The Slayer"
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "ani_id": "96573",
+     "info_title": "Sousou no Frieren Mini Anime",
+     "ani_id_mal": "56885",
+     "al_id": "170068",
+     "ep_total": 23,
+     "info_meta_year": "2023",
+     "info_meta_type": [
+      "ONA"
+     ],
+     "info_meta_genre": [
+      "comedy",
+      "fantasy"
+     ],
+     "info_meta_rating": "PG-13 - Teens 13 or older",
+     "info_meta_rating_nsfw": false,
+     "info_sou_counts": {
+      "sub": {
+       "downloaded": 23
+      },
+      "dub": null
+     },
+     "info_alternative_titles": [
+      {
+       "title": "Sousou no Frieren Mini Anime"
+      },
+      {
+       "title": "Frieren: Beyond Journey’s End Mini Anime"
+      },
+      {
+       "title": "葬送のフリーレン ミニアニメ"
+      },
+      {
+       "title": "Sousou no Frieren Marumaru no Mahou"
+      },
+      {
+       "title": "Frieren: Beyond Journey's End: Magic of ??"
+      },
+      {
+       "title": "Sousou no Frieren: ●● no Mahou"
+      },
+      {
+       "title": "葬送のフリーレン ～●●の魔法～"
+      },
+      {
+       "title": "Sousou no Frieren: Marumaru no Mahou"
+      },
+      {
+       "title": "Frieren: Beyond Journey's End Mini Anime"
+      },
+      {
+       "title": "Sousou no Frieren - Marumaru no Mahou (Mini Anime)"
+      },
+      {
+       "title": "Sousou no Frieren: no Mahou"
+      },
+      {
+       "title": "葬送のフリーレン ～の魔法～"
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "ani_id": "94436",
+     "info_title": "Frieren: Beyond Journey’s End Season 2",
+     "ani_id_mal": "",
+     "al_id": "182255",
+     "ep_total": 9,
+     "info_meta_year": "2026",
+     "info_meta_type": [
+      "TV"
+     ],
+     "info_meta_genre": [
+      "adventure",
+      "drama",
+      "fantasy",
+      "shounen"
+     ],
+     "info_meta_rating": "",
+     "info_meta_rating_nsfw": false,
+     "info_sou_counts": {
+      "sub": {
+       "downloaded": 8
+      },
+      "dub": {
+       "downloaded": 9
+      }
+     },
+     "info_alternative_titles": [
+      {
+       "title": "Frieren: Beyond Journey’s End Season 2"
+      },
+      {
+       "title": "Провожающая в последний путь Фрирен 2"
+      },
+      {
+       "title": "장송의 프리렌 2기"
+      },
+      {
+       "title": "Sousou no Frieren 2nd Season"
+      },
+      {
+       "title": "葬送のフリーレン 第2期"
+      },
+      {
+       "title": "Frieren: Beyond Journey's End Season 2"
+      },
+      {
+       "title": "Frieren at the Funeral Season 2"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "adult": {
+  "items": [
+   {
+    "data": {
+     "ani_id": "98451",
+     "info_title": "High School DxD Born OVA",
+     "ani_id_mal": "32215",
+     "al_id": "21573",
+     "ep_total": 1,
+     "info_meta_year": "2015",
+     "info_meta_type": [
+      "OVA"
+     ],
+     "info_meta_genre": [
+      "action",
+      "comedy",
+      "ecchi",
+      "fantasy"
+     ],
+     "info_meta_rating": "R+ - Mild Nudity",
+     "info_meta_rating_nsfw": true,
+     "info_sou_counts": {
+      "sub": {
+       "downloaded": 1
+      },
+      "dub": null
+     },
+     "info_alternative_titles": [
+      {
+       "title": "High School DxD Born OVA"
+      },
+      {
+       "title": "High School DxD BorN: Yomigaeranai Fushichou"
+      },
+      {
+       "title": "High School DxD BorN Episode 13"
+      },
+      {
+       "title": "High School DxD Born OVA: The Pheoenix Doesn't Revive"
+      },
+      {
+       "title": "ハイスクールD×D BorN 蘇らない不死鳥"
+      },
+      {
+       "title": "ハイスクールD×D BorN OVA 蘇らない不死鳥"
+      },
+      {
+       "title": "High School DxD BorN: Le phénix qui ne renaît pas de ses cendres"
+      },
+      {
+       "title": "Highschool DxD BorN OVA"
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "ani_id": "99980",
+     "info_title": "High School DxD Hero",
+     "ani_id_mal": "34281",
+     "al_id": "97767",
+     "ep_total": 12,
+     "info_meta_year": "2018",
+     "info_meta_type": [
+      "TV"
+     ],
+     "info_meta_genre": [
+      "action",
+      "comedy",
+      "ecchi",
+      "fantasy",
+      "romance"
+     ],
+     "info_meta_rating": "R+ - Mild Nudity",
+     "info_meta_rating_nsfw": true,
+     "info_sou_counts": {
+      "sub": {
+       "downloaded": 12
+      },
+      "dub": {
+       "downloaded": 12
+      }
+     },
+     "info_alternative_titles": [
+      {
+       "title": "High School DxD Hero"
+      },
+      {
+       "title": "High School DxD Season 4"
+      },
+      {
+       "title": "ハイスクールD×D HERO"
+      },
+      {
+       "title": "High School DxD 4"
+      },
+      {
+       "title": "Highschool DxD 4"
+      },
+      {
+       "title": "ハイスクールDxD HERO"
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "ani_id": "90917",
+     "info_title": "High School DxD Episodes 13, 14 and 15",
+     "ani_id_mal": "12729",
+     "al_id": "12729",
+     "ep_total": 2,
+     "info_meta_year": "2012",
+     "info_meta_type": [
+      "OVA"
+     ],
+     "info_meta_genre": [
+      "comedy",
+      "ecchi",
+      "fantasy",
+      "romance",
+      "demons",
+      "school",
+      "action",
+      "mythology"
+     ],
+     "info_meta_rating": "R+ - Mild Nudity",
+     "info_meta_rating_nsfw": true,
+     "info_sou_counts": {
+      "sub": {
+       "downloaded": 2
+      },
+      "dub": null
+     },
+     "info_alternative_titles": [
+      {
+       "title": "High School DxD Episodes 13, 14 and 15"
+      },
+      {
+       "title": "Highschool DxD OVA"
+      },
+      {
+       "title": "High School DxD OVA"
+      },
+      {
+       "title": "ハイスクールD×D OVA"
+      },
+      {
+       "title": "High School DxD Episodes 13 and 14"
+      },
+      {
+       "title": "ハイスクールDxD OVA"
+      },
+      {
+       "title": "High School DxD Episodes 13 and 14, Highschool DxD OVA"
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "ani_id": "97219",
+     "info_title": "High School DxD BorN: Maximum Titillation OVA",
+     "ani_id_mal": "",
+     "al_id": "21279",
+     "ep_total": 6,
+     "info_meta_year": "2015",
+     "info_meta_type": [
+      "Special"
+     ],
+     "info_meta_genre": [
+      "comedy",
+      "ecchi"
+     ],
+     "info_meta_rating": "",
+     "info_meta_rating_nsfw": false,
+     "info_sou_counts": {
+      "sub": {
+       "downloaded": 6
+      },
+      "dub": null
+     },
+     "info_alternative_titles": [
+      {
+       "title": "High School DxD BorN: Maximum Titillation OVA"
+      },
+      {
+       "title": "High School DxD BorN: Ishibumi Ichiei Kanzen Kanshuu! Mousou Bakuyure Kaijo Original Video"
+      },
+      {
+       "title": "ハイスクールD×D BorN: 石踏一榮完全監修！妄想爆揺解除オリジナルビデオ"
+      },
+      {
+       "title": "High School DxD BorN: Ishibumi Ichiei Kanzen Kanshuu! Mousou Bakuyou Kaijo Original Video"
+      },
+      {
+       "title": "ハイスクールD×D BorN 石踏一榮完全監修！妄想爆揺解除オリジナルビデオ"
+      },
+      {
+       "title": "High School DxD BorN Specials"
+      },
+      {
+       "title": "ハイスクールD×D BorN  石踏一榮完全監修！妄想爆揺解除オリジナルビデオ"
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "ani_id": "90915",
+     "info_title": "High School DxD BorN",
+     "ani_id_mal": "24703",
+     "al_id": "20745",
+     "ep_total": 12,
+     "info_meta_year": "2015",
+     "info_meta_type": [
+      "TV"
+     ],
+     "info_meta_genre": [
+      "action",
+      "comedy",
+      "ecchi",
+      "fantasy",
+      "romance",
+      "demons",
+      "school",
+      "harem",
+      "mythology"
+     ],
+     "info_meta_rating": "R+ - Mild Nudity",
+     "info_meta_rating_nsfw": true,
+     "info_sou_counts": {
+      "sub": {
+       "downloaded": 12
+      },
+      "dub": {
+       "downloaded": 12
+      }
+     },
+     "info_alternative_titles": [
+      {
+       "title": "High School DxD BorN"
+      },
+      {
+       "title": "High School DxD Third Season"
+      },
+      {
+       "title": "High School DxD 3rd Season"
+      },
+      {
+       "title": "Highschool DxD BorN"
+      },
+      {
+       "title": "ハイスクールD×D BorN"
+      },
+      {
+       "title": "Highschool DxD 3"
+      },
+      {
+       "title": "High School DxD 3"
+      },
+      {
+       "title": "ハイスクールDxD BorN"
+      },
+      {
+       "title": "High School DxD Third Season, High School DxD 3rd Season, Highschool DxD BorN"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

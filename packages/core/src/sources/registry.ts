@@ -12,6 +12,7 @@ import { miruro } from './miruro/index.ts'
 import { pahenime } from './pahenime/index.ts'
 import { reanime } from './reanime/index.ts'
 import type { Source, SourceDefinition } from './types.ts'
+import { xanime } from './xanime/index.ts'
 
 /** Every source, in default preference order. */
 export const SOURCES: SourceDefinition[] = [
@@ -25,6 +26,7 @@ export const SOURCES: SourceDefinition[] = [
   animex,
   kaa,
   anipm,
+  xanime,
 ]
 
 export function getSourceDefinition(id: string): SourceDefinition {

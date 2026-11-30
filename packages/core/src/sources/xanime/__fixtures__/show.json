@@ -1,0 +1,236 @@
+{
+ "show": {
+  "data": {
+   "ani_id": "94436",
+   "info_title": "Frieren: Beyond Journey’s End Season 2",
+   "ani_id_mal": "",
+   "al_id": "182255",
+   "ep_total": 9,
+   "info_meta_year": "2026",
+   "info_meta_type": [
+    "TV"
+   ],
+   "info_meta_genre": [
+    "adventure",
+    "drama",
+    "fantasy",
+    "shounen"
+   ],
+   "info_meta_rating": "",
+   "info_meta_rating_nsfw": false,
+   "info_sou_counts": {
+    "sub": {
+     "downloaded": 8
+    },
+    "dub": {
+     "downloaded": 9
+    }
+   },
+   "info_alternative_titles": [
+    {
+     "title": "Frieren: Beyond Journey’s End Season 2"
+    },
+    {
+     "title": "Провожающая в последний путь Фрирен 2"
+    },
+    {
+     "title": "장송의 프리렌 2기"
+    },
+    {
+     "title": "Sousou no Frieren 2nd Season"
+    },
+    {
+     "title": "葬送のフリーレン 第2期"
+    },
+    {
+     "title": "Frieren: Beyond Journey's End Season 2"
+    },
+    {
+     "title": "Frieren at the Funeral Season 2"
+    }
+   ]
+  }
+ },
+ "p1": {
+  "paging": {
+   "pages": 1
+  },
+  "items": [
+   {
+    "data": {
+     "ep_id": "32003037",
+     "ep_index": 1,
+     "ep_sub_index": 0,
+     "ep_title": "Episode 1",
+     "sourcesNode_list": [
+      {
+       "data": {
+        "src_type": "dub"
+       }
+      },
+      {
+       "data": {
+        "src_type": "sub"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "ep_id": "32003038",
+     "ep_index": 2,
+     "ep_sub_index": 0,
+     "ep_title": "Episode 2",
+     "sourcesNode_list": [
+      {
+       "data": {
+        "src_type": "dub"
+       }
+      },
+      {
+       "data": {
+        "src_type": "sub"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "ep_id": "32003039",
+     "ep_index": 3,
+     "ep_sub_index": 0,
+     "ep_title": "Episode 3",
+     "sourcesNode_list": [
+      {
+       "data": {
+        "src_type": "dub"
+       }
+      },
+      {
+       "data": {
+        "src_type": "sub"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "ep_id": "32003040",
+     "ep_index": 4,
+     "ep_sub_index": 0,
+     "ep_title": "Episode 4",
+     "sourcesNode_list": [
+      {
+       "data": {
+        "src_type": "dub"
+       }
+      },
+      {
+       "data": {
+        "src_type": "sub"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "ep_id": "32003041",
+     "ep_index": 5,
+     "ep_sub_index": 0,
+     "ep_title": "Episode 5",
+     "sourcesNode_list": [
+      {
+       "data": {
+        "src_type": "dub"
+       }
+      },
+      {
+       "data": {
+        "src_type": "sub"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "ep_id": "32003042",
+     "ep_index": 6,
+     "ep_sub_index": 0,
+     "ep_title": "Episode 6",
+     "sourcesNode_list": [
+      {
+       "data": {
+        "src_type": "dub"
+       }
+      },
+      {
+       "data": {
+        "src_type": "sub"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "ep_id": "32003043",
+     "ep_index": 7,
+     "ep_sub_index": 0,
+     "ep_title": "Episode 7",
+     "sourcesNode_list": [
+      {
+       "data": {
+        "src_type": "dub"
+       }
+      },
+      {
+       "data": {
+        "src_type": "sub"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "ep_id": "32003044",
+     "ep_index": 8,
+     "ep_sub_index": 0,
+     "ep_title": "Episode 8",
+     "sourcesNode_list": [
+      {
+       "data": {
+        "src_type": "dub"
+       }
+      },
+      {
+       "data": {
+        "src_type": "sub"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "ep_id": "32003045",
+     "ep_index": 10,
+     "ep_sub_index": 0,
+     "ep_title": "Episode 10",
+     "sourcesNode_list": [
+      {
+       "data": {
+        "src_type": "dub"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

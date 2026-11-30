@@ -1,0 +1,247 @@
+{
+ "soft": {
+  "paging": {
+   "pages": 9
+  },
+  "items": [
+   {
+    "data": {
+     "ep_id": "32111781",
+     "ep_index": 9,
+     "ep_sub_index": 0,
+     "ep_title": "Episode 9",
+     "sourcesNode_list": [
+      {
+       "data": {
+        "src_type": "sub",
+        "src_name": "Vidstream-2",
+        "souPath": "https://xanivsrc4.org/media/s6v/546/195645/a-master.m3u8?slug=/media/s6v/546/195645&e=1700000000&s=FIXTURE",
+        "track": [
+         {
+          "label": "English (CR English)",
+          "kind": "captions",
+          "default": true,
+          "trackPath": "https://xanivsrc3.org/media/s6v/546/195645/captions-000-track_0_CR_English_eng.ass?slug=/media/s6v/546/195645&e=1700000000&s=FIXTURE"
+         },
+         {
+          "label": "Portuguese (CR Portuguese(Brazil))",
+          "kind": "captions",
+          "default": false,
+          "trackPath": "https://xanivsrc4.org/media/s6v/546/195645/captions-001-track_1_CR_Portuguese_Brazil__por.ass?slug=/media/s6v/546/195645&e=1700000000&s=FIXTURE"
+         },
+         {
+          "label": "Arabic (CR Arabic)",
+          "kind": "captions",
+          "default": false,
+          "trackPath": "https://xanivsrc2.org/media/s6v/546/195645/captions-004-track_4_CR_Arabic_ara.ass?slug=/media/s6v/546/195645&e=1700000000&s=FIXTURE"
+         },
+         {
+          "label": "English (CR English)",
+          "kind": "captions",
+          "default": false,
+          "trackPath": "https://xanivsrc7.org/media/s6v/546/195645/captions-011-track_0_CR_English_eng.vtt?slug=/media/s6v/546/195645&e=1700000000&s=FIXTURE"
+         },
+         {
+          "label": "Portuguese (CR Portuguese(Brazil))",
+          "kind": "captions",
+          "default": false,
+          "trackPath": "https://xanivsrc4.org/media/s6v/546/195645/captions-012-track_1_CR_Portuguese_Brazil__por.vtt?slug=/media/s6v/546/195645&e=1700000000&s=FIXTURE"
+         },
+         {
+          "label": "Arabic (CR Arabic)",
+          "kind": "captions",
+          "default": false,
+          "trackPath": "https://xanivsrc1.org/media/s6v/546/195645/captions-015-track_4_CR_Arabic_ara.vtt?slug=/media/s6v/546/195645&e=1700000000&s=FIXTURE"
+         },
+         {
+          "label": "",
+          "kind": "thumbnails",
+          "default": false,
+          "trackPath": "https://xanivsrc3.org/media/s6v/546/195645/captions-022-thumbnails.vtt?slug=/media/s6v/546/195645&e=1700000000&s=FIXTURE"
+         }
+        ],
+        "jump": {
+         "intro": {
+          "start": 142,
+          "end": 232
+         },
+         "outro": {
+          "start": 1311,
+          "end": 1401
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "hard": {
+  "paging": {
+   "pages": 1180
+  },
+  "items": [
+   {
+    "data": {
+     "ep_id": "31912653",
+     "ep_index": 1000,
+     "ep_sub_index": 0,
+     "ep_title": "Episode 1000",
+     "sourcesNode_list": [
+      {
+       "data": {
+        "src_type": "sub",
+        "src_name": "Vidplay",
+        "souPath": "https://xanivsrc1.org/media/s3v/225/758522/a-master.m3u8?slug=/media/s3v/225/758522&e=1700000000&s=FIXTURE",
+        "track": [],
+        "jump": {
+         "intro": {
+          "start": null,
+          "end": null
+         },
+         "outro": {
+          "start": null,
+          "end": null
+         }
+        }
+       }
+      },
+      {
+       "data": {
+        "src_type": "dub",
+        "src_name": "Vidplay",
+        "souPath": "https://xanivsrc5.org/media/s3v/402/577204/a-master.m3u8?slug=/media/s3v/402/577204&e=1700000000&s=FIXTURE",
+        "track": [],
+        "jump": {
+         "intro": {
+          "start": null,
+          "end": null
+         },
+         "outro": {
+          "start": null,
+          "end": null
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "mixed": {
+  "paging": {
+   "pages": 1180
+  },
+  "items": [
+   {
+    "data": {
+     "ep_id": "32059458",
+     "ep_index": 1,
+     "ep_sub_index": 0,
+     "ep_title": "Episode 1",
+     "sourcesNode_list": [
+      {
+       "data": {
+        "src_type": "dub",
+        "src_name": "HD-1",
+        "souPath": "https://xanivsrc7.org/media/s6v/128/21821/a-master.m3u8?slug=/media/s6v/128/21821&e=1700000000&s=FIXTURE",
+        "track": [
+         {
+          "label": "English",
+          "kind": "captions",
+          "default": true,
+          "trackPath": "https://xanivsrc5.org/media/s6v/128/21821/captions-000-eng-2.vtt?slug=/media/s6v/128/21821&e=1700000000&s=FIXTURE"
+         },
+         {
+          "label": "",
+          "kind": "thumbnails",
+          "default": false,
+          "trackPath": "https://xanivsrc2.org/media/s6v/128/21821/captions-001-thumbnails.vtt?slug=/media/s6v/128/21821&e=1700000000&s=FIXTURE"
+         }
+        ],
+        "jump": {
+         "intro": {
+          "start": 31,
+          "end": 111
+         },
+         "outro": {
+          "start": 1376,
+          "end": 1447
+         }
+        }
+       }
+      },
+      {
+       "data": {
+        "src_type": "sub",
+        "src_name": "Vidplay",
+        "souPath": "https://xanivsrc2.org/media/s3v/925/755529/a-master.m3u8?slug=/media/s3v/925/755529&e=1700000000&s=FIXTURE",
+        "track": [],
+        "jump": {
+         "intro": {
+          "start": null,
+          "end": null
+         },
+         "outro": {
+          "start": null,
+          "end": null
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "ep10": {
+  "paging": {
+   "pages": 9
+  },
+  "items": [
+   {
+    "data": {
+     "ep_id": "32003045",
+     "ep_index": 10,
+     "ep_sub_index": 0,
+     "ep_title": "Episode 10",
+     "sourcesNode_list": [
+      {
+       "data": {
+        "src_type": "dub",
+        "src_name": "1",
+        "souPath": "https://xanivsrc6.org/media/s1v/259/536952/a-master.m3u8?slug=/media/s1v/259/536952&e=1700000000&s=FIXTURE",
+        "track": [
+         {
+          "label": "English",
+          "kind": "captions",
+          "default": true,
+          "trackPath": "https://xanivsrc4.org/media/s1v/259/536952/captions-000-eng-2.vtt?slug=/media/s1v/259/536952&e=1700000000&s=FIXTURE"
+         },
+         {
+          "label": "English",
+          "kind": "captions",
+          "default": false,
+          "trackPath": "https://xanivsrc5.org/media/s1v/259/536952/captions-001-eng-3.vtt?slug=/media/s1v/259/536952&e=1700000000&s=FIXTURE"
+         }
+        ],
+        "jump": {
+         "intro": {
+          "start": null,
+          "end": null
+         },
+         "outro": {
+          "start": null,
+          "end": null
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
