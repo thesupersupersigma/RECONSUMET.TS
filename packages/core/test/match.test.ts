@@ -250,6 +250,21 @@ describe('runs and queries', () => {
     expect(r.showId).toBeNull()
   })
 
+  it('a show without a season number does not match a Season 2 of another year', async () => {
+    const m = entry({ id: 7, title: { romaji: 'Basket', english: null }, seasonYear: 2019, episodes: 25 })
+    const run = (year: number) =>
+      matchSource(
+        7,
+        {
+          id: 's',
+          search: async () => [{ id: 's2', title: 'Basket Season 2', altTitles: [], type: 'TV', year, episodes: 25 }],
+        },
+        { media: async (id) => (id === 7 ? m : null), catalog: { get: async () => undefined } },
+      )
+    expect((await run(2020)).showId).toBeNull()
+    expect((await run(2019)).showId).toBe('s2') // arc-named seasons carry no number on AniList
+  })
+
   it('the full English title always gets a query, also when romaji fills the list', () => {
     const m = {
       title: { romaji: 'Shingeki no Kyojin: The Final Season', english: 'Attack on Titan Final Season', native: null },
