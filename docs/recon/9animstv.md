@@ -1,5 +1,11 @@
 # 9animstv: recon notes (2026-11-30)
 
+> **Dropped in the build (2026-12-01).** It works (Abyss serves plain whole MP4s, no relay feature needed), but too slowly to watch: 4 MB reads
+> through `*.trycloudflare.com` tunnels gave mostly under 2 Mbit/s for One Piece 1180 at 1080p (needs 3.6) and about 0.7 for episode 1000 at
+> 720p (needs 1.5); only the newest uploads were fast. Its library lacks Frieren, SPY x FAMILY and Your Name, there are no dubs, a logo is
+> burned in, and robots.txt disallows ClaudeBot. Newer files also have a fast direct copy whose first 65,536 bytes are AES-256-CTR encrypted: a
+> range-aware relay feature would be needed, and it would not help anything older than about October 2026.
+
 **In plain English:** 9animstv.to borrows the 9anime name ("9anime - Watch Anime online"), but it is a small independent WordPress
 site that encodes its own videos: every file is titled and watermarked "9animstv.to". About 259 shows and 4,450 episodes, 480p to 1080p, English hardsub,
 no dub found. All videos sit on one host, Abyss (abyssplayer.com, formerly Hydrax), whose encryption we worked out and tested. The site is easy,
