@@ -1,0 +1,42 @@
+{
+  "anilistId": 154587,
+  "title": "Sousou no Frieren",
+  "titleEnglish": "Frieren: Beyond Journey’s End",
+  "totalEpisodes": 28,
+  "episodesUploaded": 28,
+  "qualities": [
+    "720p"
+  ],
+  "episodes": [
+    {
+      "episode": 1,
+      "qualities": [
+        "720p"
+      ],
+      "duration": 1559.793,
+      "subs": true,
+      "master": "https://sh.0neko.cc/watch/154587.1.m3u8",
+      "subsUrl": "https://sh.0neko.cc/subs/154587.1.json"
+    },
+    {
+      "episode": 2,
+      "qualities": [
+        "720p"
+      ],
+      "duration": 1559.875,
+      "subs": true,
+      "master": "https://sh.0neko.cc/watch/154587.2.m3u8",
+      "subsUrl": "https://sh.0neko.cc/subs/154587.2.json"
+    },
+    {
+      "episode": 3,
+      "qualities": [
+        "720p"
+      ],
+      "duration": 1469.825,
+      "subs": true,
+      "master": "https://sh.0neko.cc/watch/154587.3.m3u8",
+      "subsUrl": "https://sh.0neko.cc/subs/154587.3.json"
+    }
+  ]
+}

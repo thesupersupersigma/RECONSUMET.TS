@@ -1,3 +1,4 @@
+export { create0Neko, neko0 } from './0neko/index.ts'
 export { anihq, createAniHq } from './anihq/index.ts'
 export { animetvplus, createAnimeTVplus } from './animetvplus/index.ts'
 export { animex, createAnimeX } from './animex/index.ts'

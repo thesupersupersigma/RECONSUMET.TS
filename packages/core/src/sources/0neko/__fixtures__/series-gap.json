@@ -1,0 +1,72 @@
+{
+  "anilistId": 213068,
+  "title": "Juuоu Mujin Dandivine",
+  "titleEnglish": "Dandivine",
+  "totalEpisodes": null,
+  "episodesUploaded": 6,
+  "qualities": [
+    "720p"
+  ],
+  "episodes": [
+    {
+      "episode": 1,
+      "qualities": [
+        "720p"
+      ],
+      "duration": 1419.931,
+      "subs": true,
+      "master": "https://sh.0neko.cc/watch/213068.1.m3u8",
+      "subsUrl": "https://sh.0neko.cc/subs/213068.1.json"
+    },
+    {
+      "episode": 2,
+      "qualities": [
+        "720p"
+      ],
+      "duration": 1419.849,
+      "subs": true,
+      "master": "https://sh.0neko.cc/watch/213068.2.m3u8",
+      "subsUrl": "https://sh.0neko.cc/subs/213068.2.json"
+    },
+    {
+      "episode": 3,
+      "qualities": [
+        "720p"
+      ],
+      "duration": 1419.931,
+      "subs": true,
+      "master": "https://sh.0neko.cc/watch/213068.3.m3u8",
+      "subsUrl": "https://sh.0neko.cc/subs/213068.3.json"
+    },
+    {
+      "episode": 4,
+      "qualities": [
+        "720p"
+      ],
+      "duration": 1419.89,
+      "subs": true,
+      "master": "https://sh.0neko.cc/watch/213068.4.m3u8",
+      "subsUrl": "https://sh.0neko.cc/subs/213068.4.json"
+    },
+    {
+      "episode": 5,
+      "qualities": [
+        "720p"
+      ],
+      "duration": 1419.972,
+      "subs": true,
+      "master": "https://sh.0neko.cc/watch/213068.5.m3u8",
+      "subsUrl": "https://sh.0neko.cc/subs/213068.5.json"
+    },
+    {
+      "episode": 7,
+      "qualities": [
+        "720p"
+      ],
+      "duration": 1419.857,
+      "subs": true,
+      "master": "https://sh.0neko.cc/watch/213068.7.m3u8",
+      "subsUrl": "https://sh.0neko.cc/subs/213068.7.json"
+    }
+  ]
+}

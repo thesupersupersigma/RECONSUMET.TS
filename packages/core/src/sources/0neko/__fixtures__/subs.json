@@ -1,0 +1,64 @@
+{
+  "subtitles": [
+    {
+      "lang": "eng",
+      "title": "English",
+      "default": true,
+      "url": "https://cdn.discordapp.com/attachments/1559467098823204975/1559467102237098064/sub_00_eng.ass?ex=00000000&is=00000000&hm=fake"
+    },
+    {
+      "lang": "por",
+      "title": "Portuguese(Brazil)",
+      "default": false,
+      "url": "https://cdn.discordapp.com/attachments/1559467098823204975/1559467102740549692/sub_01_por.ass?ex=00000000&is=00000000&hm=fake"
+    },
+    {
+      "lang": "spa",
+      "title": "Spanish(Latin_America)",
+      "default": false,
+      "url": "https://cdn.discordapp.com/attachments/1559467098823204975/1559467103256576061/sub_02_spa.ass?ex=00000000&is=00000000&hm=fake"
+    },
+    {
+      "lang": "spa",
+      "title": "Spanish",
+      "default": false,
+      "url": "https://cdn.discordapp.com/attachments/1559467098823204975/1559467103839592458/sub_03_spa.ass?ex=00000000&is=00000000&hm=fake"
+    },
+    {
+      "lang": "ara",
+      "title": "Arabic",
+      "default": false,
+      "url": "https://cdn.discordapp.com/attachments/1559467098823204975/1559467104975986749/sub_04_ara.ass?ex=00000000&is=00000000&hm=fake"
+    },
+    {
+      "lang": "fre",
+      "title": "French",
+      "default": false,
+      "url": "https://cdn.discordapp.com/attachments/1559467098823204975/1559467105428967484/sub_05_fre.ass?ex=00000000&is=00000000&hm=fake"
+    },
+    {
+      "lang": "ger",
+      "title": "German",
+      "default": false,
+      "url": "https://cdn.discordapp.com/attachments/1559467098823204975/1559467105819033640/sub_06_ger.ass?ex=00000000&is=00000000&hm=fake"
+    },
+    {
+      "lang": "ita",
+      "title": "Italian",
+      "default": false,
+      "url": "https://cdn.discordapp.com/attachments/1559467098823204975/1559467106699845712/sub_07_ita.ass?ex=00000000&is=00000000&hm=fake"
+    },
+    {
+      "lang": "rus",
+      "title": "Russian",
+      "default": false,
+      "url": "https://cdn.discordapp.com/attachments/1559467098823204975/1559467107152953475/sub_08_rus.ass?ex=00000000&is=00000000&hm=fake"
+    }
+  ],
+  "fonts": [
+    {
+      "name": "AdobeArabic-Bold.otf",
+      "url": "https://sh.0neko.cc/fonts/5ed7f03df8df6f77fbfaf4fa67d6eb4d9eea59007f8ea997269ce6a3d8a4ce75"
+    }
+  ]
+}

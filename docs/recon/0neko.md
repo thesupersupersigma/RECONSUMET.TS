@@ -55,7 +55,7 @@ Estimate: 30-60 shows, growing weekly with the season (not more precise: no list
 - 720p is most shows' only quality (1 of 18 has 1080p/480p). Bitrate is high (BANDWIDTH 4.4 to 6.7 Mbit/s for 720p, 13.7 for 1080p).
 - **Soft subtitles**, real ASS: header says `[Erai-raws] English (US)` / titles `CR_English`; eng (default), por, spa x2, ara, fre, ger, ita, rus, sometimes pol.
 - **No dub**: the site skips Neko when dub is selected.
-- Discord links are signed for 24 h (`ex - is` = 86400 s); `sh.0neko.cc` hands out fresh ones on each playlist call. Not IP-locked by parameter. Fetch
+- Discord links are signed for 24 h (`ex - is` = 86400 s); `sh.0neko.cc` reuses them (6.8 to 23.9 h left in 20+ samples; corrected in the build). Not IP-locked by parameter. Fetch
   playlists at play time, never cache over a few hours.
 
 Playback probe (`--referer https://beta.0neko.cc/`), same on plain and impersonate:

@@ -1,0 +1,70 @@
+{
+  "subtitles": [
+    {
+      "lang": "eng",
+      "title": "CR",
+      "default": true,
+      "url": "https://cdn.discordapp.com/attachments/1562297580455469087/1562297582288502814/sub_00_eng.ass?ex=00000000&is=00000000&hm=fake"
+    },
+    {
+      "lang": "por",
+      "title": "Brazilian_CR",
+      "default": false,
+      "url": "https://cdn.discordapp.com/attachments/1562297580455469087/1562297582598885466/sub_01_por.ass?ex=00000000&is=00000000&hm=fake"
+    },
+    {
+      "lang": "spa",
+      "title": "Latin_America_CR",
+      "default": false,
+      "url": "https://cdn.discordapp.com/attachments/1562297580455469087/1562297582875713616/sub_02_spa.ass?ex=00000000&is=00000000&hm=fake"
+    },
+    {
+      "lang": "spa",
+      "title": "CR",
+      "default": false,
+      "url": "https://cdn.discordapp.com/attachments/1562297580455469087/1562297583349661777/sub_03_spa.ass?ex=00000000&is=00000000&hm=fake"
+    },
+    {
+      "lang": "ara",
+      "title": "CR",
+      "default": false,
+      "url": "https://cdn.discordapp.com/attachments/1562297580455469087/1562297583727022152/sub_04_ara.ass?ex=00000000&is=00000000&hm=fake"
+    },
+    {
+      "lang": "fre",
+      "title": "CR",
+      "default": false,
+      "url": "https://cdn.discordapp.com/attachments/1562297580455469087/1562297584108838962/sub_05_fre.ass?ex=00000000&is=00000000&hm=fake"
+    },
+    {
+      "lang": "ger",
+      "title": "CR",
+      "default": false,
+      "url": "https://cdn.discordapp.com/attachments/1562297580455469087/1562297584356171786/sub_06_ger.ass?ex=00000000&is=00000000&hm=fake"
+    },
+    {
+      "lang": "ita",
+      "title": "CR",
+      "default": false,
+      "url": "https://cdn.discordapp.com/attachments/1562297580455469087/1562297584742043698/sub_07_ita.ass?ex=00000000&is=00000000&hm=fake"
+    },
+    {
+      "lang": "rus",
+      "title": "CR",
+      "default": false,
+      "url": "https://cdn.discordapp.com/attachments/1562297580455469087/1562297584997900338/sub_08_rus.ass?ex=00000000&is=00000000&hm=fake"
+    },
+    {
+      "lang": "pol",
+      "title": "CR",
+      "default": false,
+      "url": "https://cdn.discordapp.com/attachments/1562297580455469087/1562297585346019338/sub_09_pol.ass?ex=00000000&is=00000000&hm=fake"
+    }
+  ],
+  "fonts": [
+    {
+      "name": "AdobeArabic-Bold.otf",
+      "url": "https://sh.0neko.cc/fonts/6a92f7ab07fff443b9df2e7a12c5f01f3289948e7c8ca79124834d67092be81a"
+    }
+  ]
+}
