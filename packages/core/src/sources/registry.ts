@@ -4,6 +4,7 @@ import type { FetcherConfig, HostRule } from '../fetch/types.ts'
 import { neko0 } from './0neko/index.ts'
 import { anihq } from './anihq/index.ts'
 import { animeheaven } from './animeheaven/index.ts'
+import { animenosub } from './animenosub/index.ts'
 import { animetvplus } from './animetvplus/index.ts'
 import { animex } from './animex/index.ts'
 import { animotvslash } from './animotvslash/index.ts'
@@ -41,6 +42,7 @@ export const SOURCES: SourceDefinition[] = [
   uniquestream,
   neko0,
   animeheaven,
+  animenosub,
 ]
 
 export function getSourceDefinition(id: string): SourceDefinition {

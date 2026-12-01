@@ -33,6 +33,7 @@ export const GOLDEN_SOURCES = [
   'uniquestream',
   '0neko',
   'animeheaven',
+  'animenosub',
 ]
 
 export const goldenCases = (): GoldenCase[] =>

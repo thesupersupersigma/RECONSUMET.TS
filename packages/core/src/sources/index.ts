@@ -1,6 +1,7 @@
 export { create0Neko, neko0 } from './0neko/index.ts'
 export { anihq, createAniHq } from './anihq/index.ts'
 export { animeheaven, createAnimeHeaven } from './animeheaven/index.ts'
+export { animenosub, createAnimenosub } from './animenosub/index.ts'
 export { animetvplus, createAnimeTVplus } from './animetvplus/index.ts'
 export { animex, createAnimeX } from './animex/index.ts'
 export { animotvslash, createAnimotvslash } from './animotvslash/index.ts'
