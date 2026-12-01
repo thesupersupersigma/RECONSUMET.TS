@@ -70,7 +70,7 @@ const url = (token: Parameters<typeof sealToken>[0], ext: string) => `${base}/${
 const HOUR = 3_600_000
 
 /** 8 s from `at`. The start alone proves little: some sites store only the first segment of an episode. */
-async function decode(u: string, audioLang?: string, at = 0) {
+async function decode(u: string, audioLang?: string, at = 0, needAudio = true) {
   const { stderr } = await run(
     'ffmpeg',
     [
@@ -90,7 +90,7 @@ async function decode(u: string, audioLang?: string, at = 0) {
       '-map',
       '0:v:0',
       '-map',
-      audioLang ? `0:a:m:language:${audioLang}` : '0:a:0', // the sub/dub track the player would select
+      audioLang ? `0:a:m:language:${audioLang}` : needAudio ? '0:a:0' : '0:a:0?', // the sub/dub track the player would select
       '-f',
       'null',
       '-',
@@ -137,7 +137,7 @@ async function decodeMiddleSegments(u: string) {
   }
   const file = join(await mkdtemp(join(tmpdir(), 'source-check-')), 'middle.m3u8')
   await writeFile(file, [...out, '#EXT-X-ENDLIST', ''].join('\n'))
-  return decode(file)
+  return decode(file, undefined, 0, false) // a video-only variant: its audio group was decoded from the start
 }
 
 async function subtitle(u: string, format: string) {
