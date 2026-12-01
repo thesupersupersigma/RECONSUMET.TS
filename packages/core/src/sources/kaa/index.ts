@@ -157,12 +157,8 @@ export function createKaa(fetcher: Fetcher): Source {
         episodeOffset: 1,
         episodeRange: [2, 2],
       },
-      // numbered 0 to 12; AniList counts the episode 0 as 1
-      146065: {
-        showId: 'mushoku-tensei-jobless-reincarnation-season-2-8c34',
-        episodeOffset: -1,
-        episodeRange: [0, 12],
-      },
+      // the episode 0 stays out, as on every other source (and MAL): 1 is \"The Brokenhearted Mage\"
+      146065: { showId: 'mushoku-tensei-jobless-reincarnation-season-2-8c34', episodeRange: [1, 12] },
       19603: { showId: null }, // the search only finds its second season as a candidate that fits
     },
 

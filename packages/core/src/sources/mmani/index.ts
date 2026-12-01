@@ -36,7 +36,7 @@ const MERGED: [number, string, number, number][] = [
   [166452, '407212', 12, 12], // Mahoutsukai no Yome SEASON 2
   [155211, '408870', 11, 11], // DanMachi IV
   [130590, '407056', 12, 12], // Maou Gakuin no Futekigousha II
-  [146065, '407133', -1, 13], // Mushoku Tensei II: numbered 0 to 24, AniList counts the episode 0 as 1
+  [146065, '407133', 0, 12], // Mushoku Tensei II: 0 to 24; the episode 0 stays out, as on every other source (and MAL)
   [166873, '407133', 12, 12],
   [131681, '409214', 16, 12], // Shingeki no Kyojin: The Final Season
   [155168, '407420', 12, 12], // Hataraku Maou-sama!!

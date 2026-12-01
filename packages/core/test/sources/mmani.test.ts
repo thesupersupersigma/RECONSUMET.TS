@@ -71,7 +71,7 @@ describe('Mmani', () => {
     expect(show).toMatchObject({ anilistId: 146065, title: 'Mushoku Tensei II: Isekai Ittara Honki Dasu' })
     expect(show.episodes.map((e) => e.number)).toEqual([...Array(25).keys()])
     expect(show.episodes[1]).toEqual({ number: 1, id: source.episodeId('407133', 1), sub: true, dub: false })
-    expect(source.corrections?.[146065]).toEqual({ showId: '407133', episodeOffset: -1, episodeRange: [0, 12] })
+    expect(source.corrections?.[146065]).toEqual({ showId: '407133', episodeOffset: 0, episodeRange: [1, 12] })
     const rows = ['10', '12.5', '30 SP2'].map((name) => ({ name, link: `21eop${name}` }))
     expect([...parseEpisodes([{ server_name: 'S-sub', server_data: rows }]).keys()]).toEqual([10, 12.5])
     expect(() => parseEpisodes({ error: 1 } as never)).toThrow('mmani: no episode list')

@@ -52,7 +52,7 @@
     { "anilistId": 209499, "kind": "airing", "note": "Tank Chair", "expected": { "kaa": { "showId": "tank-chair-4f01", "episodeOffset": 0 } } },
     { "anilistId": 133844, "kind": "season4", "note": "Overlord IV", "expected": { "kaa": { "showId": "overlord-iv-7bb9", "episodeOffset": 0 } } },
     { "anilistId": 162314, "kind": "merged special", "note": "AoT Final Chapters Special 2", "expected": { "kaa": { "showId": "attack-on-titan-final-season-the-final-chapters-e554", "episodeOffset": 1 } } },
-    { "anilistId": 146065, "kind": "episode 0", "note": "Mushoku Tensei II, 0 to 12 on the site", "expected": { "kaa": { "showId": "mushoku-tensei-jobless-reincarnation-season-2-8c34", "episodeOffset": -1 }, "mmani": { "showId": "407133", "episodeOffset": -1 } } },
+    { "anilistId": 146065, "kind": "episode 0", "note": "Mushoku Tensei II, 1 = The Brokenhearted Mage everywhere, an episode 0 stays out", "expected": { "kaa": { "showId": "mushoku-tensei-jobless-reincarnation-season-2-8c34", "episodeOffset": 0 }, "mmani": { "showId": "407133", "episodeOffset": 0 } } },
     { "anilistId": 186712, "kind": "not-there", "note": "Bocchi S2 undated, must not match season 1", "expected": { "kaa": null } },
     { "anilistId": 209939, "kind": "not-there", "note": "Frieren S3, not on the site", "expected": { "kaa": null } },
     { "anilistId": 159322, "kind": "split-cour", "note": "Bleach TYBW The Separation, numbered 1-13", "expected": { "anipm": { "showId": "159322", "episodeOffset": 0 }, "mmani": { "showId": "410840", "episodeOffset": 13 } } },

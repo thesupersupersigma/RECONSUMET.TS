@@ -45,6 +45,6 @@ No AniList/MAL ids. Titles, years and the season/cour split follow **MAL**, so t
   ("Frieren: ●● no Mahou" → the TV series). `getShow` then throws "has no episodes".
 - "X (Uncensored)" is a second entry holding the video of an empty "X": the empty one is dropped. `Hentai` is dropped.
 - `corrections` handle what the matcher can't: Attack on Titan Final Chapters is one entry of 2 (162314 = its ep 2);
-  Mushoku Tensei II (146065) is numbered from 0 (offset -1); Fate/UBW (19603) would match its second season (no match).
+  Mushoku Tensei II (146065) has an episode 0 that other sources (and MAL) don't count; Fate/UBW (19603) would match its second season (no match).
 - Gintama° (20996) is not matched: MAL and AniList number its English seasons differently. Its entry
   (`gintama-season-4-9482`) had no video for ep 1 anyway.
