@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://discord.gg/trvtVNWzaf"><img src="https://img.shields.io/badge/discord-join-5865F2" alt="Discord"></a>
   <img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="License: GPL-3.0-or-later">
-  <img src="https://img.shields.io/badge/version-0.6.0-orange" alt="Version 0.6.0">
+  <img src="https://img.shields.io/badge/version-0.7.0-orange" alt="Version 0.7.0">
   <a href="https://www.npmjs.com/package/@reconsumet/core"><img src="https://img.shields.io/npm/v/@reconsumet/core?label=%40reconsumet%2Fcore" alt="npm @reconsumet/core"></a>
   <a href="https://www.npmjs.com/package/@reconsumet/client"><img src="https://img.shields.io/npm/v/@reconsumet/client?label=%40reconsumet%2Fclient" alt="npm @reconsumet/client"></a>
 </p>
