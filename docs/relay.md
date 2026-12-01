@@ -1,7 +1,7 @@
 # The video relay (`@reconsumet/relay`)
 
-**In plain English:** neither source's video can be played by a browser straight from their servers. Re:Anime's
-need a special Referer header, and AniZone's only allow `anizone.to`. So every playlist, video segment, key and subtitle
+**In plain English:** most sources' video can't be played by a browser straight from their servers: some need a special
+Referer header, some only allow their own site, some hide segments behind fake image headers. So every playlist, video segment, key and subtitle
 goes through the **relay**: a small separate service that fetches each file from the source and passes it on to the
 viewer. The browser only ever sees `https://relay…/r/<token>.<ext>`. The token is **sealed** (encrypted and signed), so
 nobody can read which upstream URL is behind it or point it anywhere else. The relay has no database: everything it
@@ -21,9 +21,16 @@ needs is inside the token. That's why it can move to another machine by changing
    only as fast as the viewer takes it). `Range` requests are passed on (206 answers). Only an allow-list of response
    headers is forwarded. Nothing is cached in 0.4.
 
-Re:Anime's HD-1 links are signed for the IP that resolved them. That works while the API and relay share
-one public IP. When the relay moves, set `RELAY_SHARES_EGRESS_WITH_API=false` on the API and HD-1 is no longer
-offered (HD-2 works anywhere).
+Besides passing headers on, a token can tell the relay to:
+- cut disguise bytes off playlists and segments (`Stream.skip`; such segments are always sent whole, `Range` is ignored),
+- unwrap AES-128 keys (`keyMediaId`, AnimeStream), decode XOR'd playlists (`playlistKey`, Re:Anime),
+- serve a static DASH manifest as HLS (`dash`, AnimeOnsen; SegmentTemplate + SegmentTimeline only),
+- fetch with a browser's TLS fingerprint (`tier`, ani.pm). Each of those requests is a new TLS handshake, about 0.25 s more,
+- stream a whole MP4 (token kind `file`: `Range`, up to `RELAY_MAX_FILE_MB`, no two-minute limit).
+
+Some sources' links are signed for the IP that resolved them (`ipLocked`: Re:Anime HD-1, AnimeX, ani.pm, AnimeStream,
+AniHQ's VOE, AnimeNoSub). That works while the API and relay share one public IP. When the relay moves, set
+`RELAY_SHARES_EGRESS_WITH_API=false` on the API and those streams are no longer offered.
 
 ## Protection
 
@@ -40,7 +47,7 @@ offered (HD-2 works anywhere).
   client abort). Bandwidth ceilings per IP (`RELAY_IP_MBPS`, 12) and, if set, in total (`RELAY_GLOBAL_MBPS`, off by default),
   as token buckets with about one second of burst, so one viewer can't eat the whole upload. Sizing them:
   [self-hosting.md](self-hosting.md#sizing-bandwidth).
-  Size caps: playlists 2 MiB (and 20,000 lines), keys 64 KiB, subtitles 8 MiB, segments 64 MiB.
+  Size caps: playlists 2 MiB (and 20,000 lines), keys 64 KiB, subtitles 8 MiB, segments 64 MiB, whole MP4s 8 GiB.
 - Error messages never contain the upstream URL.
 
 ## Endpoints

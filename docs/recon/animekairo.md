@@ -106,7 +106,7 @@ though at least partly made from MegaPlay's files); its other answers are mirror
 |---|---|---|---|---|---|
 | 6 | 4 | 2 | 4 | 9 | 3 |
 
-**Recommendation: build-host, low priority**, as `megavid` (call `megavid.buzz/mal/…/source?noax=1`, accept only `mega:true`, hard-sub, 720p max). Never go
+**Dropped in the build (2026-11-30):** nothing on megavid.buzz says which episodes exist, its docs want the calling site to be an allowed origin, and its robots.txt disallows ClaudeBot. First recommendation: **build-host, low priority**, as `megavid` (call `megavid.buzz/mal/…/source?noax=1`, accept only `mega:true`, hard-sub, 720p max). Never go
 through animekai.ro. It adds an independent, browser-playable copy; skip it if hard subs are unwanted.
 
 Not verified: AnimeX backend streams; how many episodes are stored; whether airing episodes are stored quickly (Bleach 10 was).

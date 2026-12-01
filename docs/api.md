@@ -15,14 +15,14 @@ The full machine-readable contract is at **`/openapi.json`**, with a browsable U
 |---|---|---|
 | `GET /v1/health` | no | `{ ok, version }` |
 | `GET /v1/status` | no | today's AniList usage against the budgets, and whether AniSkip is on |
-| `GET /v1/sources` | no | every source in preference order + its latest health check |
+| `GET /v1/sources` | no | every source in preference order: `kind` (`host` = stores its own video, `mirror` = streams from elsewhere) + its latest health check |
 | `GET /v1/search?q=&limit=` | no | catalog entries (offline database + daily AniList sync), best match first |
 | `GET /v1/anime/:anilistId` | no | AniList details for the anime and watch pages (below; fresh 24 h when finished, 1 h otherwise) |
 | `GET /v1/anime/:anilistId/episodes?source=` | no | episodes on one source in **AniList numbering** (split-cour offsets applied), with AniList titles/thumbnails where it has them |
 | `GET /v1/anime/:anilistId/episodes/:ep/skip?duration=` | no | opening/ending times from AniSkip (below) |
 | `GET /v1/anime/:anilistId/episodes/:ep/streams?source=&audio=sub\|dub&viewerIp=` | **yes** | servers → streams + subtitles, every URL a relay URL |
 
-Without `source`, the first source in preference order that has the show answers (Re:Anime, then AniZone).
+Without `source`, the first source in preference order that has the show answers ([sources.md](sources.md)).
 
 `viewerIp` (key callers only): the site can pass the IP of the viewer it is serving. The relay then refuses that link
 from any other address. Off by default: phones switching between Wi-Fi and mobile data change IP mid-episode.

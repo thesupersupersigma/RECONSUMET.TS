@@ -34,7 +34,7 @@ Checked from tsss-server (Linux, home connection). "Verified" = search (or id lo
 
 Notes on the list:
 - **animetvplus** covers AniHosts too (same files). Every compared file is a copy of Re:Anime's or MegaPlay's; it is its own storage, but adds a second copy, not a second encode. Muxed files need MegaPlay's subtitles (its own are out of sync).
-- **megavid** is the own-storage part of the brand clone animekai.ro; only its `mega:true` files are used (hard-sub, 720p).
+- **megavid was dropped in the build** (no episode list, API for allowed origins only). It is the own-storage part of the brand clone animekai.ro; only its `mega:true` files are used (hard-sub, 720p).
 - **animex** means its own "ANMX" server Vidcloud; its other servers are MegaPlay, KickAssAnime and AnimePahe copies.
 - **kotoplay** is the MegaPlay host itself. 25+ sites in the index are front ends for it and need no source of their own.
 - **miruro, meguanime, animotvslash**: only their own storage; the resolved third-party servers are dropped as duplicates.
@@ -43,8 +43,8 @@ Notes on the list:
 
 | source | domain | upstream | what it adds | caveat |
 |---|---|---|---|---|
-| zoko | zokoanime.video (found via hianimes.se) | megaplay (mostly) | a second CDN with MegaPlay's files for when MegaPlay itself is down; some own encodes of airing shows | its MAL route is preferred, the AniList one has holes |
-| animeyubi | animeyubi.com | kwik (AnimePahe) | AnimePahe's hardsub and dub encodes, by AniList id, without its challenged site | robots.txt disallows `/api/` for everyone; relies on a third party's index |
+| zoko (**not built**, owner's decision) | zokoanime.video (found via hianimes.se) | megaplay (mostly) | a second CDN with MegaPlay's files for when MegaPlay itself is down; some own encodes of airing shows | its MAL route is preferred, the AniList one has holes |
+| animeyubi (**not built**, owner's decision) | animeyubi.com | kwik (AnimePahe) | AnimePahe's hardsub and dub encodes, by AniList id, without its challenged site | robots.txt disallows `/api/` for everyone; relies on a third party's index |
 
 **Considered and skipped (add nothing beyond the above):** anilight (MP4 remuxes of MegaPlay files), kototv, animeparadise (its extra is styled ASS for 2021-23 shows only), animeya (links rot), animedub/animesalt (Indian languages plus about 100 English multi-audio shows), anikura, 123animehub (same EchoVideo as aniwaves). Findings kept in their files.
 

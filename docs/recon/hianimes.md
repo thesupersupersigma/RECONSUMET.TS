@@ -1,5 +1,9 @@
 # hianimes.se / Zokoanime: recon notes (2026-11-30)
 
+> **Not built (2026-12-01), the project owner decides.** zokoanime.video has no robots rules and no terms, but no episode list either. The only
+> list is its JSON backend (`animehot.cc` / `anitv.cfd`), whose robots.txt allows `*` and disallows `ClaudeBot`, `anthropic-ai` and `Claude-Web`
+> under "Training crawlers".
+
 **In plain English:** hianimes.se is a **brand clone** of HiAnime (unrelated people, ad scripts, an APK download: never run its
 scripts, never install the app). The site itself is not worth reading, but every episode on it is an embed of the owner's own video
 service, **Zokoanime** (`zokoanime.video`), a public embed API addressed by MAL or AniList id. It answers plain requests, needs no key,
