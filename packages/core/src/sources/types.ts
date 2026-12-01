@@ -18,6 +18,8 @@ export interface SearchResult {
   episodes?: number
   /** Set when the source itself says which AniList entry this is (exact match, no guessing). */
   anilistId?: number
+  /** Same with a MAL id, for sites without AniList ids. */
+  malId?: number
 }
 
 export interface Episode {

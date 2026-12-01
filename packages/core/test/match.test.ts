@@ -148,6 +148,14 @@ describe('sources keyed by ID', () => {
   } as unknown as AniListMedia
   const deps = { media: async () => m, catalog: { get: async () => undefined } }
 
+  it('a MAL id on a search result is exact or nothing, like an AniList id', async () => {
+    const hit = (malId: number) => ({ id: `mal${malId}`, title: 'X', altTitles: [], year: 2024, malId })
+    const source = (...ids: number[]) => ({ id: 's', search: async () => ids.map(hit) })
+    const named = { ...deps, media: async () => ({ ...m, title: { ...m.title, romaji: 'Some Show' } }) }
+    expect((await matchSource(9, source(98, 99), named)).showId).toBe('mal99')
+    expect((await matchSource(9, source(98), named)).showId).toBeNull()
+  })
+
   it('lookup wins over a title search and gets both IDs; null falls back to searching', async () => {
     const asked: unknown[] = []
     const source = (hit: boolean) => ({

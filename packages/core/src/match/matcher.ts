@@ -319,6 +319,13 @@ export async function matchSource(
         }
         continue
       }
+      if (cand.malId !== undefined) {
+        if (cand.malId === m.idMal) {
+          best = { cand, confidence: 1, offset: 0, reasons: ['source lists the same MAL ID'], specificity: 0 }
+          break
+        }
+        continue
+      }
       const c = candRef(cand)
       if (source.strictTitles) {
         const score = verifyStrict(target, mainTitles, c)
