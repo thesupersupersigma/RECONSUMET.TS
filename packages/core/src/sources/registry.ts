@@ -10,6 +10,7 @@ import { animetvplus } from './animetvplus/index.ts'
 import { animex } from './animex/index.ts'
 import { animotvslash } from './animotvslash/index.ts'
 import { anipm } from './anipm/index.ts'
+import { aniwaves } from './aniwaves/index.ts'
 import { anizone } from './anizone/index.ts'
 import { kaa } from './kaa/index.ts'
 import { kawaiianime } from './kawaiianime/index.ts'
@@ -47,6 +48,7 @@ export const SOURCES: SourceDefinition[] = [
   animenosub,
   kisskh,
   animeonsen,
+  aniwaves,
 ]
 
 export function getSourceDefinition(id: string): SourceDefinition {

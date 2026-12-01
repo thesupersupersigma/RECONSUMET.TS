@@ -1,0 +1,86 @@
+{
+ "sub15": {
+  "sources": "https://ru-maud-cdn3.dragonbyte.cc/cdn/aaaa?t.m3u8&v.m3u8",
+  "tracks": [
+   {
+    "file": "https://ru-maud-subs-cdn3.winghoster.site/black-clover-2nd-season/2/subtitles/eng.vtt",
+    "label": "ENG",
+    "kind": "captions",
+    "default": true
+   },
+   {
+    "file": "https://ru-maud-subs-cdn3.winghoster.site/black-clover-2nd-season/2/subtitles/eng_2.vtt",
+    "label": "EN2",
+    "kind": "captions"
+   },
+   {
+    "file": "https://ru-maud-subs-cdn3.winghoster.site/black-clover-2nd-season/2/subtitles/spa_2.vtt",
+    "label": "SP2",
+    "kind": "captions"
+   }
+  ]
+ },
+ "ssub12": {
+  "sources": "https://edu.dpopdrop89.store/cdn/aaaa?t.m3u8&v.m3u8",
+  "tracks": [
+   {
+    "file": "https://hlsxsb4.dragonbyte.cc/black-clover-2nd-season/2/subtitles/ara.srt",
+    "label": "ARA",
+    "kind": "captions"
+   },
+   {
+    "file": "https://hlsxsb4.dragonbyte.cc/black-clover-2nd-season/2/subtitles/eng.srt",
+    "label": "ENG",
+    "kind": "captions",
+    "default": true
+   },
+   {
+    "file": "https://hlsxsb4.dragonbyte.cc/black-clover-2nd-season/2/subtitles/spa.srt",
+    "label": "SPA",
+    "kind": "captions"
+   },
+   {
+    "file": "https://spr-cdn.dragonbyte.cc/sprites/black-clover-2nd-season/2/sprite.vtt",
+    "label": "Thumbnails",
+    "kind": "thumbnails"
+   }
+  ]
+ },
+ "sub4": {
+  "sources": "https://ru-ri-cdn3.dragonbyte.cc/cdns/aaaa?t.m3u8&v.m3u8",
+  "tracks": [
+   {
+    "file": "https://spr-cdn.dragonbyte.cc/sprites/black-clover-2nd-season/2/sprite.vtt",
+    "label": "Thumbnails",
+    "kind": "thumbnails"
+   }
+  ],
+  "intro": {
+   "start": 11,
+   "end": 136
+  },
+  "outro": {
+   "start": 0,
+   "end": 0
+  }
+ },
+ "dub4": {
+  "sources": "https://ru-cdn2.dragonbyte.cc/cdns/bbbb?t.m3u8&v.m3u8",
+  "tracks": [
+   {
+    "file": "https://spr-cdn.dragonbyte.cc/sprites/black-clover-2nd-season-dub/2/sprite.vtt",
+    "label": "Thumbnails",
+    "kind": "thumbnails"
+   }
+  ]
+ },
+ "dub14": {
+  "sources": {
+   "HD": [
+    "https://cdn.savedly.net/fake0001"
+   ],
+   "SD": []
+  },
+  "tracks": []
+ }
+}
