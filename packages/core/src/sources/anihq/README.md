@@ -25,8 +25,8 @@ not follow from them: WordPress adds `-2`, `-3` when titles collapse to the same
 - **VOE links carry the resolver's network and expire after 4 hours** (`ipLocked: true`): resolve where the relay runs.
 - **MixDrop links answer only to the User-Agent that fetched the embed page** and refuse a foreign Referer: both requests send
   `RECONSUMET.TS`. They expire after about 4.8 hours. No CORS header.
-- **Left out:** Uqload (`uqload.vc` answered HTTP 522 on 2026-11-30, every time; an extractor exists if it comes back) and
-  Stream-4/FileDitch (its file is a JavaScript verification page).
+- Uqload (about half the pages) was down (HTTP 522) all evening on 2026-11-30 and back the next day: expect outages.
+- **Left out:** Stream-4/FileDitch (its file is a JavaScript verification page).
 - Older shows are 360p-480p.
 
 ## Matching

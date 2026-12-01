@@ -1,5 +1,6 @@
 // AniHQ (anihq.cc): own hardsubbed uploads on shared file hosts, one entry per AniList entry. Notes: ./README.md
 import { extractMixdrop } from '../../extractors/mixdrop.ts'
+import { extractUqload } from '../../extractors/uqload.ts'
 import { extractVoe } from '../../extractors/voe.ts'
 import type { Fetcher } from '../../fetch/index.ts'
 import { normalizeTitle, parseTitle, similarity } from '../../match/title.ts'
@@ -31,7 +32,11 @@ function titles(html: string): string[] {
 type Extractor = (fetcher: Fetcher, embedUrl: string) => Promise<Server>
 
 /** By the embed's host, best first: the site's "Stream-2" is another host from page to page. */
-const EXTRACTORS: Record<string, Extractor> = { 'voe.sx': extractVoe, 'mixdrop.ag': extractMixdrop }
+const EXTRACTORS: Record<string, Extractor> = {
+  'voe.sx': extractVoe,
+  'uqload.vc': extractUqload,
+  'mixdrop.ag': extractMixdrop,
+}
 
 interface Embed {
   audio: Audio
@@ -181,7 +186,7 @@ export function createAniHq(fetcher: Fetcher): Source {
     name: 'AniHQ',
     baseUrl: BASE,
     kind: 'host',
-    upstreams: ['voe', 'mixdrop'],
+    upstreams: ['voe', 'uqload', 'mixdrop'],
 
     async search(query) {
       const json = await page(`${BASE}/wp-json/kiranime/v1/anime/search?query=${encodeURIComponent(query)}`)
@@ -241,7 +246,7 @@ export function createAniHq(fetcher: Fetcher): Source {
 export const anihq: SourceDefinition = {
   id: 'anihq',
   name: 'AniHQ',
-  hostRules: ['anihq.cc', 'voe.sx', 'mixdrop.ag', 'mxdrop.click'].map((match) => ({
+  hostRules: ['anihq.cc', 'voe.sx', 'uqload.vc', 'mixdrop.ag', 'mxdrop.click'].map((match) => ({
     match,
     rateLimit: { requests: 1, perMs: 1000 },
     concurrency: 2,

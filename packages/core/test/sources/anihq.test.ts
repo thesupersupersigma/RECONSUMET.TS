@@ -169,7 +169,7 @@ describe('AniHQ', () => {
     expect((await one.getStreams(`${FRIEREN}/1`)).servers.map((s) => s.name)).toEqual(['MixDrop'])
     const none = createAniHq((await site({ 'voe.sx': dead, 'mixdrop.ag': dead })).fetcher)
     await expect(none.getStreams(`${FRIEREN}/1`)).rejects.toThrow(
-      'anihq: no server works for sousou-no-frieren/1: voe: embed HTTP 404; mixdrop: embed HTTP 404',
+      'anihq: no server works for sousou-no-frieren/1: voe: embed HTTP 404; uqload: embed HTTP 404; mixdrop: embed HTTP 404',
     )
     await expect(none.getStreams(`${FRIEREN}/99`)).rejects.toThrow('anihq: no episode')
     await expect(none.getStreams('nope')).rejects.toThrow(/anihq: bad episode id/)
