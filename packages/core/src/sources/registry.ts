@@ -12,6 +12,7 @@ import { anipm } from './anipm/index.ts'
 import { anizone } from './anizone/index.ts'
 import { kaa } from './kaa/index.ts'
 import { kawaiianime } from './kawaiianime/index.ts'
+import { kisskh } from './kisskh/index.ts'
 import { kotoplay } from './kotoplay/index.ts'
 import { meguanime } from './meguanime/index.ts'
 import { miruro } from './miruro/index.ts'
@@ -43,6 +44,7 @@ export const SOURCES: SourceDefinition[] = [
   neko0,
   animeheaven,
   animenosub,
+  kisskh,
 ]
 
 export function getSourceDefinition(id: string): SourceDefinition {

@@ -34,6 +34,7 @@ export const GOLDEN_SOURCES = [
   '0neko',
   'animeheaven',
   'animenosub',
+  'kisskh',
 ]
 
 export const goldenCases = (): GoldenCase[] =>
