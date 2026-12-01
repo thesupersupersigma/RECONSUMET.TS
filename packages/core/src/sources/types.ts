@@ -107,6 +107,11 @@ export interface Source {
    * showId null = not on it. Overrides in the data dir or database win over these.
    */
   corrections?: Record<number, { showId: string | null; episodeOffset?: number; episodeRange?: [number, number] }>
+  /**
+   * The site gives too little to verify a title match (no years, mixed romaji/English): the matcher then wants a full
+   * main title, word for word, and nothing else.
+   */
+  strictTitles?: boolean
   search(query: string): Promise<SearchResult[]>
   /** For sites keyed by AniList or MAL id: the show, without a title search. null = not there (search is tried next). */
   lookup?(ids: { anilistId: number; malId?: number }): Promise<SearchResult | null>

@@ -45,7 +45,7 @@ export function createMatcher(deps: MatchDeps & { store: MappingStore }) {
 
   async function match(
     anilistId: number,
-    source: Pick<Source, 'id' | 'search' | 'lookup' | 'corrections'>,
+    source: Pick<Source, 'id' | 'search' | 'lookup' | 'corrections' | 'strictTitles'>,
     { refresh = false } = {},
   ) {
     const override = await store.override(source.id, anilistId)

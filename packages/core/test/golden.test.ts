@@ -30,6 +30,7 @@ const deps = {
 const replay = (id: string) => ({
   id,
   corrections: sources.get(id)?.corrections,
+  strictTitles: sources.get(id)?.strictTitles,
   ...(Object.keys(rec.lookup ?? {}).some((k) => k.startsWith(`${id}|`)) && {
     lookup: async ({ anilistId }: { anilistId: number }) => {
       const r = rec.lookup?.[`${id}|${anilistId}`]

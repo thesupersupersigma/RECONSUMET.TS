@@ -143,6 +143,16 @@ function verifyDirect(t: Ref, c: Ref, targetFinished: boolean): Scored | null {
   return { confidence: conf, offset: 0, reasons, specificity: exact }
 }
 
+/** For sources with `strictTitles`: one of the show's own titles in full, and no fact against it. */
+function verifyStrict(t: Ref, titles: Set<string>, c: Ref): Scored | null {
+  const exact = Math.max(0, ...[...titles].filter((x) => c.full.has(x)).map((x) => x.length))
+  if (!exact) return null
+  if ((t.group === 'movie') !== (c.group === 'movie') && t.group !== 'unknown' && c.group !== 'unknown') return null
+  if (t.year && c.year && Math.abs(t.year - c.year) > 1) return null
+  if (t.episodes && c.episodes && c.episodes > t.episodes) return null // fewer = gaps, more = another show
+  return { confidence: 0.95, offset: 0, reasons: ['full title'], specificity: exact }
+}
+
 interface Linked {
   ref: Ref
   title: string
@@ -247,7 +257,7 @@ async function relationChain(m: AniListMedia, deps: MatchDeps, type: 'PREQUEL' |
 
 export async function matchSource(
   anilistId: number,
-  source: Pick<Source, 'id' | 'search' | 'lookup' | 'corrections'>,
+  source: Pick<Source, 'id' | 'search' | 'lookup' | 'corrections' | 'strictTitles'>,
   deps: MatchDeps,
   threshold = THRESHOLD,
 ): Promise<MatchResult> {
@@ -275,6 +285,7 @@ export async function matchSource(
       reasons: ['corrected by hand for this source'],
     }
   }
+  if (m.status === 'NOT_YET_RELEASED') return none(['not released yet'])
   const found = await source.lookup?.({ anilistId, malId: m.idMal ?? undefined })
   if (found) {
     return {
@@ -288,6 +299,9 @@ export async function matchSource(
     }
   }
 
+  const mainTitles = new Set(
+    [m.title.romaji, m.title.english].filter((t) => !!t).map((t) => normalizeTitle(t as string)),
+  )
   let chains: { pre: Linked[]; seq: Linked[] } | undefined
   let best: (Scored & { cand: SearchResult }) | undefined
   const seen = new Set<string>()
@@ -306,6 +320,11 @@ export async function matchSource(
         continue
       }
       const c = candRef(cand)
+      if (source.strictTitles) {
+        const score = verifyStrict(target, mainTitles, c)
+        if (score && (!best || score.specificity > best.specificity)) best = { ...score, cand }
+        continue
+      }
       const options = [verifyDirect(target, c, m.status === 'FINISHED')]
       // only plausible candidates (title already close) are worth the AniList lookups of a relation walk
       const plausible = (options[0]?.confidence ?? titleSim(target, c).sim) >= 0.5

@@ -265,6 +265,46 @@ describe('runs and queries', () => {
     expect((await run(2019)).showId).toBe('s2') // arc-named seasons carry no number on AniList
   })
 
+  it('a show that has not aired matches nothing', async () => {
+    const m = entry({
+      id: 8,
+      title: { romaji: 'Basket: The Next Arc', english: null },
+      synonyms: ['Basket'],
+      status: 'NOT_YET_RELEASED',
+    })
+    const source = {
+      id: 's',
+      search: async () => [{ id: 'old', title: 'Basket', altTitles: [], type: 'TV', year: 2019 }],
+    }
+    const deps = { media: async () => m, catalog: { get: async () => undefined } }
+    expect((await matchSource(8, source, deps)).showId).toBeNull()
+  })
+
+  it('strict titles: only a full main title counts, with nothing contradicting it', async () => {
+    const m = entry({
+      id: 9,
+      title: { romaji: 'Haikyuu TO THE TOP 2nd Season', english: null },
+      synonyms: ['Haikyuu'],
+      seasonYear: 2020,
+      episodes: 12,
+    })
+    const prequel = entry({ id: 10, title: { romaji: 'Haikyuu', english: null }, seasonYear: 2014, episodes: 25 })
+    const run = async (target: AniListMedia, title: string, episodes?: number) => {
+      const cand = { id: 'c', title, altTitles: [], episodes }
+      const source = { id: 's', strictTitles: true, search: async () => [cand] }
+      const deps = {
+        media: async (id: number) => [m, prequel].find((x) => x.id === id) ?? null,
+        catalog: { get: async () => undefined },
+      }
+      return (await matchSource(target.id, source, deps)).showId
+    }
+    expect(await run(m, 'Haikyuu', 12)).toBeNull() // a synonym
+    expect(await run(m, 'Haikyuu TO THE TOP', 25)).toBeNull()
+    expect(await run(m, 'Haikyuu!! To the Top 2nd Season', 12)).toBe('c')
+    expect(await run(m, 'Haikyuu!! To the Top 2nd Season', 10)).toBe('c') // gaps on the site
+    expect(await run(prequel, 'Haikyuu', 62)).toBeNull() // more episodes than the show has: another one
+  })
+
   it('the full English title always gets a query, also when romaji fills the list', () => {
     const m = {
       title: { romaji: 'Shingeki no Kyojin: The Final Season', english: 'Attack on Titan Final Season', native: null },
