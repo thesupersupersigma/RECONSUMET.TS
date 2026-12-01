@@ -57,13 +57,13 @@ it('golden set matches on the live sites', { timeout: 30 * 60_000 }, async () =>
       },
     },
   }
-  const rows = []
+  const rows: Parameters<typeof report>[0] = []
   try {
-    for (const c of goldenCases()) {
-      for (const id of GOLDEN_SOURCES) {
-        if (!(id in c.expected) || (only && id !== only)) continue
-        const s = sources.get(id)
-        if (!s) throw new Error(id)
+    const check = async (id: string) => {
+      const s = sources.get(id)
+      if (!s) throw new Error(id)
+      for (const c of goldenCases()) {
+        if (!(id in c.expected)) continue
         const recording = {
           id: s.id,
           corrections: s.corrections,
@@ -81,9 +81,25 @@ it('golden set matches on the live sites', { timeout: 30 * 60_000 }, async () =>
             },
           }),
         }
-        rows.push({ c, source: id, got: await matchSource(c.anilistId, recording, deps) })
+        try {
+          rows.push({ c, source: id, got: await matchSource(c.anilistId, recording, deps) })
+        } catch (e) {
+          // one site's outage must not hide the others' results (nor be recorded)
+          if (process.env.RECORD) throw e
+          const reasons = [(e as Error).message]
+          const got = {
+            sourceId: id,
+            anilistId: c.anilistId,
+            showId: 'error',
+            confidence: 0,
+            episodeOffset: 0,
+            reasons,
+          }
+          rows.push({ c, source: id, got })
+        }
       }
     }
+    await Promise.all(GOLDEN_SOURCES.filter((id) => !only || id === only).map(check))
   } finally {
     await fetcher.close()
   }
