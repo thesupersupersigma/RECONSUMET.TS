@@ -96,6 +96,9 @@ function windows() {
   }
 }
 
+/** An error's text for API answers: upstream URLs (signed, with our network in them) shrink to their host. */
+const publicMessage = (e: unknown) => (e as Error).message.replace(/https?:\/\/([^\s/?#]+)\S*/g, '$1')
+
 export function createApp(deps: AppDeps) {
   const { config, db, sources, anilist, aniskip } = deps
   const catalog = new PgCatalogStore(db)
@@ -348,7 +351,7 @@ export function createApp(deps: AppDeps) {
               })
             return c.json({ source: s.id, showId, confidence: m.confidence, episodes }, 200)
           } catch (e) {
-            errs.push(`${s.id}: ${(e as Error).message}`)
+            errs.push(`${s.id}: ${publicMessage(e)}`)
           }
         }
         throw new ApiError(404, 'no_source', `no source has AniList ${anilistId} (${errs.join('; ')})`)
@@ -447,7 +450,7 @@ export function createApp(deps: AppDeps) {
             )
           } catch (e) {
             failed.add(s.id)
-            errs.push(`${s.id}: ${(e as Error).message}`)
+            errs.push(`${s.id}: ${publicMessage(e)}`)
           }
         }
         throw new ApiError(

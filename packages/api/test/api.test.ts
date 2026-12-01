@@ -180,6 +180,16 @@ describe('episodes + streams', () => {
     expect(await ask(2)).toEqual(['fake', 'other']) // nothing to duplicate: the mirror's copy is the only one
   })
 
+  it('error messages name the upstream host only, never a URL (signed links carry our network)', async () => {
+    const { app, key, source } = await setup()
+    source.getStreams = async () => {
+      throw new Error('fake: timed out: https://cdn.upstream.example/v/a.m3u8?asn=64500&t=sig for show/13')
+    }
+    const text = await (await get(app, '/v1/anime/1/episodes/1/streams', { 'x-api-key': key })).text()
+    expect(text).toContain('timed out: cdn.upstream.example for show/13')
+    expect(text).not.toMatch(/https?:|asn|sig/)
+  })
+
   it('a missing episode is a 404 in the error format', async () => {
     const { app, key } = await setup()
     const res = await get(app, '/v1/anime/1/episodes/13/streams', { 'x-api-key': key })
