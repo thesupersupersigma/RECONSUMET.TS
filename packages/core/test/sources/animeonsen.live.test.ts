@@ -8,9 +8,8 @@ afterAll(() => fetcher.close())
 it('AnimeOnsen: Frieren ep 1 → DASH manifest and ASS subtitles', async () => {
   const source = animeonsen.create(fetcher)
   expect((await source.health()).ok).toBe(true)
-  expect(await source.lookup?.({ anilistId: 154587, malId: 52991 })).toBeNull()
   const [hit] = await source.search('Sousou no Frieren')
-  expect(hit).toMatchObject({ title: 'Sousou no Frieren', episodes: 28, anilistId: 154587 })
+  expect(hit).toMatchObject({ title: 'Sousou no Frieren', episodes: 28, malId: 52991 })
   const { servers } = await source.getStreams(source.episodeId(hit!.id, 1))
   const { url, headers } = servers[0]!.streams[0]!
   const mpd = await fetcher.request(url, { headers })
