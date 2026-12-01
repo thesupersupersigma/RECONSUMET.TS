@@ -1,5 +1,9 @@
 # 0neko: recon notes (2026-11-30)
 
+> **Dropped in the build (2026-12-01).** It plays from the start, but on the airing shows only the first segment carries the H.264 parameter sets
+> (SPS/PPS): later segments don't decode on their own, so resuming mid-episode can't start (checked on 5 episodes; only Frieren is fine). Its
+> library is about 30 shows, with no long-running show, movie or dub.
+
 **In plain English:** 0neko is a small ad-free site built on AniList pages. Its default server, "Neko", is its own: the site uploads raw
 fansub-group releases (video plus up to 10 languages of styled ASS subtitles with fonts) as attachments in Discord and serves the playlists
 from its own API, keyed by AniList ID. It is the easiest host to read we could wish for, no key, no crypto, no headers. The catch is the

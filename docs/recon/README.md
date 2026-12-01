@@ -34,6 +34,7 @@ Checked from tsss-server (Linux, home connection). "Verified" = search (or id lo
 
 Notes on the list:
 - **animetvplus** covers AniHosts too (same files). Every compared file is a copy of Re:Anime's or MegaPlay's; it is its own storage, but adds a second copy, not a second encode. Muxed files need MegaPlay's subtitles (its own are out of sync).
+- **0neko was dropped in the build** (resuming mid-episode fails, see its file).
 - **9animstv was dropped in the build** too (too slow to watch, see its file).
 - **megavid was dropped in the build** (no episode list, API for allowed origins only). It is the own-storage part of the brand clone animekai.ro; only its `mega:true` files are used (hard-sub, 720p).
 - **animex** means its own "ANMX" server Vidcloud; its other servers are MegaPlay, KickAssAnime and AnimePahe copies.

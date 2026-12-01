@@ -1,7 +1,6 @@
 import { ANILIST_HOST_RULE } from '../anilist/client.ts'
 import { createFetcher, type Fetcher } from '../fetch/index.ts'
 import type { FetcherConfig, HostRule } from '../fetch/types.ts'
-import { neko0 } from './0neko/index.ts'
 import { anihq } from './anihq/index.ts'
 import { animegg } from './animegg/index.ts'
 import { animeheaven } from './animeheaven/index.ts'
@@ -41,7 +40,6 @@ export const SOURCES: SourceDefinition[] = [
   anipm,
   uniquestream,
   mmani,
-  neko0,
   animotvslash,
   animetvplus,
   xanime,

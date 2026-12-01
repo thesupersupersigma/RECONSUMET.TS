@@ -3,7 +3,7 @@
 **In plain English:** a *source* is a streaming site we read from. Give RECONSUMΣT.TS an AniList ID and an episode
 number, and it works out which show on each site that is (including when a site splits or numbers seasons
 differently from AniList), then returns the video playlist URLs, the headers they need, and the subtitle files.
-Video hosts that several sites share (like MegaPlay) live in their own *extractor* files. There are 23 sources (table
+Video hosts that several sites share (like MegaPlay) live in their own *extractor* files. There are 22 sources (table
 below). All are **hosts**: they store the video themselves. A **mirror** (streams from another site's servers) ranks
 after every host, and the API drops a mirror's server when a host already serves that upstream for the episode; none
 is built yet. Each source has a `README.md`; the recon of 159 sites is in [recon/README.md](recon/README.md).
@@ -34,7 +34,6 @@ network) that resolved them, so they are dropped with `RELAY_SHARES_EGRESS_WITH_
 | `anipm` | ani.pm | anipm, anipm-beta | soft VTT | yes | AniList id | impersonate everywhere, locked |
 | `uniquestream` | AnimeStream | uniquestream | soft VTT | yes | titles | key unwrapping, locked |
 | `mmani` | Mmani | mmani | soft VTT | no | AniList id | Referer |
-| `0neko` | 0neko | 0neko | soft ASS | no | AniList id | links live at least 6 h; small library |
 | `animotvslash` | AniMoTVSlash | animotv, rumble, videas | soft ASS, some hardsub | some | AniList id | Referer; mostly 2026 shows |
 | `animetvplus` | animeTVplus | animetvplus | soft ASS | yes | MAL id | hosts with a daily cap |
 | `xanime` | Xanime | xanime | hardsub, some soft | yes | AniList + MAL id | relay for CORS |

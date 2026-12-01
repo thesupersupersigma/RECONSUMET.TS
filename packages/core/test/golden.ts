@@ -31,7 +31,6 @@ export const GOLDEN_SOURCES = [
   'mmani',
   'animetvplus',
   'uniquestream',
-  '0neko',
   'animeheaven',
   'animenosub',
   'kisskh',
