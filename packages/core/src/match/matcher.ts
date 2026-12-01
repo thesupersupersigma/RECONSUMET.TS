@@ -165,6 +165,9 @@ function verifyRun(t: Ref, pre: Linked[], seq: Linked[], c: Ref): Scored | null 
     const first = k === 0 ? { ref: t, title: 'itself' } : (pre[k - 1] as Linked)
     if (c.episodes && acc + t.episodes > c.episodes) return possible
     if (first.ref.year && c.year && first.ref.year !== c.year) continue
+    // the run starts in `first`, so the candidate can't name another season, nor leave out a part number
+    if (first.ref.season && c.season && first.ref.season !== c.season) continue
+    if ((first.ref.part ?? 1) > 1 && c.part === undefined) continue
     let sum = acc + t.episodes
     let fit = c.episodes === sum ? `${acc ? `${acc}+` : ''}${t.episodes}` : ''
     for (const q of seq) {
@@ -221,7 +224,10 @@ export function queriesFor(m: AniListMedia, synonyms: string[] = [], max = 4): s
   for (const q of [stripStructure(romaji), prefix(romaji), anidb, romaji, stripStructure(english), english]) {
     if (q.trim().length >= 2 && !out.some((o) => normalizeTitle(o) === normalizeTitle(q))) out.push(q.trim())
   }
-  return out.slice(0, max)
+  // sites that only know English titles still need one query: the last slot is theirs
+  const kept = out.slice(0, max)
+  if (english && out.includes(english) && !kept.includes(english)) kept[max - 1] = english
+  return kept
 }
 
 /** Nearest first. Each step is one AniList lookup (cached), so the depth stays small. */

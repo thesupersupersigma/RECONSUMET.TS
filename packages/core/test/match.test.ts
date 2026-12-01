@@ -220,3 +220,42 @@ describe('sequels are not their first season', () => {
     expect([r.showId, r.episodeOffset]).toEqual(['all', 24])
   })
 })
+
+describe('runs and queries', () => {
+  const entry = (o: object) =>
+    ({
+      idMal: null,
+      synonyms: [],
+      format: 'TV',
+      status: 'FINISHED',
+      startDate: { year: null },
+      ...o,
+    }) as unknown as AniListMedia
+
+  it('a run never starts in a season the candidate says it is not', async () => {
+    const rel = (id: number) => ({ edges: [{ relationType: 'PREQUEL', node: { id, type: 'ANIME' } }] })
+    const s2 = entry({ id: 2, title: { romaji: 'Show Season 2', english: null }, seasonYear: 2024, episodes: 12 })
+    const s3 = entry({
+      id: 3,
+      title: { romaji: 'Show Season 3', english: null },
+      seasonYear: 2025,
+      episodes: 12,
+      relations: rel(2),
+    })
+    const r = await matchSource(
+      3,
+      { id: 's', search: async () => [{ id: 's1', title: 'Show Season 1', altTitles: [], type: 'TV', episodes: 24 }] },
+      { media: async (id) => [s2, s3].find((x) => x.id === id) ?? null, catalog: { get: async () => undefined } },
+    )
+    expect(r.showId).toBeNull()
+  })
+
+  it('the full English title always gets a query, also when romaji fills the list', () => {
+    const m = {
+      title: { romaji: 'Shingeki no Kyojin: The Final Season', english: 'Attack on Titan Final Season', native: null },
+    } as AniListMedia
+    const q = queriesFor(m, ['Shingeki no Kyojin: The Final Season (2020)'])
+    expect(q).toHaveLength(4)
+    expect(q).toContain('Attack on Titan Final Season')
+  })
+})
