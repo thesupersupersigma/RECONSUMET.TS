@@ -35,8 +35,7 @@ partly restored, so many shows have gaps or no video at all. Site recon: `docs/r
 - Sound comparison with AniZone (300 s of loudness) shows the same episode and Japanese audio for One Piece 1 and 130,
   SPY x FAMILY Part 2 (1, 13), Re:Zero S2 Part 2, Naruto 100, Fruits Basket 2019. AniZone's Mushoku Tensei II lacks
   episode 0, so its numbers equal the site's, not AniList's.
-- 615 of about 1,600 entries (sequels, movies, whole franchises) were run against the matcher. An unaired sequel
-  without a year on AniList can still match the first season until AniList gives it one.
+- 615 of about 1,600 entries (sequels, movies, whole franchises) were run against the matcher.
 
 ## Watch out
 
