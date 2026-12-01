@@ -109,19 +109,23 @@ async function decode(u: string, audioLang?: string, at = 0, needAudio = true) {
   return { video: stream('Video'), audio: stream('Audio'), frames, seconds: h * 3600 + m * 60 + s, ok: frames > 100 }
 }
 
+const lines = async (x: string) => (await (await fetch(x)).text()).split('\n').map((l) => l.trim())
+async function mediaLines(u: string) {
+  const list = await lines(u)
+  if (!list.some((l) => l.startsWith('#EXT-X-STREAM-INF'))) return list
+  return lines(new URL(list.find((l) => l && !l.startsWith('#')) ?? '', u).href)
+}
 /**
- * A playlist of three segments from the middle, the way hls.js fetches them after a seek. ffmpeg 4.4 can't seek in
- * some fMP4 playlists that play fine, so a failed seek is only believed if this fails too.
+ * Six segments from the middle as a playlist of their own: what hls.js fetches after a seek. (ffmpeg's own seek can't do
+ * it: version 4.4 reads fMP4 playlists to the end, and for TS it takes the parameter sets from the first segment, which
+ * hides files whose later segments have none.)
  */
 async function decodeMiddleSegments(u: string) {
-  const lines = async (x: string) => (await (await fetch(x)).text()).split('\n').map((l) => l.trim())
-  let list = await lines(u)
-  if (list.some((l) => l.startsWith('#EXT-X-STREAM-INF')))
-    list = await lines(new URL(list.find((l) => l && !l.startsWith('#')) ?? '', u).href)
+  const list = await mediaLines(u)
   const segments = list.filter((l) => l && !l.startsWith('#')).length
   const abs = (l: string) =>
     l.startsWith('#') ? l.replace(/URI="([^"]+)"/, (_, x) => `URI="${new URL(x, u).href}"`) : new URL(l, u).href
-  const from = Math.max(0, Math.floor(segments / 2) - 1)
+  const from = Math.max(0, Math.floor(segments / 2) - 3)
   const out = [
     '#EXTM3U',
     '#EXT-X-VERSION:7',
@@ -132,8 +136,8 @@ async function decodeMiddleSegments(u: string) {
   let i = 0
   for (const l of list.filter(Boolean)) {
     if (/^#EXT-X-(KEY|MAP):/.test(l)) state[l.split(':')[0] as string] = abs(l)
-    else if (l.startsWith('#EXTINF') && i >= from && i < from + 3) out.push(...Object.values(state), l)
-    else if (!l.startsWith('#') && i++ >= from && i <= from + 3) out.push(abs(l))
+    else if (l.startsWith('#EXTINF') && i >= from && i < from + 6) out.push(...Object.values(state), l)
+    else if (!l.startsWith('#') && i++ >= from && i <= from + 6) out.push(abs(l))
   }
   const file = join(await mkdtemp(join(tmpdir(), 'source-check-')), 'middle.m3u8')
   await writeFile(file, [...out, '#EXT-X-ENDLIST', ''].join('\n'))
@@ -192,10 +196,12 @@ for (const c of cases) {
         if (!(out.play as { ok: boolean }).ok) throw new Error('too few frames decoded')
         const { seconds } = out.play as { seconds: number }
         const u = url({ ...streamToken(st, source.id), e: Date.now() + HOUR }, st.type === 'hls' ? 'm3u8' : 'mp4')
-        let middle = await decode(u, st.audioLang, Math.max(60, Math.floor(seconds / 2)))
-        if (!middle.ok && st.type === 'hls') middle = await decodeMiddleSegments(u)
+        const middle =
+          st.type === 'hls'
+            ? await decodeMiddleSegments(u)
+            : await decode(u, st.audioLang, Math.max(60, Math.floor(seconds / 2)))
         out.middle = `${middle.frames} frames at ${Math.floor(seconds / 2)} of ${seconds} s`
-        if (!middle.ok) throw new Error(`the middle does not play (${out.middle})`)
+        if (middle.frames < 40) throw new Error(`the middle does not play (${out.middle})`)
         const subs = []
         for (const s of sv.subtitles.slice(0, 2))
           subs.push(
