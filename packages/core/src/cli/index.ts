@@ -15,7 +15,7 @@ Usage:
   reconsumet catalog update [--force]       import the anime offline database (skips if unchanged)
   reconsumet catalog search <query>         search the local catalog
   reconsumet anilist sync                   merge AniList's airing / upcoming / recently updated into the catalog
-  reconsumet search <source> <query>        search one source (reanime, anizone)
+  reconsumet search <source> <query>        search one source ('health' lists them)
   reconsumet health                         is each source up and unblocked?
   reconsumet match <anilistId> [--source s] [--refresh]
                                             which show + episode offset on each source
@@ -23,7 +23,7 @@ Usage:
                                             playable streams + subtitles (first source that has them)
 
 Options:
-  -s, --source  one source instead of all (in preference order: reanime, anizone)
+  -s, --source  one source instead of all (they are asked in preference order)
   --dub         English audio instead of Japanese with subtitles
   --refresh     ignore the cached mapping
   --force       re-import even if the release is unchanged

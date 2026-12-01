@@ -26,31 +26,33 @@ import type { Source, SourceDefinition } from './types.ts'
 import { uniquestream } from './uniquestream/index.ts'
 import { xanime } from './xanime/index.ts'
 
-/** Every source, in default preference order. */
+/**
+ * Every source, in default preference order: soft subtitles and reliability first, then hardsubs; hosts before any mirror.
+ */
 export const SOURCES: SourceDefinition[] = [
   reanime,
   anizone,
   kotoplay,
-  kawaiianime,
   miruro,
-  pahenime,
-  meguanime,
-  animex,
   kaa,
-  anipm,
-  xanime,
-  anihq,
-  animotvslash,
-  mmani,
-  animetvplus,
-  uniquestream,
-  neko0,
-  animeheaven,
-  animenosub,
-  kisskh,
+  kawaiianime,
   animeonsen,
+  animex,
+  anipm,
+  uniquestream,
+  mmani,
+  neko0,
+  animotvslash,
+  animetvplus,
+  xanime,
+  meguanime,
+  pahenime,
+  anihq,
   aniwaves,
+  animenosub,
   animegg,
+  animeheaven,
+  kisskh,
 ]
 
 export function getSourceDefinition(id: string): SourceDefinition {

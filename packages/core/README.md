@@ -3,7 +3,7 @@
 [![npm](https://img.shields.io/npm/v/@reconsumet/core)](https://www.npmjs.com/package/@reconsumet/core)
 [![Discord](https://img.shields.io/badge/discord-join-5865F2)](https://discord.gg/trvtVNWzaf)
 
-The RECONSUMΣT.TS scraping library: anime sources (Re:Anime, AniZone), a browser-like fetch layer, the anime catalog,
+The RECONSUMΣT.TS scraping library: 23 anime sources (Re:Anime, AniZone, KotoPlay, Miruro, …), a browser-like fetch layer, the anime catalog,
 an AniList client and AniList → source season matching. Use it on its own, the way consumet was used; the
 [RECONSUMΣT.TS API](https://github.com/thesupersupersigma/RECONSUMET.TS) is built on it. Node 26 or newer.
 

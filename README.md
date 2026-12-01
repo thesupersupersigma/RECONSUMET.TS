@@ -15,9 +15,11 @@
 A self-hostable anime aggregator: a TypeScript scraping library plus an HTTP API with a built-in HLS + subtitle proxy.
 It turns an AniList ID and an episode number into playable streams from whichever sources currently work.
 
-**Status: v0.6.0 — API + relay, self-hostable by anyone; library and typed client on npm; anime-page details and skip times.** v2 is being rewritten from scratch. RECONSUMΣT.TS is now a service: an HTTP API
+**Status: v0.7.0 — 23 sources; API + relay, self-hostable by anyone; library and typed client on npm.** v2 is being rewritten from scratch. RECONSUMΣT.TS is now a service: an HTTP API
 (Hono, OpenAPI at `/docs`, API keys, rate limits, scheduled jobs, Postgres) that turns an AniList ID + episode number into
-streams from **Re:Anime** and **AniZone**, and a separate **video relay** that serves every playlist, segment and
+streams from **23 sources** (Re:Anime, AniZone, KotoPlay, Miruro, KickAssAnime, Kawaii Anime, AnimeOnsen, AnimeX, ani.pm,
+AnimeStream, Mmani, 0neko, AniMoTVSlash, animeTVplus, Xanime, MeguAnimes, Pahenime, AniHQ, AniWaves, AnimeNoSub, AnimeGG,
+AnimeHeaven, KissKH: [docs/sources.md](docs/sources.md)), and a separate **video relay** that serves every playlist, segment and
 subtitle behind sealed, short-lived links ([docs/api.md](docs/api.md), [docs/relay.md](docs/relay.md),
 [docs/self-hosting.md](docs/self-hosting.md)). Underneath: the sources and season mapping ([docs/sources.md](docs/sources.md)), the
 anime catalog + AniList client ([docs/catalog.md](docs/catalog.md)) and the fetch layer ([docs/fetch.md](docs/fetch.md),
