@@ -119,6 +119,7 @@ function verifyDirect(t: Ref, c: Ref, targetFinished: boolean): Scored | null {
   const sameYear = !!t.year && t.year === c.year
   if ((t.season ?? 1) > 1 && c.season === undefined && !sameYear) return null
   if (t.season === undefined && (c.season ?? 1) > 1 && t.year && c.year && !sameYear) return null
+  if (t.part === undefined && (c.part ?? 1) > 1 && t.episodes && c.episodes && t.episodes !== c.episodes) return null
   if ((t.part ?? 1) > 1 && c.part === undefined && !(sameYear && t.episodes && t.episodes === c.episodes)) return null
   if ((t.group === 'movie') !== (c.group === 'movie') && t.group !== 'unknown' && c.group !== 'unknown') return null
   if (t.group !== c.group && t.group !== 'unknown' && c.group !== 'unknown') {

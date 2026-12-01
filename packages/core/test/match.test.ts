@@ -273,6 +273,22 @@ describe('runs and queries', () => {
     expect((await run(2019)).showId).toBe('s2') // arc-named seasons carry no number on AniList
   })
 
+  it('a show without a part number does not match a Part 2 that only shares its year', async () => {
+    const m = entry({ id: 11, title: { romaji: 'Grand Show', english: null }, seasonYear: 2025, episodes: 12 })
+    const run = (episodes: number) =>
+      matchSource(
+        11,
+        {
+          id: 's',
+          search: async () => [
+            { id: 'p2', title: 'Grand Show Part 2', altTitles: [], type: 'TV', year: 2025, episodes },
+          ],
+        },
+        { media: async (id) => (id === 11 ? m : null), catalog: { get: async () => undefined } },
+      )
+    expect((await run(13)).showId).toBeNull()
+  })
+
   it('a show that has not aired matches nothing', async () => {
     const m = entry({
       id: 8,
