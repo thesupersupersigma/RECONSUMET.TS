@@ -1,0 +1,235 @@
+{
+ "sub": {
+  "content_id": "NKtEl1kD",
+  "media_id": "f53adb363d089d22bb717b25da8d5f9d",
+  "dash": null,
+  "hls": {
+   "locale": "ja-JP",
+   "playlist": "https://get4.mediacache.cc/episode/z5T4zQKO/xo1VaaSy/NKtEl1kD/f53adb363d089d22bb717b25da8d5f9d_ja-JP/master.m3u8?sign=fake&expires=1",
+   "subtitles": [
+    {
+     "language": "zh-HK",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/zh-HK.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "zh-CN",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/zh-CN.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "en-US",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/en-US.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "th-TH",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/th-TH.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "pt-BR",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/pt-BR.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "ru-RU",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/ru-RU.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "it-IT",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/it-IT.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "id-ID",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/id-ID.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "pl-PL",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/pl-PL.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "vi-VN",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/vi-VN.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "ms-MY",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/ms-MY.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "es-419",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/es-419.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "de-DE",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/de-DE.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "es-ES",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/es-ES.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "fr-FR",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/fr-FR.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "ar-SA",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/ar-SA.vtt",
+     "mimeType": "text/vtt"
+    }
+   ]
+  }
+ },
+ "dub": {
+  "content_id": "NKtEl1kD",
+  "media_id": "27ee289db503b5cab482c1d3d8f7e8d1",
+  "dash": null,
+  "hls": {
+   "locale": "en-US",
+   "playlist": "https://get4.mediacache.cc/episode/z5T4zQKO/xo1VaaSy/NKtEl1kD/27ee289db503b5cab482c1d3d8f7e8d1_en-US/master.m3u8?sign=fake&expires=1",
+   "subtitles": [
+    {
+     "language": "zh-HK",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/zh-HK.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "zh-CN",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/zh-CN.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "en-US",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/en-US.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "th-TH",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/th-TH.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "pt-BR",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/pt-BR.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "ru-RU",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/ru-RU.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "it-IT",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/it-IT.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "id-ID",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/id-ID.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "pl-PL",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/pl-PL.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "vi-VN",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/vi-VN.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "ms-MY",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/ms-MY.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "es-419",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/es-419.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "de-DE",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/de-DE.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "es-ES",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/es-ES.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "fr-FR",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/fr-FR.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "ar-SA",
+     "url": "https://media.uniquestream.net/anime/subs/cr/NKtEl1kD/ar-SA.vtt",
+     "mimeType": "text/vtt"
+    }
+   ]
+  }
+ },
+ "fallback": {
+  "content_id": "hGOX9ETE",
+  "media_id": "557caa371d00445c0c08ad986688116f",
+  "dash": null,
+  "hls": {
+   "locale": "ja-JP",
+   "playlist": "https://get3.mediacache.cc/episode/Yv2I6x71/kbCNPRyx/hGOX9ETE/557caa371d00445c0c08ad986688116f_ja-JP/master.m3u8?sign=fake&expires=1",
+   "subtitles": [
+    {
+     "language": "en-US",
+     "url": "https://media.uniquestream.net/anime/subs/cr/hGOX9ETE/en-US.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "zh-HK",
+     "url": "https://media.uniquestream.net/anime/subs/cr/hGOX9ETE/zh-HK.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "de-DE",
+     "url": "https://media.uniquestream.net/anime/subs/cr/hGOX9ETE/de-DE.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "ar-SA",
+     "url": "https://media.uniquestream.net/anime/subs/cr/hGOX9ETE/ar-SA.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "es-ES",
+     "url": "https://media.uniquestream.net/anime/subs/cr/hGOX9ETE/es-ES.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "es-419",
+     "url": "https://media.uniquestream.net/anime/subs/cr/hGOX9ETE/es-419.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "it-IT",
+     "url": "https://media.uniquestream.net/anime/subs/cr/hGOX9ETE/it-IT.vtt",
+     "mimeType": "text/vtt"
+    },
+    {
+     "language": "pt-BR",
+     "url": "https://media.uniquestream.net/anime/subs/cr/hGOX9ETE/pt-BR.vtt",
+     "mimeType": "text/vtt"
+    }
+   ]
+  }
+ }
+}

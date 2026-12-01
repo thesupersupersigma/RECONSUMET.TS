@@ -16,6 +16,7 @@ import { mmani } from './mmani/index.ts'
 import { pahenime } from './pahenime/index.ts'
 import { reanime } from './reanime/index.ts'
 import type { Source, SourceDefinition } from './types.ts'
+import { uniquestream } from './uniquestream/index.ts'
 import { xanime } from './xanime/index.ts'
 
 /** Every source, in default preference order. */
@@ -35,6 +36,7 @@ export const SOURCES: SourceDefinition[] = [
   animotvslash,
   mmani,
   animetvplus,
+  uniquestream,
 ]
 
 export function getSourceDefinition(id: string): SourceDefinition {
