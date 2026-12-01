@@ -35,6 +35,7 @@ it('golden set matches on the live sites', { timeout: 30 * 60_000 }, async () =>
       // record only what the matcher reads (keeps the fixture small)
       rec.media[id] = m && {
         id: m.id,
+        idMal: m.idMal,
         title: m.title,
         synonyms: m.synonyms,
         format: m.format,

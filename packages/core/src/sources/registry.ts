@@ -5,6 +5,7 @@ import { neko0 } from './0neko/index.ts'
 import { anihq } from './anihq/index.ts'
 import { animeheaven } from './animeheaven/index.ts'
 import { animenosub } from './animenosub/index.ts'
+import { animeonsen } from './animeonsen/index.ts'
 import { animetvplus } from './animetvplus/index.ts'
 import { animex } from './animex/index.ts'
 import { animotvslash } from './animotvslash/index.ts'
@@ -45,6 +46,7 @@ export const SOURCES: SourceDefinition[] = [
   animeheaven,
   animenosub,
   kisskh,
+  animeonsen,
 ]
 
 export function getSourceDefinition(id: string): SourceDefinition {

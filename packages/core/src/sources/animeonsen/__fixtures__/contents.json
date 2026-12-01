@@ -1,0 +1,62 @@
+{
+ "rIHuCZ7LThldJ773": {
+  "content_id": "rIHuCZ7LThldJ773",
+  "content_title": "SPY x FAMILY",
+  "content_title_en": "Spy x Family",
+  "data_type": "dataType1",
+  "is_movie": false,
+  "subtitle_support": true,
+  "total_episodes": 12,
+  "previous_season": "",
+  "next_season": "TEO4aQwjYU8Vdhwx",
+  "mal_id": 50265,
+  "genres": [
+   "1",
+   "4",
+   "27",
+   "53"
+  ],
+  "available": true,
+  "date_added": 1656185025
+ },
+ "TEO4aQwjYU8Vdhwx": {
+  "content_id": "TEO4aQwjYU8Vdhwx",
+  "content_title": "SPY x FAMILY Part 2",
+  "content_title_en": "Spy x Family Part 2",
+  "data_type": "dataType1",
+  "is_movie": false,
+  "subtitle_support": true,
+  "total_episodes": 13,
+  "previous_season": "rIHuCZ7LThldJ773",
+  "next_season": "x91GYlkuXYHCqVoR",
+  "mal_id": 50602,
+  "genres": [
+   "1",
+   "4",
+   "27",
+   "53"
+  ],
+  "available": true,
+  "date_added": 1671902645
+ },
+ "U097UyllaZ9Lb97g": {
+  "content_id": "U097UyllaZ9Lb97g",
+  "content_title": "Kimi no Na wa.",
+  "content_title_en": "Your Name.",
+  "data_type": "dataType1",
+  "is_movie": true,
+  "subtitle_support": true,
+  "total_episodes": 1,
+  "previous_season": "",
+  "next_season": "",
+  "mal_id": 32281,
+  "genres": [
+   "8",
+   "37",
+   "46",
+   "74"
+  ],
+  "available": true,
+  "date_added": 1635019200
+ }
+}

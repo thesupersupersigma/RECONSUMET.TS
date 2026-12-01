@@ -1,0 +1,54 @@
+{
+ "metadata": {
+  "content_id": "TEO4aQwjYU8Vdhwx",
+  "content_title": "SPY x FAMILY Part 2",
+  "content_title_en": "Spy x Family Part 2",
+  "data_type": "dataType1",
+  "is_movie": false,
+  "subtitle_support": true,
+  "total_episodes": 13,
+  "next_season": "x91GYlkuXYHCqVoR",
+  "mal_id": 50602,
+  "episode": [
+   1,
+   {
+    "skipIntro_s": "64",
+    "skipIntro_e": "154",
+    "nextEpisode_s": "1350",
+    "contentTitle_episode_en": "Project Apple",
+    "contentTitle_episode_jp": "プロジェクト (アップル)"
+   },
+   {
+    "1": {
+     "contentTitle_episode_en": "Project Apple",
+     "contentTitle_episode_jp": "プロジェクト (アップル)"
+    }
+   }
+  ],
+  "subtitles": {
+   "ar-ME": "العربية",
+   "de-DE": "Deutsch",
+   "en-US": "English",
+   "es-ES": "Español (Spain)",
+   "es-LA": "Español",
+   "fr-FR": "Français",
+   "it-IT": "Italiano",
+   "pt-BR": "Português (Brasil)",
+   "ru-RU": "Русский"
+  }
+ },
+ "uri": {
+  "stream": "https://cdn.animeonsen.xyz/video/mp4-dash/TEO4aQwjYU8Vdhwx/1/manifest.mpd",
+  "subtitles": {
+   "ar-ME": "https://api.animeonsen.xyz/v4/subtitles/TEO4aQwjYU8Vdhwx/ar-ME/1",
+   "de-DE": "https://api.animeonsen.xyz/v4/subtitles/TEO4aQwjYU8Vdhwx/de-DE/1",
+   "en-US": "https://api.animeonsen.xyz/v4/subtitles/TEO4aQwjYU8Vdhwx/en-US/1",
+   "es-ES": "https://api.animeonsen.xyz/v4/subtitles/TEO4aQwjYU8Vdhwx/es-ES/1",
+   "es-LA": "https://api.animeonsen.xyz/v4/subtitles/TEO4aQwjYU8Vdhwx/es-LA/1",
+   "fr-FR": "https://api.animeonsen.xyz/v4/subtitles/TEO4aQwjYU8Vdhwx/fr-FR/1",
+   "it-IT": "https://api.animeonsen.xyz/v4/subtitles/TEO4aQwjYU8Vdhwx/it-IT/1",
+   "pt-BR": "https://api.animeonsen.xyz/v4/subtitles/TEO4aQwjYU8Vdhwx/pt-BR/1",
+   "ru-RU": "https://api.animeonsen.xyz/v4/subtitles/TEO4aQwjYU8Vdhwx/ru-RU/1"
+  }
+ }
+}
