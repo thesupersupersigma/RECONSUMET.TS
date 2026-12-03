@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://discord.gg/trvtVNWzaf"><img src="https://img.shields.io/badge/discord-join-5865F2" alt="Discord"></a>
   <img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="License: GPL-3.0-or-later">
-  <img src="https://img.shields.io/badge/version-0.7.0-orange" alt="Version 0.7.0">
+  <img src="https://img.shields.io/badge/version-0.7.1-orange" alt="Version 0.7.1">
   <a href="https://www.npmjs.com/package/@reconsumet/core"><img src="https://img.shields.io/npm/v/@reconsumet/core?label=%40reconsumet%2Fcore" alt="npm @reconsumet/core"></a>
   <a href="https://www.npmjs.com/package/@reconsumet/client"><img src="https://img.shields.io/npm/v/@reconsumet/client?label=%40reconsumet%2Fclient" alt="npm @reconsumet/client"></a>
 </p>
@@ -15,7 +15,7 @@
 A self-hostable anime aggregator: a TypeScript scraping library plus an HTTP API with a built-in HLS + subtitle proxy.
 It turns an AniList ID and an episode number into playable streams from whichever sources currently work.
 
-**Status: v0.7.0 — 21 sources; API + relay, self-hostable by anyone; library and typed client on npm.** v2 is being rewritten from scratch. RECONSUMΣT.TS is now a service: an HTTP API
+**Status: v0.7.1 — 21 sources; API + relay, self-hostable by anyone; library and typed client on npm.** v2 is being rewritten from scratch. RECONSUMΣT.TS is now a service: an HTTP API
 (Hono, OpenAPI at `/docs`, API keys, rate limits, scheduled jobs, Postgres) that turns an AniList ID + episode number into
 streams from **21 sources** (Re:Anime, AniZone, KotoPlay, Miruro, KickAssAnime, Kawaii Anime, AnimeOnsen, AnimeX, ani.pm,
 AnimeStream, Mmani, AniMoTVSlash, animeTVplus, Xanime, Pahenime, AniHQ, AniWaves, AnimeNoSub, AnimeGG,
