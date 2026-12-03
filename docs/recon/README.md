@@ -12,25 +12,24 @@ Checked from tsss-server (Linux, home connection). "Verified" = search (or id lo
 | 2 | xanime | xanime.me | xanime | both | yes | AL+MAL | plain | 9 | Broad sub+dub library including old shows, independent of live upstreams |
 | 3 | miruro | www.miruro.cx | miruro (icarus only) | both | yes | AL+MAL | plain | 9 | own icarus storage (1080p, up to 29 soft subs, multi-audio) plus resolved KickAssAnime, megaplay and AniWaves in one call |
 | 4 | anipm | anipm.pk | anipm, anipm-beta | both | yes | AL+MAL | impersonate | 9 | own CDN with ASS subs, multi-audio beta encodes, some 4K films, same-day airing episodes |
-| 5 | meguanime | meguanime.com | meguanime (vault only) | both | yes | AL+MAL | plain | 9 | AniList-keyed 1080p library with soft VTT subs and dubs, no protection |
-| 6 | animex | animex.one | vidcloud | both | yes | AL+MAL | plain | 8.5 | Vidcloud: AniList-id lookup, styled ASS with fonts, dual audio |
-| 7 | kaa | kaa.lt | kaa | soft | yes | - | plain | 8 | Own multi-audio encodes with soft multi-language VTT/SRT, same-day new releases, occasional 4K |
-| 8 | uniquestream | anime.uniquestream.net | uniquestream | soft | yes | MAL | plain | 8 | Large catalogue with up to 18 soft subtitle languages and 8-12 dub languages |
-| 9 | kawaiianime | kawaiianime.cc | kawaiianime | both | no | AL | plain | 8 | Independent self-hosted 1080p MP4 for nearly the whole AniList catalogue, soft English VTT, exact AniList matching |
-| 10 | pahenime | pahenime.com | pahenime | hard | yes | AL+MAL | plain | 8 | Own fansub-grade hardsub encodes (many BD) in 1080p/720p/480p, sub and English dub, AniList + MAL ids |
-| 11 | animotvslash | animotvslash.org | animotv (own servers only) | both | yes | AL+MAL | plain | 8 | Own encodes of current simulcasts keyed by AniList id, ASS/SRT soft subs with fonts, intro/outro times, dub; Rumble copies play directly in the browse |
-| 12 | animetvplus | animetvplus.xyz | animetvplus | soft | yes | AL+MAL | plain | 8 | MAL-keyed 1080p copies with sub, dub and styled ASS subs, hosting independent of Re:Anime |
-| 13 | anihq | anihq.cc | voe, uqload, mixdrop | hard | yes | - | plain | 8 | Huge library incl |
-| 14 | aniwaves | aniwaves.tv | echovideo | both | yes | - | plain | 7.5 | Large old-show and dub library with no header needs |
-| 15 | animeonsen | animeonsen.xyz | animeonsen | soft | no | MAL | plain | 7 | Own encodes with multi-language styled ASS subtitles |
-| 16 | mmani | mmani.com | mmani | soft | no | AL | plain | 7 | Own BD re-encodes with a soft English VTT; One Piece listed as 1180 rows (eps 1 and 1180 played) |
-| 17 | animeheaven | animeheaven.me | animeheaven | hard | no | - | plain | 7 | Independent own 720p hardsub encodes; very easy, no Referer needed |
-| 18 | animegg | animegg.org | animegg | hard | yes | - | plain | 7 | Large older library with real dub MP4s at 360-1080p |
-| 19 | 0neko | beta.0neko.cc | 0neko | soft | no | AL | plain | 6 | Independent copy of current-season shows with styled ASS (9-10 languages + fonts), segments directly playable in a browser |
-| 20 | animenosub | animenosub.to | vidmoly, vidara | both | yes | - | plain | 5 | Independent 900p/1080p hardsub and dub files (Vidmoly, Vidara, Vtube) that a browser can play directly |
-| 21 | kisskh | kisskh.co | kisskh | both | no | - | plain | 5 | An independent 720p hardsub backup host, including complete One Piece and airing shows |
-| 22 | megavid | megavid.buzz (found via animekai.ro, never visit the site) | megavid | hard | yes | AL+MAL | plain | 5 | Independent hard-sub 480/720p copy (sub and dub), addressed by MAL/AniList id, that a browser with no-referrer can probably play without a relay (not  |
-| 23 | 9animstv | 9animstv.to | abyss | hard | no | - | plain | 4.5 | One Piece complete up to 1080p; reusable abyss extractor |
+| 5 | animex | animex.one | vidcloud | both | yes | AL+MAL | plain | 8.5 | Vidcloud: AniList-id lookup, styled ASS with fonts, dual audio |
+| 6 | kaa | kaa.lt | kaa | soft | yes | - | plain | 8 | Own multi-audio encodes with soft multi-language VTT/SRT, same-day new releases, occasional 4K |
+| 7 | uniquestream | anime.uniquestream.net | uniquestream | soft | yes | MAL | plain | 8 | Large catalogue with up to 18 soft subtitle languages and 8-12 dub languages |
+| 8 | kawaiianime | kawaiianime.cc | kawaiianime | both | no | AL | plain | 8 | Independent self-hosted 1080p MP4 for nearly the whole AniList catalogue, soft English VTT, exact AniList matching |
+| 9 | pahenime | pahenime.com | pahenime | hard | yes | AL+MAL | plain | 8 | Own fansub-grade hardsub encodes (many BD) in 1080p/720p/480p, sub and English dub, AniList + MAL ids |
+| 10 | animotvslash | animotvslash.org | animotv (own servers only) | both | yes | AL+MAL | plain | 8 | Own encodes of current simulcasts keyed by AniList id, ASS/SRT soft subs with fonts, intro/outro times, dub; Rumble copies play directly in the browse |
+| 11 | animetvplus | animetvplus.xyz | animetvplus | soft | yes | AL+MAL | plain | 8 | MAL-keyed 1080p copies with sub, dub and styled ASS subs, hosting independent of Re:Anime |
+| 12 | anihq | anihq.cc | voe, uqload, mixdrop | hard | yes | - | plain | 8 | Huge library incl |
+| 13 | aniwaves | aniwaves.tv | echovideo | both | yes | - | plain | 7.5 | Large old-show and dub library with no header needs |
+| 14 | animeonsen | animeonsen.xyz | animeonsen | soft | no | MAL | plain | 7 | Own encodes with multi-language styled ASS subtitles |
+| 15 | mmani | mmani.com | mmani | soft | no | AL | plain | 7 | Own BD re-encodes with a soft English VTT; One Piece listed as 1180 rows (eps 1 and 1180 played) |
+| 16 | animeheaven | animeheaven.me | animeheaven | hard | no | - | plain | 7 | Independent own 720p hardsub encodes; very easy, no Referer needed |
+| 17 | animegg | animegg.org | animegg | hard | yes | - | plain | 7 | Large older library with real dub MP4s at 360-1080p |
+| 18 | 0neko | beta.0neko.cc | 0neko | soft | no | AL | plain | 6 | Independent copy of current-season shows with styled ASS (9-10 languages + fonts), segments directly playable in a browser |
+| 19 | animenosub | animenosub.to | vidmoly, vidara | both | yes | - | plain | 5 | Independent 900p/1080p hardsub and dub files (Vidmoly, Vidara, Vtube) that a browser can play directly |
+| 20 | kisskh | kisskh.co | kisskh | both | no | - | plain | 5 | An independent 720p hardsub backup host, including complete One Piece and airing shows |
+| 21 | megavid | megavid.buzz (found via animekai.ro, never visit the site) | megavid | hard | yes | AL+MAL | plain | 5 | Independent hard-sub 480/720p copy (sub and dub), addressed by MAL/AniList id, that a browser with no-referrer can probably play without a relay (not  |
+| 22 | 9animstv | 9animstv.to | abyss | hard | no | - | plain | 4.5 | One Piece complete up to 1080p; reusable abyss extractor |
 
 Notes on the list:
 - **animetvplus** covers AniHosts too (same files). Every compared file is a copy of Re:Anime's or MegaPlay's; it is its own storage, but adds a second copy, not a second encode. Muxed files need MegaPlay's subtitles (its own are out of sync).
@@ -39,7 +38,7 @@ Notes on the list:
 - **megavid was dropped in the build** (no episode list, API for allowed origins only). It is the own-storage part of the brand clone animekai.ro; only its `mega:true` files are used (hard-sub, 720p).
 - **animex** means its own "ANMX" server Vidcloud; its other servers are MegaPlay, KickAssAnime and AnimePahe copies.
 - **kotoplay** is the MegaPlay host itself. 25+ sites in the index are front ends for it and need no source of their own.
-- **miruro, meguanime, animotvslash**: only their own storage; the resolved third-party servers are dropped as duplicates.
+- **miruro, animotvslash**: only their own storage; the resolved third-party servers are dropped as duplicates.
 
 ## Mirrors (build list)
 
