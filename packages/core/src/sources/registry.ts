@@ -16,7 +16,6 @@ import { kaa } from './kaa/index.ts'
 import { kawaiianime } from './kawaiianime/index.ts'
 import { kisskh } from './kisskh/index.ts'
 import { kotoplay } from './kotoplay/index.ts'
-import { meguanime } from './meguanime/index.ts'
 import { miruro } from './miruro/index.ts'
 import { mmani } from './mmani/index.ts'
 import { pahenime } from './pahenime/index.ts'
@@ -43,7 +42,6 @@ export const SOURCES: SourceDefinition[] = [
   animotvslash,
   animetvplus,
   xanime,
-  meguanime,
   pahenime,
   anihq,
   aniwaves,

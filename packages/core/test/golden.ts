@@ -21,7 +21,6 @@ export const GOLDEN_SOURCES = [
   'kawaiianime',
   'miruro',
   'pahenime',
-  'meguanime',
   'animex',
   'kaa',
   'anipm',

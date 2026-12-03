@@ -15,9 +15,9 @@
 A self-hostable anime aggregator: a TypeScript scraping library plus an HTTP API with a built-in HLS + subtitle proxy.
 It turns an AniList ID and an episode number into playable streams from whichever sources currently work.
 
-**Status: v0.7.0 — 22 sources; API + relay, self-hostable by anyone; library and typed client on npm.** v2 is being rewritten from scratch. RECONSUMΣT.TS is now a service: an HTTP API
+**Status: v0.7.0 — 21 sources; API + relay, self-hostable by anyone; library and typed client on npm.** v2 is being rewritten from scratch. RECONSUMΣT.TS is now a service: an HTTP API
 (Hono, OpenAPI at `/docs`, API keys, rate limits, scheduled jobs, Postgres) that turns an AniList ID + episode number into
-streams from **22 sources** (Re:Anime, AniZone, KotoPlay, Miruro, KickAssAnime, Kawaii Anime, AnimeOnsen, AnimeX, ani.pm,
+streams from **21 sources** (Re:Anime, AniZone, KotoPlay, Miruro, KickAssAnime, Kawaii Anime, AnimeOnsen, AnimeX, ani.pm,
 AnimeStream, Mmani, AniMoTVSlash, animeTVplus, Xanime, Pahenime, AniHQ, AniWaves, AnimeNoSub, AnimeGG,
 AnimeHeaven, KissKH: [docs/sources.md](docs/sources.md)), and a separate **video relay** that serves every playlist, segment and
 subtitle behind sealed, short-lived links ([docs/api.md](docs/api.md), [docs/relay.md](docs/relay.md),

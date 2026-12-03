@@ -2,7 +2,7 @@
 
 ## Summary
 
-RECONSUMΣT.TS now has **22 sources instead of 2**. If one site is down, misses a show or has no dub, others take over. All 22 are *hosts* (they
+RECONSUMΣT.TS now has **21 sources instead of 2**. If one site is down, misses a show or has no dub, others take over. All 21 are *hosts* (they
 store the video themselves). The ones with soft subtitles and good reliability come first, hardsubbed ones after.
 
 Every source was accepted only after real playback: matched by AniList id, then the start **and the middle** of the episode decoded with ffmpeg
@@ -32,7 +32,7 @@ Everything ran on **tsss-server**.
 
 | | sites | result |
 |---|---|---|
-| hosts pass (full recon, re-checked by a second agent) | 70 | 23 on the build list, 20 built |
+| hosts pass (full recon, re-checked by a second agent) | 69 | 22 on the build list, 19 built |
 | mirrors pass (light) | 89 | 2 add something; the rest front MegaPlay, KickAssAnime, Re:Anime, AnimeX, or are dead, foreign or challenged |
 
 Ranked tables, kinds, upstreams and the solver list: `docs/recon/README.md`, one file per site next to it. (`docs/recon/` was hidden by an old
@@ -59,7 +59,6 @@ video's bitrate), 0neko (resuming mid-episode can't start: later segments lack t
 | animotvslash | animotv, rumble, videas | 5/5: 21:1180 212888:10 212888:10:dub 132776:1 213657:8; 18 |
 | animetvplus | animetvplus | 6/6: 21:1180 154587:1 154587:1:dub 212888:10 21519:1 142838:1; 12 |
 | xanime | xanime | 5/5: 21:1180 154587:1:dub 209219:9 21519:1 142838:1; 5 |
-| meguanime | meguanime | 6/6: 1735:250 154587:1 154587:1:dub 211778:8 21519:1 142838:1; 6 |
 | pahenime | pahenime | 6/6: 21:1180 154587:1 154587:1:dub 195516:9 21519:1 142838:1; 6 |
 | anihq | mixdrop, voe | 6/6: 21:1180 154587:1 154587:1:dub 185756:10 21519:1 142838:1; 7 |
 | aniwaves | echovideo | 6/6: 21:1180 154587:1 154587:1:dub 195604:9 21519:1 142838:1; 8 |
@@ -100,13 +99,12 @@ Bump `RECONSUMET_VERSION` to `0.7.0`. Three things are worth doing soon:
    servers as they arrive, or ask the first few and the rest on demand. Pahenime starts a remux on its server for every stream request.
 3. **Filter adult titles by AniList's `isAdult`** on the site: several sources have no flag of their own.
 
-Also: with 22 sources one watch page is about 66 API requests (limit 600 a minute per key).
+Also: with 21 sources one watch page is about 63 API requests (limit 600 a minute per key).
 
 ## Know before relying on it
 
 - **IP-locked** (dropped once the relay moves to a VPS, unless the API moves with it): Re:Anime HD-1, AnimeX, ani.pm, AnimeStream, AniHQ's VOE,
   AnimeNoSub. The lock was measured for AnimeStream and assumed for the others.
-- **MeguAnimes:** some subtitle files are seconds late (3.6 s on one). Ranked low for it.
 - **ani.pm:** each segment is a new TLS handshake in the relay (about 0.25 s). The pooling shortcut in `impersonate.ts` is the fix if it matters.
 - **AnimeStream** re-hosts licensed services' files: expect takedowns. Its DASH/Widevine routes are never used.
 - **Many corrections are by title and count**, not watched. A wrong one is a one-line fix in the source or an override.
@@ -122,15 +120,15 @@ too), mgread, mkissa (API challenged and signed), zanix (own storage). Details: 
 - My build brief told agents to run `npx tsc`. TypeScript isn't at the repo root, so npx fetched an unrelated package (`tsc@2.0.4`). I read it: it
   prints a message and exits. It is still in `~/.npm/_npx/1d6e82a4126006c4`.
 - Three commits recorded the golden set without the catalog (lost in the move); later ones restored it, and the recorder now refuses to run without.
-- Rate rule broken a few times: MeguAnimes sync checks (unpaced), a KissKH sampling run (drew 429s), a doubled speed test on Abyss, a short overlap on
+- Rate rule broken a few times: a KissKH sampling run (drew 429s), a doubled speed test on Abyss, a short overlap on
   AnimeHeaven. One agent used `pkill` by pattern once; nothing of the others' was hit as far as could be checked.
 - Uqload's host was down on the first evening, up the next day, and is in.
 
 ## Checks (tsss-server)
 
 - `pnpm lint`, `pnpm typecheck`, `pnpm build`: clean.
-- `pnpm test`: core 635, relay 32, db 12, api 20, client 1, all passed.
-- Live tests: one per source, the extractors and the API → relay end-to-end passed; golden set live: **295/295 on 22 sources**; fingerprint tests passed.
+- `pnpm test`: core 621, relay 32, db 12, api 20, client 1, all passed.
+- Live tests: one per source, the extractors and the API → relay end-to-end passed; golden set live: **288/288 on 21 sources**; fingerprint tests passed.
 - Final acceptance of all sources with the final code: the table above, no failures.
 - `pnpm test:pack` and `node scripts/publish-npm.mjs --dry-run`: ok.
 - Docker: both images built on tsss-server. Relay: `/health` and an impersonated request from inside the image. API: against a temporary Postgres,
@@ -141,7 +139,7 @@ too), mgread, mkissa (API challenged and signed), zanix (own storage). Details: 
 
 ## Suggested `brainstorm.md` edits
 
-- 1.33: task 07 done (v0.7.0): 22 sources, all hosts; mirrors AnimeYubi and Zoko wait for a robots.txt decision; robots.txt policy open.
+- 1.33: task 07 done (v0.7.0): 21 sources, all hosts; mirrors AnimeYubi and Zoko wait for a robots.txt decision; robots.txt policy open.
 - 1.26: IP-locked sources now matter for the VPS move: six of the sources (or servers) drop out if the API stays at home.
 - 2.1: v1's AniNeko and Senshi are down (522/523), anidb.app is gone, Gogoanime is a MegaPlay front end; KickAssAnime, AnimeNoSub, UniqueStream and
   AnikotoTV (as KotoPlay) are back.

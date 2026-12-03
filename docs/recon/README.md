@@ -1,6 +1,6 @@
 # Recon summary: sources wave (2026-11-30)
 
-**In plain English:** we checked the streaming sites in the source index (70 in full, 89 lightly; licensed services, torrents, downloads and apps left out). 23 sources host their own video, play on plain or TLS-impersonating requests, and held up when a second, independent agent re-checked them, so they are the build list. Almost every "aggregator" turned out to be a front end for one of those hosts (mostly MegaPlay), so only 2 mirrors add something. The rest are dead, behind a challenge, or add nothing. The details are in one file per site in this folder.
+**In plain English:** we checked the streaming sites in the source index (69 in full, 89 lightly; licensed services, torrents, downloads and apps left out). 22 sources host their own video, play on plain or TLS-impersonating requests, and held up when a second, independent agent re-checked them, so they are the build list. Almost every "aggregator" turned out to be a front end for one of those hosts (mostly MegaPlay), so only 2 mirrors add something. The rest are dead, behind a challenge, or add nothing. The details are in one file per site in this folder.
 
 Checked from tsss-server (Linux, home connection). "Verified" = search (or id lookup) to a first segment that `ffprobe` decodes, done by two independent agents on different shows. Kind is from where the segments really come from, not from what the index claims.
 
